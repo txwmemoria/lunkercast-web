@@ -1406,3 +1406,15 @@ h1, h2, h3, .sec-head p, .spot p, .catch .meta, .tile b, .tile small, .fc-lines 
 :lang(zh-Hans) :is(h1, h2, h3, p, li, summary, figcaption, small, b, .tile, .k) { word-break: keep-all; overflow-wrap: anywhere; }
 
 .phr { display: inline-block; }
+
+/* Live WebGL dawn lake (hero-gl.js) over the poster; fades in once the first frame is drawn. */
+.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
+.gl-on .hero-gl { opacity: 1; }
+.gl-on .hero-poster { visibility: hidden; transition: visibility 0s .8s; }
+/* Before the first WebGL frame (and where WebGL is missing): the same dawn, as a gradient. */
+.hero-media { background:
+  radial-gradient(18% 22% at 72% 38%, rgb(255 236 200 / .9), transparent 70%),
+  linear-gradient(180deg, #5f78a6 0%, #c79a78 26%, #f0b77d 38%, #3a3c33 42%, #6d5c48 46%, #9a8063 56%, #2b3a3f 100%); }
+@media (orientation: portrait) and (max-width: 899px) { .hero-media { background:
+  radial-gradient(30% 14% at 74% 23%, rgb(255 236 200 / .9), transparent 70%),
+  linear-gradient(180deg, #6a7fa6 0%, #d8a77c 22%, #f0b77d 27%, #3a3c33 30%, #7c6850 36%, #a68a68 48%, #2b3a3f 100%); } }

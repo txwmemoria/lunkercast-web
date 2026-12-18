@@ -13,7 +13,7 @@ from data import SPOTS, SPECIES, LURES, CATCHES, T  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
-VER = "13"
+VER = "23"
 
 CATCH_META = {
     "catch-legendCatch.jpg": (848, 900, "crop-legend"),
@@ -256,29 +256,8 @@ def page(k):
   <main>
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
-          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1320" height="880" alt="" fetchpriority="high" decoding="async" />
-        </picture>
-        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
-      <script>
-      (function(){{
-        var v = document.getElementById("hero-video");
-        if (!v) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {{ v.remove(); return; }}
-        var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
-        var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
-        v.poster = base + ".jpg";
-        // Safari plays HEVC: same picture at about 60 % of the size.
-        var hevc = v.canPlayType && v.canPlayType('video/mp4; codecs="hvc1"');
-        v.src = base + (hevc ? "-hevc.mp4" : ".mp4");
-        v.autoplay = true;
-        v.preload = "auto";
-        var p = v.play();
-        if (p && p.catch) p.catch(function(){{}});
-      }})();
-      </script>
+      <script src="/assets/hero-gl.js?v={VER}" defer></script>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -344,7 +323,7 @@ def page(k):
             </div>
           </div>
           <div class="play-media">
-            <video class="fight-video" data-src="/assets/media/fight.mp4" poster="/assets/media/fight-poster.jpg" width="720" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <img class="fight-video" src="/assets/media/fight-poster.jpg" width="720" height="900" loading="lazy" alt="" />
           </div>
         </div>
       </div>
