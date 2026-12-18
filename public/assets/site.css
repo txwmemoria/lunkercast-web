@@ -1177,25 +1177,173 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .spot h3 { font-size: 22px; }
 }
 
-/* ---------- play, challenge, faq (baseline) ---------- */
-.play-layout { display: grid; gap: 24px; }
-.play { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.play li { border-top: 1px solid var(--line-strong); padding-top: 16px; }
-.play .step { font-size: 13px; font-weight: 800; color: var(--sun2); letter-spacing: 0.08em; }
-.play h3 { margin: 8px 0 6px; font-size: 19px; }
-.play p { margin: 0; color: var(--muted); font-size: 15px; }
-.play-media { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
-.fight-video { width: 100%; height: auto; display: block; object-fit: cover; }
-.challenge-promo { margin-top: 24px; border-radius: var(--r); padding: 20px 22px; background: linear-gradient(125deg, #2b1b0e, #122420 72%); border: 1px solid rgb(245 154 69 / 0.28); }
-.challenge-promo h3 { margin: 0 0 6px; font-size: 19px; color: var(--sun2); }
-.challenge-promo p { margin: 0; color: #dfd4c7; font-size: 15px; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; padding: 16px 4px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; min-height: 52px; align-items: center; }
+/* ---------- how it plays + fight clip + challenge ---------- */
+.play-layout {
+  display: grid;
+  gap: 24px;
+}
+.play-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.play {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 520px) {
+  .play {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 22px;
+  }
+}
+.play li {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 16px;
+}
+.play .step {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sun2);
+  letter-spacing: 0.1em;
+}
+.play h3 {
+  margin: 8px 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.play p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+:lang(zh-Hans) .play p { line-height: 1.75; }
+
+.challenge-promo {
+  border-radius: var(--r);
+  padding: 20px 22px;
+  background: linear-gradient(125deg, #2b1a0d 0%, #122420 75%);
+  border: 1px solid rgb(245 154 69 / 0.3);
+  box-shadow: inset 3px 0 0 var(--sun);
+}
+.challenge-promo h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: var(--sun2);
+}
+.challenge-promo p {
+  margin: 0;
+  color: #e4d8cb;
+  font-size: 15px;
+  line-height: 1.55;
+}
+:lang(zh-Hans) .challenge-promo p { line-height: 1.75; }
+
+.play-media {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0c1816;
+  aspect-ratio: 4 / 5;
+  max-width: 360px;
+  width: 100%;
+  margin-inline: auto;
+  box-shadow: 0 22px 48px rgb(0 0 0 / 0.38);
+}
+.fight-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+@media (min-width: 900px) {
+  .play-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;
+  }
+  .play-main {
+    grid-column: 1 / span 7;
+    justify-content: space-between;
+  }
+  .play-media {
+    grid-column: 8 / span 5;
+    max-width: none;
+    margin-inline: 0;
+    aspect-ratio: auto;
+    min-height: 440px;
+    max-height: 540px;
+  }
+}
+
+/* ---------- support / faq ---------- */
+.support-layout {
+  display: grid;
+  gap: 24px;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  cursor: pointer;
+  padding: 16px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  align-items: center;
+  transition: color 0.15s ease;
+}
+.faq summary:hover { color: var(--sun2); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--sun2); font-size: 22px; line-height: 1; font-weight: 400; }
+.faq summary::after {
+  content: "+";
+  color: var(--sun2);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  flex: 0 0 auto;
+}
 .faq details[open] summary::after { content: "–"; }
-.faq details p { margin: 0; padding: 0 4px 18px; color: var(--muted); }
+.faq details p {
+  margin: 0;
+  padding: 0 24px 18px 4px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+:lang(zh-Hans) .faq details p { line-height: 1.75; }
+
+@media (min-width: 900px) {
+  .support-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 36px;
+    align-items: start;
+  }
+  .support-layout .sec-head {
+    grid-column: 1 / span 4;
+    margin-bottom: 0;
+  }
+  .support-layout .faq {
+    grid-column: 5 / span 8;
+  }
+}
 
 /* ---------- inner pages (privacy, challenge, 404) ---------- */
 .prose { max-width: 720px; padding-bottom: 24px; }
