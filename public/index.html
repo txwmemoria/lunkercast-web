@@ -23,7 +23,7 @@
       if (!pick && /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "")) location.replace("/zh/" + location.hash);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=8" />
+  <link rel="stylesheet" href="/assets/site.css?v=9" />
 </head>
 <body class="home">
   <header class="top">
@@ -37,20 +37,46 @@
 
   <main>
     <section class="hero">
-      <video class="hero-video" src="/assets/media/fight.mp4" poster="/assets/media/fight-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <div class="hero-shade"></div>
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
+          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <script>
+      (function(){
+        var v = document.getElementById("hero-video");
+        if (!v) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.remove(); return; }
+        var wide = window.innerWidth > window.innerHeight;
+        var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
+        v.poster = base + ".jpg";
+        v.src = base + ".mp4";
+        v.autoplay = true;
+        v.preload = "auto";
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      })();
+      </script>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="kicker">Bass lure fishing for iPhone</p>
-        <h1>Pick the lure.<br>Read the water.<br>Land it yourself.</h1>
-        <p class="lede">Every lure is fished its own way, the weather, season and tide run on the real clock, and when a fish hits, the fight is in your hands.</p>
-        <ul class="chips"><li>Coming to the App Store</li><li>Plays offline</li><li>No ads</li><li>iOS 18+</li></ul>
-        <div class="cta"><a class="btn" aria-disabled="true">Not on the App Store yet</a><a class="btn ghost" href="#forecast">Today’s bite ↓</a></div>
+        <div class="hero-copy">
+          <p class="kicker">Bass lure fishing for iPhone</p>
+          <h1>Pick the lure.<br>Read the water.<br>Land it yourself.</h1>
+          <p class="lede">Every lure is fished its own way, the weather, season and tide run on the real clock, and when a fish hits, the fight is in your hands.</p>
+          <ul class="chips"><li>Coming to the App Store</li><li>Plays offline</li><li>No ads</li><li>iOS 18+</li></ul>
+          <div class="cta"><a class="btn" aria-disabled="true">Not on the App Store yet</a><a class="btn ghost" href="#forecast">Today’s bite ↓</a></div>
+        </div>
       </div>
     </section>
 
-    <section id="forecast" class="block forecast">
+    <section id="forecast" class="band band-alt forecast">
       <div class="wrap">
-        <div class="sec-head"><h2>Today’s bite</h2><p>Live, from the same clock the game uses: open the game right now and the fish behave exactly like this.</p></div>
+        <div class="sec-head">
+          <p class="sec-eyebrow">01 · Live Telemetry</p>
+          <div class="sec-title-row"><h2>Today’s bite</h2><p class="sec-intro">Live, from the same clock the game uses: open the game right now and the fish behave exactly like this.</p></div>
+        </div>
         <div id="fc" class="fc" data-lang="en">
           <div class="fc-spots" role="tablist" aria-label="Today’s bite"></div>
           <div class="fc-main"><noscript>Turn on JavaScript to see the live bite.</noscript></div>
@@ -58,59 +84,77 @@
       </div>
     </section>
 
-    <section id="wall" class="block">
-      <div class="wrap sec-head"><h2>Fresh off the water</h2><p>Real catches from the game, weighed and measured.</p></div>
-      <div class="rail catches">
-        <figure class="catch">
-          <img src="/assets/media/catch-legendCatch.jpg" width="900" height="955" loading="lazy" alt="Bronze Back" />
-          <figcaption>
+    <section id="wall" class="band band-base wall">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">02 · Catch Log</p>
+          <div class="sec-title-row"><h2>Fresh off the water</h2><p class="sec-intro">Real catches from the game, weighed and measured.</p></div>
+        </div>
+        <div class="catch-grid">
+        <figure class="catch catch-feature crop-legend">
+          <div class="catch-media">
+            <img src="/assets/media/catch-legendCatch.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Bronze Back" />
             <div class="badges"><span class="tag legend">♛ Legend</span><span class="tag tier-diamond">Diamond</span></div>
+          </div>
+          <figcaption>
             <h3>Bronze Back <small>Smallmouth Bass</small></h3>
             <p class="num">4.10 kg (9.04 lb) · 64 cm (25.2 in)</p>
             <p class="meta">Square-Bill Crankbait · Big Rock River Bend</p>
           </figcaption>
         </figure>
-        <figure class="catch">
-          <img src="/assets/media/catch-bass.jpg" width="900" height="955" loading="lazy" alt="Largemouth Bass" />
-          <figcaption>
+        <figure class="catch crop-bass">
+          <div class="catch-media">
+            <img src="/assets/media/catch-bass.jpg" width="900" height="1126" loading="lazy" decoding="async" alt="Largemouth Bass" />
             <div class="badges"><span class="tag tier-silver">Silver</span></div>
+          </div>
+          <figcaption>
             <h3>Largemouth Bass</h3>
             <p class="num">2.45 kg (5.40 lb) · 53 cm (20.9 in)</p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
-        <figure class="catch">
-          <img src="/assets/media/catch-pike.jpg" width="900" height="955" loading="lazy" alt="Northern Pike" />
-          <figcaption>
+        <figure class="catch crop-pike">
+          <div class="catch-media">
+            <img src="/assets/media/catch-pike.jpg" width="900" height="676" loading="lazy" decoding="async" alt="Northern Pike" />
             <div class="badges"><span class="tag tier-silver">Silver</span></div>
+          </div>
+          <figcaption>
             <h3>Northern Pike</h3>
             <p class="num">5.20 kg (11.46 lb) · 87 cm (34.3 in)</p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
-        <figure class="catch">
-          <img src="/assets/media/catch-catchGolden.jpg" width="900" height="955" loading="lazy" alt="Largemouth Bass" />
-          <figcaption>
+        <figure class="catch crop-golden">
+          <div class="catch-media">
+            <img src="/assets/media/catch-catchGolden.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Largemouth Bass" />
             <div class="badges"><span class="tag golden">✦ Golden</span><span class="tag tier-gold">Gold</span></div>
+          </div>
+          <figcaption>
             <h3>Largemouth Bass</h3>
             <p class="num">3.15 kg (6.94 lb) · 61 cm (24.0 in)</p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
-        <figure class="catch">
-          <img src="/assets/media/catch-barbCatch.jpg" width="900" height="955" loading="lazy" alt="Banded Stream Barb" />
-          <figcaption>
+        <figure class="catch crop-barb">
+          <div class="catch-media">
+            <img src="/assets/media/catch-barbCatch.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Banded Stream Barb" />
             <div class="badges"><span class="tag tier-gold">Gold</span></div>
+          </div>
+          <figcaption>
             <h3>Banded Stream Barb</h3>
             <p class="num">235 g (0.52 lb) · 25 cm (9.8 in)</p>
             <p class="meta">Suspending Minnow · Mountain Stream</p>
           </figcaption>
         </figure></div>
+      </div>
     </section>
 
-    <section id="lures" class="block">
+    <section id="lures" class="band band-alt lures">
       <div class="wrap">
-        <div class="sec-head"><h2>The tackle box</h2><p>Nine lures, nine ways to fish them. Tap one to see how it swims.</p></div>
+        <div class="sec-head">
+          <p class="sec-eyebrow">03 · Tackle Box</p>
+          <div class="sec-title-row"><h2>The tackle box</h2><p class="sec-intro">Nine lures, nine ways to fish them. Tap one to see how it swims.</p></div>
+        </div>
         <div class="tacklebox">
           <div class="lure-grid" role="tablist" aria-label="The tackle box"><button type="button" class="lure-btn" role="tab" aria-selected="true" aria-controls="lp-spinner" id="lb-spinner" data-lure="spinner"><svg class="lure-art" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -162,238 +206,406 @@
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></button></div>
           <div class="lure-stage">
         <div class="lure-panel" role="tabpanel" id="lp-spinner" aria-labelledby="lb-spinner">
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
       <path d="M8,24 H104" stroke="#9aa4a8" stroke-width="1.2"/>
       <ellipse cx="34" cy="18" rx="17" ry="9" fill="url(#g-spin)" transform="rotate(-18 34 18)"/>
       <rect x="52" y="20" width="26" height="8" rx="4" fill="#c58c2d"/>
       <circle cx="82" cy="24" r="4" fill="#d7352b"/>
-      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M92,24 v7"/><path d="M92,31 q-6,0 -6,-5"/><path d="M92,31 q6,0 6,-5"/></g></svg><div><h3>Inline Spinner #3</h3>
-            <ul class="specs"><li><b>Weight</b>10.5 g</li><li><b>Depth</b>0.2–2.8 m</li><li><b>Lv</b>1</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Inline Spinner #3">
-  <defs><linearGradient id="water-spinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M92,24 v7"/><path d="M92,31 q-6,0 -6,-5"/><path d="M92,31 q6,0 6,-5"/></g></svg><div><h3>Inline Spinner #3</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>10.5 g</span></li><li><b>Depth</b><span>0.2–2.8 m</span></li><li><b>Lv</b><span>1</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Inline Spinner #3">
+  <defs>
+    <linearGradient id="water-spinner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-spinner">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-spinner)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 C34,44 46,58 70,60 L296,60" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 C34,44 46,58 70,60 L296,60" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-spinner)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="6s" repeatCount="indefinite" path="M24,24 C34,44 46,58 70,60 L296,60"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Count down, then a steady retrieve to hold the depth.</p>
-          <p class="eats"><b>Fish that love it</b> Northern Pike, Red Drum, Rainbow Trout, Chinese Hooksnout Carp, Banded Stream Barb</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Count down, then a steady retrieve to hold the depth.</p>
+            <p class="eats"><b>Fish that love it</b> Northern Pike, Red Drum, Rainbow Trout, Chinese Hooksnout Carp, Banded Stream Barb</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-minnow" aria-labelledby="lb-minnow" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
       <path d="M14,24 Q20,12 52,12 Q90,12 100,24 Q90,34 52,34 Q20,34 14,24Z" fill="url(#g-min)"/>
       <path d="M100,24 l12,-8 v16z" fill="#2d6f8f"/>
       <path d="M14,22 l-10,4 l10,3z" fill="#d9e8ec" opacity=".85"/>
       <circle cx="24" cy="21" r="3.4" fill="#f2c230"/><circle cx="24" cy="21" r="1.6" fill="#111"/>
-      <path d="M50,34 v6 q-4,2 -5,-2 M78,33 v6 q-4,2 -5,-2" stroke="#c9d1d4" stroke-width="1.4" fill="none"/></svg><div><h3>Suspending Minnow</h3>
-            <ul class="specs"><li><b>Weight</b>9 g</li><li><b>Depth</b>0.4–1.4 m</li><li><b>Lv</b>2</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Suspending Minnow">
-  <defs><linearGradient id="water-minnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <path d="M50,34 v6 q-4,2 -5,-2 M78,33 v6 q-4,2 -5,-2" stroke="#c9d1d4" stroke-width="1.4" fill="none"/></svg><div><h3>Suspending Minnow</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>9 g</span></li><li><b>Depth</b><span>0.4–1.4 m</span></li><li><b>Lv</b><span>2</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Suspending Minnow">
+  <defs>
+    <linearGradient id="water-minnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-minnow">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-minnow)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-minnow)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="8s" repeatCount="indefinite" path="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Crank down to 1.2 m, twitch twice, pause for the strike.</p>
-          <p class="eats"><b>Fish that love it</b> Largemouth Bass, Northern Pike, Striped Bass, Walleye, Rainbow Trout, Topmouth Culter, Chinese Hooksnout Carp, Banded Stream Barb</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Crank down to 1.2 m, twitch twice, pause for the strike.</p>
+            <p class="eats"><b>Fish that love it</b> Largemouth Bass, Northern Pike, Striped Bass, Walleye, Rainbow Trout, Topmouth Culter, Chinese Hooksnout Carp, Banded Stream Barb</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-softPlasticTexas" aria-labelledby="lb-softPlasticTexas" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
-      <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><div><h3>Texas-Rig Soft Plastic</h3>
-            <ul class="specs"><li><b>Weight</b>12 g</li><li><b>Depth</b>0.8–3.9 m</li><li><b>Lv</b>4</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Texas-Rig Soft Plastic">
-  <defs><linearGradient id="water-softPlasticTexas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><div><h3>Texas-Rig Soft Plastic</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>12 g</span></li><li><b>Depth</b><span>0.8–3.9 m</span></li><li><b>Lv</b><span>4</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Texas-Rig Soft Plastic">
+  <defs>
+    <linearGradient id="water-softPlasticTexas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-softPlasticTexas">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-softPlasticTexas)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   <path d="M70,112 q-6,-18 2,-30 q4,10 -2,30" fill="#2f5a3a" opacity=".8"/><path d="M210,112 q-6,-18 2,-30 q4,10 -2,30" fill="#2f5a3a" opacity=".8"/>
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-softPlasticTexas)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Let it hit bottom, then hop it slowly over cover.</p>
-          <p class="eats"><b>Fish that love it</b> Largemouth Bass, Red Drum, Channel Catfish, Northern Snakehead, Bluegill, Banded Stream Barb</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Let it hit bottom, then hop it slowly over cover.</p>
+            <p class="eats"><b>Fish that love it</b> Largemouth Bass, Red Drum, Channel Catfish, Northern Snakehead, Bluegill, Banded Stream Barb</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-popper" aria-labelledby="lb-popper" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-pop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e7c8"/><stop offset="1" stop-color="#e05a2b"/></linearGradient></defs>
       <path d="M16,14 Q60,10 92,20 L92,28 Q60,38 16,34 Z" fill="url(#g-pop)"/>
       <ellipse cx="16" cy="24" rx="5" ry="10" fill="#7a2a12"/>
       <circle cx="28" cy="20" r="3" fill="#111"/>
       <path d="M92,22 q14,-6 22,-2 q-8,4 -22,8z" fill="#f2f2f2" opacity=".85"/>
-      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M54,32 v7"/><path d="M54,39 q-6,0 -6,-5"/><path d="M54,39 q6,0 6,-5"/></g></svg><div><h3>Popper</h3>
-            <ul class="specs"><li><b>Weight</b>11 g</li><li><b>Depth</b>surface</li><li><b>Lv</b>5</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Popper">
-  <defs><linearGradient id="water-popper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M54,32 v7"/><path d="M54,39 q-6,0 -6,-5"/><path d="M54,39 q6,0 6,-5"/></g></svg><div><h3>Popper</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>11 g</span></li><li><b>Depth</b><span>surface</span></li><li><b>Lv</b><span>5</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Popper">
+  <defs>
+    <linearGradient id="water-popper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-popper">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-popper)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-popper)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="8s" repeatCount="indefinite" path="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Pop it on open water, wait for the rings to fade. Best at dawn and dusk.</p>
-          <p class="eats"><b>Fish that love it</b> Striped Bass, Northern Snakehead, Topmouth Culter, Bluegill</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Pop it on open water, wait for the rings to fade. Best at dawn and dusk.</p>
+            <p class="eats"><b>Fish that love it</b> Striped Bass, Northern Snakehead, Topmouth Culter, Bluegill</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-frog" aria-labelledby="lb-frog" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M22,24 Q30,10 56,11 Q80,12 84,24 Q80,36 56,37 Q30,38 22,24Z" fill="#4c8b3a"/>
       <path d="M30,22 Q50,30 80,24 Q70,34 50,34 Q36,32 30,22Z" fill="#e9e4c4"/>
       <circle cx="30" cy="16" r="4" fill="#e9e4c4"/><circle cx="30" cy="16" r="2" fill="#111"/>
       <path d="M84,20 q16,-10 30,-6 M84,28 q16,10 30,6" stroke="#4c8b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M26,24 q-6,-8 -2,-12 M26,24 q-6,8 -2,12" stroke="#c9d1d4" stroke-width="1.6" fill="none"/></svg><div><h3>Hollow-Body Frog</h3>
-            <ul class="specs"><li><b>Weight</b>14 g</li><li><b>Depth</b>surface</li><li><b>Lv</b>6</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Hollow-Body Frog">
-  <defs><linearGradient id="water-frog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <path d="M26,24 q-6,-8 -2,-12 M26,24 q-6,8 -2,12" stroke="#c9d1d4" stroke-width="1.6" fill="none"/></svg><div><h3>Hollow-Body Frog</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>14 g</span></li><li><b>Depth</b><span>surface</span></li><li><b>Lv</b><span>6</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Hollow-Body Frog">
+  <defs>
+    <linearGradient id="water-frog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-frog">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-frog)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   <ellipse cx="60" cy="25" rx="16" ry="4" fill="#2f6b36" opacity=".9"/><ellipse cx="120" cy="25" rx="16" ry="4" fill="#2f6b36" opacity=".9"/><ellipse cx="180" cy="25" rx="16" ry="4" fill="#2f6b36" opacity=".9"/><ellipse cx="240" cy="25" rx="16" ry="4" fill="#2f6b36" opacity=".9"/>
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-frog)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="8s" repeatCount="indefinite" path="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Hop it across the pads; wait a beat after the blow-up.</p>
-          <p class="eats"><b>Fish that love it</b> Northern Snakehead</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Hop it across the pads; wait a beat after the blow-up.</p>
+            <p class="eats"><b>Fish that love it</b> Northern Snakehead</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-crankbait" aria-labelledby="lb-crankbait" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-crk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5a1e"/><stop offset=".5" stop-color="#c7d43a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs>
       <path d="M8,20 l12,-4 v14z" fill="#e8eef0" opacity=".9"/>
       <path d="M20,24 Q24,8 54,8 Q86,9 98,24 Q86,40 54,40 Q24,40 20,24Z" fill="url(#g-crk)"/>
       <path d="M44,12 v26 M58,11 v28 M72,13 v24" stroke="#2c4416" stroke-width="2" opacity=".45"/>
       <circle cx="32" cy="20" r="4" fill="#f2c230"/><circle cx="32" cy="20" r="2" fill="#111"/>
-      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M52,40 v7"/><path d="M52,47 q-6,0 -6,-5"/><path d="M52,47 q6,0 6,-5"/></g><g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M86,34 v7"/><path d="M86,41 q-6,0 -6,-5"/><path d="M86,41 q6,0 6,-5"/></g></svg><div><h3>Square-Bill Crankbait</h3>
-            <ul class="specs"><li><b>Weight</b>12 g</li><li><b>Depth</b>0.4–2.4 m</li><li><b>Lv</b>7</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Square-Bill Crankbait">
-  <defs><linearGradient id="water-crankbait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M52,40 v7"/><path d="M52,47 q-6,0 -6,-5"/><path d="M52,47 q6,0 6,-5"/></g><g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M86,34 v7"/><path d="M86,41 q-6,0 -6,-5"/><path d="M86,41 q6,0 6,-5"/></g></svg><div><h3>Square-Bill Crankbait</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>12 g</span></li><li><b>Depth</b><span>0.4–2.4 m</span></li><li><b>Lv</b><span>7</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Square-Bill Crankbait">
+  <defs>
+    <linearGradient id="water-crankbait" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-crankbait">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-crankbait)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   <path d="M120,112 q12,-22 30,-14 q10,4 12,14z" fill="#3d4a46"/>
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-crankbait)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="7s" repeatCount="indefinite" path="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Wind steadily to dive it. Bump it off rocks; if it hangs, stop and let it float free.</p>
-          <p class="eats"><b>Fish that love it</b> Smallmouth Bass, Northern Pike</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Wind steadily to dive it. Bump it off rocks; if it hangs, stop and let it float free.</p>
+            <p class="eats"><b>Fish that love it</b> Smallmouth Bass, Northern Pike</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-glowSpoon" aria-labelledby="lb-glowSpoon" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <defs><radialGradient id="g-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#eaffc4"/><stop offset=".6" stop-color="#9ef06c"/><stop offset="1" stop-color="#3f8a2c"/></radialGradient>
       <filter id="f-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs>
       <path d="M18,24 Q40,6 78,14 Q98,20 98,24 Q98,28 78,34 Q40,42 18,24Z" fill="#9ef06c" filter="url(#f-glow)" opacity=".7"/>
       <path d="M18,24 Q40,6 78,14 Q98,20 98,24 Q98,28 78,34 Q40,42 18,24Z" fill="url(#g-glow)"/>
       <circle cx="16" cy="24" r="2.5" fill="none" stroke="#c9d1d4" stroke-width="1.4"/>
-      <g stroke="#c9d1d4" stroke-width="1.5" fill="none"><path d="M100,24 h6"/><path d="M106,24 q6,0 6,-5"/><path d="M106,24 q6,0 6,5"/></g></svg><div><h3>Glow Casting Spoon</h3>
-            <ul class="specs"><li><b>Weight</b>14 g</li><li><b>Depth</b>0.5–5.0 m</li><li><b>Lv</b>8</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Glow Casting Spoon">
-  <defs><linearGradient id="water-glowSpoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <g stroke="#c9d1d4" stroke-width="1.5" fill="none"><path d="M100,24 h6"/><path d="M106,24 q6,0 6,-5"/><path d="M106,24 q6,0 6,5"/></g></svg><div><h3>Glow Casting Spoon</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>14 g</span></li><li><b>Depth</b><span>0.5–5.0 m</span></li><li><b>Lv</b><span>8</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Glow Casting Spoon">
+  <defs>
+    <linearGradient id="water-glowSpoon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-glowSpoon">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-glowSpoon)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-glowSpoon)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Let it sink, lift the rod, let it flutter down. Fish take it on the fall.</p>
-          <p class="eats"><b>Fish that love it</b> Walleye, Channel Catfish, Topmouth Culter, Chinese Hooksnout Carp</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Let it sink, lift the rod, let it flutter down. Fish take it on the fall.</p>
+            <p class="eats"><b>Fish that love it</b> Walleye, Channel Catfish, Topmouth Culter, Chinese Hooksnout Carp</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-footballJig" aria-labelledby="lb-footballJig" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <ellipse cx="22" cy="26" rx="10" ry="7" fill="#5a4a3a"/>
       <circle cx="19" cy="24" r="2" fill="#f2c230"/>
       <path d="M30,22 C50,8 60,40 84,18 M30,26 C52,18 60,46 86,30 M30,30 C50,34 62,48 84,40" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M78,24 C92,14 100,34 114,24" stroke="#3a5a2a" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M30,20 q4,-10 10,-8" stroke="#c9d1d4" stroke-width="1.6" fill="none"/></svg><div><h3>Football Jig</h3>
-            <ul class="specs"><li><b>Weight</b>14 g</li><li><b>Depth</b>0.9–5.0 m</li><li><b>Lv</b>9</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Football Jig">
-  <defs><linearGradient id="water-footballJig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <path d="M30,20 q4,-10 10,-8" stroke="#c9d1d4" stroke-width="1.6" fill="none"/></svg><div><h3>Football Jig</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>14 g</span></li><li><b>Depth</b><span>0.9–5.0 m</span></li><li><b>Lv</b><span>9</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Football Jig">
+  <defs>
+    <linearGradient id="water-footballJig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-footballJig">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-footballJig)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-footballJig)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="10s" repeatCount="indefinite" path="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Drag it slowly, hop it; bites come on the fall.</p>
-          <p class="eats"><b>Fish that love it</b> Largemouth Bass, Smallmouth Bass, Red Drum, Channel Catfish</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Drag it slowly, hop it; bites come on the fall.</p>
+            <p class="eats"><b>Fish that love it</b> Largemouth Bass, Smallmouth Bass, Red Drum, Channel Catfish</p>
+          </div>
         </div>
         <div class="lure-panel" role="tabpanel" id="lp-dropShot" aria-labelledby="lb-dropShot" hidden>
-          <div class="lure-head"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
+          <div class="lure-head">
+            <div class="lure-title"><svg class="lure-big" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M60,2 V40" stroke="#9aa4a8" stroke-width="1.2"/>
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><div><h3>Drop Shot</h3>
-            <ul class="specs"><li><b>Weight</b>7 g</li><li><b>Depth</b>1.0–5.5 m</li><li><b>Lv</b>11</li></ul></div></div>
-          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Drop Shot">
-  <defs><linearGradient id="water-dropShot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+      <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><div><h3>Drop Shot</h3></div></div>
+            <ul class="specs"><li><b>Weight</b><span>7 g</span></li><li><b>Depth</b><span>1.0–5.5 m</span></li><li><b>Lv</b><span>11</span></li></ul>
+          </div>
+          <div class="retrieve-wrap"><svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Drop Shot">
+  <defs>
+    <linearGradient id="water-dropShot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-dropShot">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-dropShot)"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   <path d="M160,24 V112" stroke="#9aa4a8" stroke-width="1" stroke-dasharray="3 3"/><rect x="154" y="106" width="12" height="7" rx="2" fill="#6c7378"/>
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">surface</text><text x="6" y="126" class="axis">bottom</text>
-  <path d="M160,92 l0,-5 l0,5 l0,-5 l0,5" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">surface</text><text x="8" y="125" class="axis">bottom</text>
+  <path d="M160,92 l0,-5 l0,5 l0,-5 l0,5" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-dropShot)"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="2.4s" repeatCount="indefinite" path="M160,92 l0,-5 l0,5 l0,-5 l0,5"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
-</svg>
-          <p class="how">Keep it still on the bottom and shake the tip. Sweep on a tick.</p>
-          <p class="eats"><b>Fish that love it</b> Smallmouth Bass, Striped Bass, Walleye, Rainbow Trout, Bluegill</p>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          <div class="lure-notes">
+            <p class="how">Keep it still on the bottom and shake the tip. Sweep on a tick.</p>
+            <p class="eats"><b>Fish that love it</b> Smallmouth Bass, Striped Bass, Walleye, Rainbow Trout, Bluegill</p>
+          </div>
         </div></div>
         </div>
       </div>
     </section>
 
-    <section id="species" class="block">
+    <section id="species" class="band band-base species">
       <div class="wrap">
-        <div class="sec-head"><h2>The fish</h2><p>Thirteen species, each with its own habits. Weigh in above a line to earn its medal.</p></div>
+        <div class="sec-head">
+          <p class="sec-eyebrow">04 · Field Guide</p>
+          <div class="sec-title-row"><h2>The fish</h2><p class="sec-intro">Thirteen species, each with its own habits. Weigh in above a line to earn its medal.</p></div>
+        </div>
         <div class="fish-grid">
         <article class="fish">
-          <img src="/assets/fish/largemouthBass.jpg" width="520" height="303" loading="lazy" alt="Largemouth Bass" />
+          <div class="fish-media"><img src="/assets/fish/largemouthBass.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Largemouth Bass" /></div>
           <div class="fish-body">
-            <h3>Largemouth Bass</h3>
-            <p class="sci">Micropterus salmoides</p>
+            <div class="fish-head">
+              <h3>Largemouth Bass</h3>
+              <p class="sci">Micropterus salmoides</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.5 kg</span></li><li class="t2"><b>Gold</b><span>2.5 kg</span></li><li class="t3"><b>Diamond</b><span>3.6 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>Soft plastic</span></li><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
@@ -408,16 +620,20 @@
       <path d="M14,22 l-10,4 l10,3z" fill="#d9e8ec" opacity=".85"/>
       <circle cx="24" cy="21" r="3.4" fill="#f2c230"/><circle cx="24" cy="21" r="1.6" fill="#111"/>
       <path d="M50,34 v6 q-4,2 -5,-2 M78,33 v6 q-4,2 -5,-2" stroke="#c9d1d4" stroke-width="1.4" fill="none"/></svg><span>Minnow</span></li></ul>
-            <p class="row"><b>Where</b> Morning Reservoir Bay, Lotus Weed Pond</p>
+              <p class="row where"><b>Where</b> <span>Morning Reservoir Bay, Lotus Weed Pond</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/smallmouthBass.jpg" width="520" height="303" loading="lazy" alt="Smallmouth Bass" />
+          <div class="fish-media"><img src="/assets/fish/smallmouthBass.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Smallmouth Bass" /></div>
           <div class="fish-body">
-            <h3>Smallmouth Bass</h3>
-            <p class="sci">Micropterus dolomieu</p>
+            <div class="fish-head">
+              <h3>Smallmouth Bass</h3>
+              <p class="sci">Micropterus dolomieu</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>700 g</span></li><li class="t1"><b>Silver</b><span>1.2 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>2.8 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-crk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5a1e"/><stop offset=".5" stop-color="#c7d43a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs>
       <path d="M8,20 l12,-4 v14z" fill="#e8eef0" opacity=".9"/>
       <path d="M20,24 Q24,8 54,8 Q86,9 98,24 Q86,40 54,40 Q24,40 20,24Z" fill="url(#g-crk)"/>
@@ -433,16 +649,20 @@
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></li></ul>
-            <p class="row"><b>Where</b> Big Rock River Bend</p>
+              <p class="row where"><b>Where</b> <span>Big Rock River Bend</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/northernPike.jpg" width="520" height="303" loading="lazy" alt="Northern Pike" />
+          <div class="fish-media"><img src="/assets/fish/northernPike.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Northern Pike" /></div>
           <div class="fish-body">
-            <h3>Northern Pike</h3>
-            <p class="sci">Esox lucius</p>
+            <div class="fish-head">
+              <h3>Northern Pike</h3>
+              <p class="sci">Esox lucius</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.8 kg</span></li><li class="t2"><b>Gold</b><span>6.5 kg</span></li><li class="t3"><b>Diamond</b><span>10 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
       <path d="M8,24 H104" stroke="#9aa4a8" stroke-width="1.2"/>
       <ellipse cx="34" cy="18" rx="17" ry="9" fill="url(#g-spin)" transform="rotate(-18 34 18)"/>
@@ -461,16 +681,20 @@
       <path d="M44,12 v26 M58,11 v28 M72,13 v24" stroke="#2c4416" stroke-width="2" opacity=".45"/>
       <circle cx="32" cy="20" r="4" fill="#f2c230"/><circle cx="32" cy="20" r="2" fill="#111"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M52,40 v7"/><path d="M52,47 q-6,0 -6,-5"/><path d="M52,47 q6,0 6,-5"/></g><g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M86,34 v7"/><path d="M86,41 q-6,0 -6,-5"/><path d="M86,41 q6,0 6,-5"/></g></svg><span>Crankbait</span></li></ul>
-            <p class="row"><b>Where</b> Morning Reservoir Bay</p>
+              <p class="row where"><b>Where</b> <span>Morning Reservoir Bay</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/redDrum.jpg" width="520" height="303" loading="lazy" alt="Red Drum" />
+          <div class="fish-media"><img src="/assets/fish/redDrum.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Red Drum" /></div>
           <div class="fish-body">
-            <h3>Red Drum</h3>
-            <p class="sci">Sciaenops ocellatus</p>
+            <div class="fish-head">
+              <h3>Red Drum</h3>
+              <p class="sci">Sciaenops ocellatus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>2.5 kg</span></li><li class="t1"><b>Silver</b><span>4.5 kg</span></li><li class="t2"><b>Gold</b><span>8 kg</span></li><li class="t3"><b>Diamond</b><span>12 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>Soft plastic</span></li><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
@@ -485,16 +709,20 @@
       <rect x="52" y="20" width="26" height="8" rx="4" fill="#c58c2d"/>
       <circle cx="82" cy="24" r="4" fill="#d7352b"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M92,24 v7"/><path d="M92,31 q-6,0 -6,-5"/><path d="M92,31 q6,0 6,-5"/></g></svg><span>Spinner</span></li></ul>
-            <p class="row"><b>Where</b> Inlet Jetty</p>
+              <p class="row where"><b>Where</b> <span>Inlet Jetty</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/stripedBass.jpg" width="520" height="303" loading="lazy" alt="Striped Bass" />
+          <div class="fish-media"><img src="/assets/fish/stripedBass.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Striped Bass" /></div>
           <div class="fish-body">
-            <h3>Striped Bass</h3>
-            <p class="sci">Morone saxatilis</p>
+            <div class="fish-head">
+              <h3>Striped Bass</h3>
+              <p class="sci">Morone saxatilis</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>4 kg</span></li><li class="t2"><b>Gold</b><span>7 kg</span></li><li class="t3"><b>Diamond</b><span>11 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
       <path d="M14,24 Q20,12 52,12 Q90,12 100,24 Q90,34 52,34 Q20,34 14,24Z" fill="url(#g-min)"/>
       <path d="M100,24 l12,-8 v16z" fill="#2d6f8f"/>
@@ -511,16 +739,20 @@
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></li></ul>
-            <p class="row"><b>Where</b> Inlet Jetty</p>
+              <p class="row where"><b>Where</b> <span>Inlet Jetty</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/walleye.jpg" width="520" height="303" loading="lazy" alt="Walleye" />
+          <div class="fish-media"><img src="/assets/fish/walleye.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Walleye" /></div>
           <div class="fish-body">
-            <h3>Walleye</h3>
-            <p class="sci">Sander vitreus</p>
+            <div class="fish-head">
+              <h3>Walleye</h3>
+              <p class="sci">Sander vitreus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>1 kg</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><radialGradient id="g-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#eaffc4"/><stop offset=".6" stop-color="#9ef06c"/><stop offset="1" stop-color="#3f8a2c"/></radialGradient>
       <filter id="f-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs>
       <path d="M18,24 Q40,6 78,14 Q98,20 98,24 Q98,28 78,34 Q40,42 18,24Z" fill="#9ef06c" filter="url(#f-glow)" opacity=".7"/>
@@ -537,16 +769,20 @@
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></li></ul>
-            <p class="row"><b>Where</b> Night Dock</p>
+              <p class="row where"><b>Where</b> <span>Night Dock</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/channelCatfish.jpg" width="520" height="303" loading="lazy" alt="Channel Catfish" />
+          <div class="fish-media"><img src="/assets/fish/channelCatfish.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Channel Catfish" /></div>
           <div class="fish-body">
-            <h3>Channel Catfish</h3>
-            <p class="sci">Ictalurus punctatus</p>
+            <div class="fish-head">
+              <h3>Channel Catfish</h3>
+              <p class="sci">Ictalurus punctatus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.5 kg</span></li><li class="t2"><b>Gold</b><span>6 kg</span></li><li class="t3"><b>Diamond</b><span>8.5 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>Soft plastic</span></li><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
@@ -561,16 +797,20 @@
       <path d="M18,24 Q40,6 78,14 Q98,20 98,24 Q98,28 78,34 Q40,42 18,24Z" fill="url(#g-glow)"/>
       <circle cx="16" cy="24" r="2.5" fill="none" stroke="#c9d1d4" stroke-width="1.4"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none"><path d="M100,24 h6"/><path d="M106,24 q6,0 6,-5"/><path d="M106,24 q6,0 6,5"/></g></svg><span>Glow spoon</span></li></ul>
-            <p class="row"><b>Where</b> Night Dock</p>
+              <p class="row where"><b>Where</b> <span>Night Dock</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/rainbowTrout.jpg" width="520" height="303" loading="lazy" alt="Rainbow Trout" />
+          <div class="fish-media"><img src="/assets/fish/rainbowTrout.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Rainbow Trout" /></div>
           <div class="fish-body">
-            <h3>Rainbow Trout</h3>
-            <p class="sci">Oncorhynchus mykiss</p>
+            <div class="fish-head">
+              <h3>Rainbow Trout</h3>
+              <p class="sci">Oncorhynchus mykiss</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>600 g</span></li><li class="t1"><b>Silver</b><span>1.1 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>3 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
       <path d="M8,24 H104" stroke="#9aa4a8" stroke-width="1.2"/>
       <ellipse cx="34" cy="18" rx="17" ry="9" fill="url(#g-spin)" transform="rotate(-18 34 18)"/>
@@ -587,16 +827,20 @@
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></li></ul>
-            <p class="row"><b>Where</b> Big Rock River Bend</p>
+              <p class="row where"><b>Where</b> <span>Big Rock River Bend</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/snakehead.jpg" width="520" height="303" loading="lazy" alt="Northern Snakehead" />
+          <div class="fish-media"><img src="/assets/fish/snakehead.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Northern Snakehead" /></div>
           <div class="fish-body">
-            <h3>Northern Snakehead</h3>
-            <p class="sci">Channa argus</p>
+            <div class="fish-head">
+              <h3>Northern Snakehead</h3>
+              <p class="sci">Channa argus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>1.5 kg</span></li><li class="t1"><b>Silver</b><span>2.8 kg</span></li><li class="t2"><b>Gold</b><span>4.5 kg</span></li><li class="t3"><b>Diamond</b><span>6.5 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M22,24 Q30,10 56,11 Q80,12 84,24 Q80,36 56,37 Q30,38 22,24Z" fill="#4c8b3a"/>
       <path d="M30,22 Q50,30 80,24 Q70,34 50,34 Q36,32 30,22Z" fill="#e9e4c4"/>
       <circle cx="30" cy="16" r="4" fill="#e9e4c4"/><circle cx="30" cy="16" r="2" fill="#111"/>
@@ -611,16 +855,20 @@
       <circle cx="28" cy="20" r="3" fill="#111"/>
       <path d="M92,22 q14,-6 22,-2 q-8,4 -22,8z" fill="#f2f2f2" opacity=".85"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M54,32 v7"/><path d="M54,39 q-6,0 -6,-5"/><path d="M54,39 q6,0 6,-5"/></g></svg><span>Popper</span></li></ul>
-            <p class="row"><b>Where</b> Lotus Weed Pond</p>
+              <p class="row where"><b>Where</b> <span>Lotus Weed Pond</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/topmouthCulter.jpg" width="520" height="303" loading="lazy" alt="Topmouth Culter" />
+          <div class="fish-media"><img src="/assets/fish/topmouthCulter.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Topmouth Culter" /></div>
           <div class="fish-body">
-            <h3>Topmouth Culter</h3>
-            <p class="sci">Culter alburnus</p>
+            <div class="fish-head">
+              <h3>Topmouth Culter</h3>
+              <p class="sci">Culter alburnus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3.5 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
       <path d="M14,24 Q20,12 52,12 Q90,12 100,24 Q90,34 52,34 Q20,34 14,24Z" fill="url(#g-min)"/>
       <path d="M100,24 l12,-8 v16z" fill="#2d6f8f"/>
@@ -639,16 +887,20 @@
       <circle cx="28" cy="20" r="3" fill="#111"/>
       <path d="M92,22 q14,-6 22,-2 q-8,4 -22,8z" fill="#f2f2f2" opacity=".85"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M54,32 v7"/><path d="M54,39 q-6,0 -6,-5"/><path d="M54,39 q6,0 6,-5"/></g></svg><span>Popper</span></li></ul>
-            <p class="row"><b>Where</b> Morning Reservoir Bay</p>
+              <p class="row where"><b>Where</b> <span>Morning Reservoir Bay</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/bluegill.jpg" width="520" height="303" loading="lazy" alt="Bluegill" />
+          <div class="fish-media"><img src="/assets/fish/bluegill.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Bluegill" /></div>
           <div class="fish-body">
-            <h3>Bluegill</h3>
-            <p class="sci">Lepomis macrochirus</p>
+            <div class="fish-head">
+              <h3>Bluegill</h3>
+              <p class="sci">Lepomis macrochirus</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>180 g</span></li><li class="t1"><b>Silver</b><span>300 g</span></li><li class="t2"><b>Gold</b><span>450 g</span></li><li class="t3"><b>Diamond</b><span>620 g</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>Soft plastic</span></li><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
@@ -662,16 +914,20 @@
       <path d="M60,14 q8,0 8,6 q0,6 -6,5" stroke="#c9d1d4" stroke-width="1.5" fill="none"/>
       <path d="M68,18 C80,12 92,22 104,16" stroke="#b46aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M54,40 h12 l-2,7 h-8z" fill="#6c7378"/></svg><span>Drop shot</span></li></ul>
-            <p class="row"><b>Where</b> Morning Reservoir Bay</p>
+              <p class="row where"><b>Where</b> <span>Morning Reservoir Bay</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/chineseHookSnout.jpg" width="520" height="303" loading="lazy" alt="Chinese Hooksnout Carp" />
+          <div class="fish-media"><img src="/assets/fish/chineseHookSnout.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Chinese Hooksnout Carp" /></div>
           <div class="fish-body">
-            <h3>Chinese Hooksnout Carp</h3>
-            <p class="sci">Opsariichthys bidens</p>
+            <div class="fish-head">
+              <h3>Chinese Hooksnout Carp</h3>
+              <p class="sci">Opsariichthys bidens</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>70 g</span></li><li class="t1"><b>Silver</b><span>120 g</span></li><li class="t2"><b>Gold</b><span>170 g</span></li><li class="t3"><b>Diamond</b><span>220 g</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
       <path d="M8,24 H104" stroke="#9aa4a8" stroke-width="1.2"/>
       <ellipse cx="34" cy="18" rx="17" ry="9" fill="url(#g-spin)" transform="rotate(-18 34 18)"/>
@@ -690,16 +946,20 @@
       <path d="M18,24 Q40,6 78,14 Q98,20 98,24 Q98,28 78,34 Q40,42 18,24Z" fill="url(#g-glow)"/>
       <circle cx="16" cy="24" r="2.5" fill="none" stroke="#c9d1d4" stroke-width="1.4"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none"><path d="M100,24 h6"/><path d="M106,24 q6,0 6,-5"/><path d="M106,24 q6,0 6,5"/></g></svg><span>Glow spoon</span></li></ul>
-            <p class="row"><b>Where</b> Mountain Stream</p>
+              <p class="row where"><b>Where</b> <span>Mountain Stream</span></p>
+            </div>
           </div>
         </article>
         <article class="fish">
-          <img src="/assets/fish/bandedStreamBarb.jpg" width="520" height="303" loading="lazy" alt="Banded Stream Barb" />
+          <div class="fish-media"><img src="/assets/fish/bandedStreamBarb.jpg" width="520" height="303" loading="lazy" decoding="async" alt="Banded Stream Barb" /></div>
           <div class="fish-body">
-            <h3>Banded Stream Barb</h3>
-            <p class="sci">Onychostoma barbatulum</p>
+            <div class="fish-head">
+              <h3>Banded Stream Barb</h3>
+              <p class="sci">Onychostoma barbatulum</p>
+            </div>
             <ol class="tiers"><li class="t0"><b>Bronze</b><span>80 g</span></li><li class="t1"><b>Silver</b><span>140 g</span></li><li class="t2"><b>Gold</b><span>210 g</span></li><li class="t3"><b>Diamond</b><span>270 g</span></li></ol>
-            <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
+            <div class="fish-meta">
+              <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26 S108,36 114,26" fill="none" stroke="#3f6e2c" stroke-width="9" stroke-linecap="round"/>
       <path d="M19,24 C34,10 44,36 60,22 S86,12 96,26" fill="none" stroke="#6fa24a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>Soft plastic</span></li><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
@@ -715,70 +975,104 @@
       <rect x="52" y="20" width="26" height="8" rx="4" fill="#c58c2d"/>
       <circle cx="82" cy="24" r="4" fill="#d7352b"/>
       <g stroke="#c9d1d4" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M92,24 v7"/><path d="M92,31 q-6,0 -6,-5"/><path d="M92,31 q6,0 6,-5"/></g></svg><span>Spinner</span></li></ul>
-            <p class="row"><b>Where</b> Mountain Stream</p>
+              <p class="row where"><b>Where</b> <span>Mountain Stream</span></p>
+            </div>
           </div>
         </article></div>
       </div>
     </section>
 
-    <section id="spots" class="block">
-      <div class="wrap sec-head"><h2>The waters</h2><p>Six spots, three stations each. New water unlocks as you level up.</p></div>
-      <div class="rail spots">
+    <section id="spots" class="band band-alt spots-band">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">05 · Six Waters</p>
+          <div class="sec-title-row"><h2>The waters</h2><p class="sec-intro">Six spots, three stations each. New water unlocks as you level up.</p></div>
+        </div>
+        <div class="spot-grid">
         <article class="spot">
-          <img src="/assets/media/spot-reservoirBay.jpg" width="760" height="945" loading="lazy" alt="Morning Reservoir Bay" />
-          <div class="spot-body"><span class="lv">Lv 1</span>
+          <img src="/assets/media/spot-reservoirBay.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Morning Reservoir Bay" />
+          <span class="lv">Lv 1</span>
+          <div class="spot-body">
             <h3>Morning Reservoir Bay</h3>
             <p>Weed edges, a sunken log and a drop-off. Where everyone starts.</p>
-            <p class="fishes">Largemouth Bass, Northern Pike, Topmouth Culter, Bluegill</p></div>
+            <p class="fishes">Largemouth Bass, Northern Pike, Topmouth Culter, Bluegill</p>
+          </div>
         </article>
         <article class="spot">
-          <img src="/assets/media/spot-mountainStream.jpg" width="760" height="945" loading="lazy" alt="Mountain Stream" />
-          <div class="spot-body"><span class="lv">Lv 3</span>
+          <img src="/assets/media/spot-mountainStream.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Mountain Stream" />
+          <span class="lv">Lv 3</span>
+          <div class="spot-body">
             <h3>Mountain Stream</h3>
             <p>Clear riffles and pools. Small fish, light tackle, quick bites.</p>
-            <p class="fishes">Chinese Hooksnout Carp, Banded Stream Barb</p></div>
+            <p class="fishes">Chinese Hooksnout Carp, Banded Stream Barb</p>
+          </div>
         </article>
         <article class="spot">
-          <img src="/assets/media/spot-weedPond.jpg" width="760" height="945" loading="lazy" alt="Lotus Weed Pond" />
-          <div class="spot-body"><span class="lv">Lv 6</span>
+          <img src="/assets/media/spot-weedPond.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Lotus Weed Pond" />
+          <span class="lv">Lv 6</span>
+          <div class="spot-body">
             <h3>Lotus Weed Pond</h3>
             <p>Frog over the pads, and a snakehead that explodes under them.</p>
-            <p class="fishes">Northern Snakehead, Largemouth Bass</p></div>
+            <p class="fishes">Northern Snakehead, Largemouth Bass</p>
+          </div>
         </article>
         <article class="spot">
-          <img src="/assets/media/spot-riverBend.jpg" width="760" height="945" loading="lazy" alt="Big Rock River Bend" />
-          <div class="spot-body"><span class="lv">Lv 7</span>
+          <img src="/assets/media/spot-riverBend.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Big Rock River Bend" />
+          <span class="lv">Lv 7</span>
+          <div class="spot-body">
             <h3>Big Rock River Bend</h3>
             <p>Current seams and boulders. Bounce a crankbait off the rocks.</p>
-            <p class="fishes">Smallmouth Bass, Rainbow Trout</p></div>
+            <p class="fishes">Smallmouth Bass, Rainbow Trout</p>
+          </div>
         </article>
         <article class="spot">
-          <img src="/assets/media/spot-nightDock.jpg" width="760" height="945" loading="lazy" alt="Night Dock" />
-          <div class="spot-body"><span class="lv">Lv 9</span>
+          <img src="/assets/media/spot-nightDock.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Night Dock" />
+          <span class="lv">Lv 9</span>
+          <div class="spot-body">
             <h3>Night Dock</h3>
             <p>Dock lights pull in baitfish. A glow spoon on the fall.</p>
-            <p class="fishes">Walleye, Channel Catfish</p></div>
+            <p class="fishes">Walleye, Channel Catfish</p>
+          </div>
         </article>
         <article class="spot">
-          <img src="/assets/media/spot-rockyJetty.jpg" width="760" height="945" loading="lazy" alt="Inlet Jetty" />
-          <div class="spot-body"><span class="lv">Lv 10</span>
+          <img src="/assets/media/spot-rockyJetty.jpg" width="611" height="760" loading="lazy" decoding="async" alt="Inlet Jetty" />
+          <span class="lv">Lv 10</span>
+          <div class="spot-body">
             <h3>Inlet Jetty</h3>
             <p>Granite rocks and a real tide. Fish the moving water.</p>
-            <p class="fishes">Red Drum, Striped Bass</p></div>
+            <p class="fishes">Red Drum, Striped Bass</p>
+          </div>
         </article></div>
-    </section>
-
-    <section id="play" class="block">
-      <div class="wrap">
-        <div class="sec-head"><h2>How it plays</h2></div>
-        <ol class="play"><li><span class="step">1</span><h3>Cast</h3><p>Turn the phone or drag to put the yellow ring on your spot, then flick up.</p></li><li><span class="step">2</span><h3>Work the lure</h3><p>Turn the reel. Each lure has its own rhythm; the game shows you the first time.</p></li><li><span class="step">3</span><h3>Set the hook</h3><p>Tap when it bites. With the frog, wait until the fish has it.</p></li><li><span class="step">4</span><h3>Fight</h3><p>Keep the tension in the green. Give line when it runs, wind when it goes slack.</p></li></ol>
-        <div class="challenge-promo"><h3>Challenge a friend</h3><p>Send a code. You both fish the same water, weather and fish for 15 minutes; biggest catch wins. No account, no server.</p></div>
       </div>
     </section>
 
-    <section id="support" class="block">
+    <section id="play" class="band band-base play-band">
       <div class="wrap">
-        <div class="sec-head"><h2>Help</h2></div>
+        <div class="sec-head">
+          <p class="sec-eyebrow">06 · On The Water</p>
+          <div class="sec-title-row"><h2>How it plays</h2><p class="sec-intro">Cast, read the retrieve, set the hook, and work the drag.</p></div>
+        </div>
+        <div class="play-layout">
+          <div class="play-main">
+            <ol class="play"><li><span class="step">01</span><h3>Cast</h3><p>Turn the phone or drag to put the yellow ring on your spot, then flick up.</p></li><li><span class="step">02</span><h3>Work the lure</h3><p>Turn the reel. Each lure has its own rhythm; the game shows you the first time.</p></li><li><span class="step">03</span><h3>Set the hook</h3><p>Tap when it bites. With the frog, wait until the fish has it.</p></li><li><span class="step">04</span><h3>Fight</h3><p>Keep the tension in the green. Give line when it runs, wind when it goes slack.</p></li></ol>
+            <div class="challenge-promo">
+              <h3>Challenge a friend</h3>
+              <p>Send a code. You both fish the same water, weather and fish for 15 minutes; biggest catch wins. No account, no server.</p>
+            </div>
+          </div>
+          <div class="play-media">
+            <video class="fight-video" data-src="/assets/media/fight.mp4" poster="/assets/media/fight-poster.jpg" width="720" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="band band-alt support-band">
+      <div class="wrap support-layout">
+        <div class="sec-head">
+          <p class="sec-eyebrow">07 · Support</p>
+          <div class="sec-title-row"><h2>Help</h2><p class="sec-intro">Quick answers for iCloud backup, audio, battery and friend challenges.</p></div>
+        </div>
         <div class="faq"><details><summary>Backup and new phones</summary><p>Open Settings → Backup and pick a folder in iCloud Drive. Every catch is saved there by itself. On a new iPhone, pick the same folder and your level and catches come back. Two phones on one folder are merged.</p></details><details><summary>No sound?</summary><p>The game follows the silent switch. Settings has an option to play sound anyway.</p></details><details><summary>Phone getting warm?</summary><p>Turn on Battery Saver in the game’s Settings, or the iPhone’s Low Power Mode.</p></details><details><summary>Line keeps breaking?</summary><p>Loosen the drag a notch, or pick a stronger line in the tackle box.</p></details><details><summary>A friend sent a challenge link</summary><p>Open it on your iPhone and copy the code. In the game: Settings → Friend Challenge → Enter challenge code.</p></details><details><summary>Contact</summary><p>Send a direct message to <a href="https://x.com/oom_dev" target="_blank" rel="noopener">@oom_dev</a> on X with your iPhone model, iOS version and the game version (bottom of Settings).</p></details></div>
       </div>
     </section>
@@ -792,7 +1086,7 @@
       <a href="https://sdkpod.com/en/" target="_blank" rel="noopener">Made by SDK Pods</a>
     </div>
   </footer>
-  <script src="/assets/forecast.js?v=8" defer></script>
-  <script src="/assets/app.js?v=8" defer></script>
+  <script src="/assets/forecast.js?v=9" defer></script>
+  <script src="/assets/app.js?v=9" defer></script>
 </body>
 </html>

@@ -12,7 +12,15 @@ from data import SPOTS, SPECIES, LURES, CATCHES, T  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
-VER = "8"
+VER = "9"
+
+CATCH_META = {
+    "catch-legendCatch.jpg": (848, 900, "crop-legend"),
+    "catch-bass.jpg": (900, 1126, "crop-bass"),
+    "catch-pike.jpg": (900, 676, "crop-pike"),
+    "catch-catchGolden.jpg": (848, 900, "crop-golden"),
+    "catch-barbCatch.jpg": (848, 900, "crop-barb"),
+}
 
 SP = {s[0]: s for s in SPECIES}
 LU = {l[0]: l for l in LURES}
@@ -67,18 +75,40 @@ def retrieve_svg(lid, k):
     label_surface = "surface" if k == "en" else "水面"
     label_bottom = "bottom" if k == "en" else "水底"
     return f'''<svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="{html.escape(lure_name(lid, k))}">
-  <defs><linearGradient id="water-{lid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a4a"/><stop offset="1" stop-color="#0c2224"/></linearGradient></defs>
+  <defs>
+    <linearGradient id="water-{lid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#194947"/>
+      <stop offset="0.55" stop-color="#0f2c2d"/>
+      <stop offset="1" stop-color="#091a1c"/>
+    </linearGradient>
+    <radialGradient id="dotglow-{lid}">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
   <rect x="0" y="24" width="320" height="106" fill="url(#water-{lid})"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#2a2620"/>
+  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
+  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
   {rock}{weeds}{surface_items}{extra}
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.2" opacity=".7"/>
-  <text x="6" y="18" class="axis">{label_surface}</text><text x="6" y="126" class="axis">{label_bottom}</text>
-  <path d="{d}" fill="none" stroke="#ff9d4d" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>
-  <circle r="5.5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2">
+  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
+  <text x="8" y="16" class="axis">{label_surface}</text><text x="8" y="125" class="axis">{label_bottom}</text>
+  <path d="{d}" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
+  <g>
+    <circle r="11" fill="url(#dotglow-{lid})"/>
+    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
     <animateMotion dur="{dur}s" repeatCount="indefinite" path="{d}"/>
-  </circle>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2"/>
+  </g>
+  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg>'''
+
+
+def sec_head(label, title, sub=None):
+    intro = f'<p class="sec-intro">{sub}</p>' if sub else ""
+    return f'''<div class="sec-head">
+          <p class="sec-eyebrow">{label}</p>
+          <div class="sec-title-row"><h2>{title}</h2>{intro}</div>
+        </div>'''
 
 
 def tier_row(sizes, t):
@@ -92,7 +122,7 @@ def page(k):
     nav = "".join(f'<a href="#{a}">{b}</a>' for a, b in t["nav"])
 
     catches = []
-    for img, sid, w, cm, lid, spot, tier, badge in CATCHES:
+    for idx, (img, sid, w, cm, lid, spot, tier, badge) in enumerate(CATCHES):
         name = t["legendName"] if sid == "legend" else sp_name(sid, k)
         sub = sp_name("smallmouthBass", k) if sid == "legend" else ""
         badges = f'<span class="tag tier-{tier}">{t["tier_key"][tier]}</span>'
@@ -101,11 +131,15 @@ def page(k):
         if badge == "golden":
             badges = f'<span class="tag golden">✦ {t["golden"]}</span>' + badges
         cm_txt = f"{cm} cm" if zh else f"{cm} cm ({cm / 2.54:.1f} in)"
+        cw, ch, crop = CATCH_META.get(img, (900, 955, ""))
+        feat = " catch-feature" if idx == 0 else ""
         catches.append(f'''
-        <figure class="catch">
-          <img src="/assets/media/{img}" width="900" height="955" loading="lazy" alt="{html.escape(name)}" />
-          <figcaption>
+        <figure class="catch{feat} {crop}">
+          <div class="catch-media">
+            <img src="/assets/media/{img}" width="{cw}" height="{ch}" loading="lazy" decoding="async" alt="{html.escape(name)}" />
             <div class="badges">{badges}</div>
+          </div>
+          <figcaption>
             <h3>{html.escape(name)}{f' <small>{html.escape(sub)}</small>' if sub else ''}</h3>
             <p class="num">{kg(w, k)} · {cm_txt}</p>
             <p class="meta">{html.escape(lure_name(lid, k))} · {html.escape(spot_name(spot, k))}</p>
@@ -121,11 +155,15 @@ def page(k):
         lure_btns.append(f'<button type="button" class="lure-btn" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="lp-{lid}" id="lb-{lid}" data-lure="{lid}">{lure_svg(lid)}<span>{html.escape(lure_name(lid, k, True))}</span></button>')
         lure_panels.append(f'''
         <div class="lure-panel" role="tabpanel" id="lp-{lid}" aria-labelledby="lb-{lid}"{'' if i == 0 else ' hidden'}>
-          <div class="lure-head">{lure_svg(lid, "lure-big")}<div><h3>{html.escape(lure_name(lid, k))}</h3>
-            <ul class="specs"><li><b>{t["weight"]}</b>{l[2]:g} g</li><li><b>{t["depth"]}</b>{depth}</li><li><b>{t["unlock"]}</b>{l[1]}</li></ul></div></div>
-          {retrieve_svg(lid, k)}
-          <p class="how">{html.escape(l[7] if zh else l[6])}</p>
-          {f'<p class="eats"><b>{t["eats"]}</b> {html.escape(eat_txt)}</p>' if eaters else ''}
+          <div class="lure-head">
+            <div class="lure-title">{lure_svg(lid, "lure-big")}<div><h3>{html.escape(lure_name(lid, k))}</h3></div></div>
+            <ul class="specs"><li><b>{t["weight"]}</b><span>{l[2]:g} g</span></li><li><b>{t["depth"]}</b><span>{depth}</span></li><li><b>{t["unlock"]}</b><span>{l[1]}</span></li></ul>
+          </div>
+          <div class="retrieve-wrap">{retrieve_svg(lid, k)}</div>
+          <div class="lure-notes">
+            <p class="how">{html.escape(l[7] if zh else l[6])}</p>
+            {f'<p class="eats"><b>{t["eats"]}</b> {html.escape(eat_txt)}</p>' if eaters else ''}
+          </div>
         </div>''')
 
     species = []
@@ -135,13 +173,17 @@ def page(k):
         lures = "".join(f'<li>{lure_svg(x, "mini")}<span>{html.escape(lure_name(x, k, True))}</span></li>' for x in s[5])
         species.append(f'''
         <article class="fish">
-          <img src="/assets/fish/{sid}.jpg" width="520" height="303" loading="lazy" alt="{html.escape(sp_name(sid, k))}" />
+          <div class="fish-media"><img src="/assets/fish/{sid}.jpg" width="520" height="303" loading="lazy" decoding="async" alt="{html.escape(sp_name(sid, k))}" /></div>
           <div class="fish-body">
-            <h3>{html.escape(sp_name(sid, k))}</h3>
-            <p class="sci">{s[3]}</p>
+            <div class="fish-head">
+              <h3>{html.escape(sp_name(sid, k))}</h3>
+              <p class="sci">{s[3]}</p>
+            </div>
             {tier_row(s[4], t)}
-            <p class="row"><b>{t["best"]}</b></p><ul class="fav">{lures}</ul>
-            <p class="row"><b>{t["where"]}</b> {html.escape(("、" if zh else ", ").join(spot_name(x, k) for x in spots))}</p>
+            <div class="fish-meta">
+              <p class="row"><b>{t["best"]}</b></p><ul class="fav">{lures}</ul>
+              <p class="row where"><b>{t["where"]}</b> <span>{html.escape(("、" if zh else ", ").join(spot_name(x, k) for x in spots))}</span></p>
+            </div>
           </div>
         </article>''')
 
@@ -150,14 +192,16 @@ def page(k):
         names = ("、" if zh else ", ").join(sp_name(f, k) for f in fish)
         spots.append(f'''
         <article class="spot">
-          <img src="/assets/media/spot-{sid}.jpg" width="760" height="945" loading="lazy" alt="{html.escape(zhn if zh else en)}" />
-          <div class="spot-body"><span class="lv">Lv {lvl}</span>
+          <img src="/assets/media/spot-{sid}.jpg" width="611" height="760" loading="lazy" decoding="async" alt="{html.escape(zhn if zh else en)}" />
+          <span class="lv">Lv {lvl}</span>
+          <div class="spot-body">
             <h3>{html.escape(zhn if zh else en)}</h3>
             <p>{html.escape(note_zh if zh else note_en)}</p>
-            <p class="fishes">{html.escape(names)}</p></div>
+            <p class="fishes">{html.escape(names)}</p>
+          </div>
         </article>''')
 
-    play = "".join(f'<li><span class="step">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(t["play"]))
+    play = "".join(f'<li><span class="step">{i + 1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(t["play"]))
     faq = "".join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in t["faq"])
     badges = "".join(f"<li>{b}</li>" for b in t["badges"])
     canon = "https://lunkercast.com" + t["path"]
@@ -202,20 +246,43 @@ def page(k):
 
   <main>
     <section class="hero">
-      <video class="hero-video" src="/assets/media/fight.mp4" poster="/assets/media/fight-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <div class="hero-shade"></div>
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
+          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <script>
+      (function(){{
+        var v = document.getElementById("hero-video");
+        if (!v) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {{ v.remove(); return; }}
+        var wide = window.innerWidth > window.innerHeight;
+        var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
+        v.poster = base + ".jpg";
+        v.src = base + ".mp4";
+        v.autoplay = true;
+        v.preload = "auto";
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){{}});
+      }})();
+      </script>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="kicker">{t["kicker"]}</p>
-        <h1>{t["h1"]}</h1>
-        <p class="lede">{t["lede"]}</p>
-        <ul class="chips">{badges}</ul>
-        <div class="cta"><a class="btn" aria-disabled="true">{t["cta"]}</a><a class="btn ghost" href="#forecast">{t["cta2"]}</a></div>
+        <div class="hero-copy">
+          <p class="kicker">{t["kicker"]}</p>
+          <h1>{t["h1"]}</h1>
+          <p class="lede">{t["lede"]}</p>
+          <ul class="chips">{badges}</ul>
+          <div class="cta"><a class="btn" aria-disabled="true">{t["cta"]}</a><a class="btn ghost" href="#forecast">{t["cta2"]}</a></div>
+        </div>
       </div>
     </section>
 
-    <section id="forecast" class="block forecast">
+    <section id="forecast" class="band band-alt forecast">
       <div class="wrap">
-        <div class="sec-head"><h2>{t["f_title"]}</h2><p>{t["f_sub"]}</p></div>
+        {sec_head(t["f_label"], t["f_title"], t["f_sub"])}
         <div id="fc" class="fc" data-lang="{k}">
           <div class="fc-spots" role="tablist" aria-label="{t["f_title"]}"></div>
           <div class="fc-main"><noscript>{'需要开启 JavaScript 才能看到实时鱼情。' if zh else 'Turn on JavaScript to see the live bite.'}</noscript></div>
@@ -223,14 +290,16 @@ def page(k):
       </div>
     </section>
 
-    <section id="wall" class="block">
-      <div class="wrap sec-head"><h2>{t["wall_title"]}</h2><p>{t["wall_sub"]}</p></div>
-      <div class="rail catches">{"".join(catches)}</div>
+    <section id="wall" class="band band-base wall">
+      <div class="wrap">
+        {sec_head(t["wall_label"], t["wall_title"], t["wall_sub"])}
+        <div class="catch-grid">{"".join(catches)}</div>
+      </div>
     </section>
 
-    <section id="lures" class="block">
+    <section id="lures" class="band band-alt lures">
       <div class="wrap">
-        <div class="sec-head"><h2>{t["lure_title"]}</h2><p>{t["lure_sub"]}</p></div>
+        {sec_head(t["lure_label"], t["lure_title"], t["lure_sub"])}
         <div class="tacklebox">
           <div class="lure-grid" role="tablist" aria-label="{t["lure_title"]}">{"".join(lure_btns)}</div>
           <div class="lure-stage">{"".join(lure_panels)}</div>
@@ -238,29 +307,41 @@ def page(k):
       </div>
     </section>
 
-    <section id="species" class="block">
+    <section id="species" class="band band-base species">
       <div class="wrap">
-        <div class="sec-head"><h2>{t["species_title"]}</h2><p>{t["species_sub"]}</p></div>
+        {sec_head(t["species_label"], t["species_title"], t["species_sub"])}
         <div class="fish-grid">{"".join(species)}</div>
       </div>
     </section>
 
-    <section id="spots" class="block">
-      <div class="wrap sec-head"><h2>{t["spots_title"]}</h2><p>{t["spots_sub"]}</p></div>
-      <div class="rail spots">{"".join(spots)}</div>
-    </section>
-
-    <section id="play" class="block">
+    <section id="spots" class="band band-alt spots-band">
       <div class="wrap">
-        <div class="sec-head"><h2>{t["play_title"]}</h2></div>
-        <ol class="play">{play}</ol>
-        <div class="challenge-promo"><h3>{t["ch_title"]}</h3><p>{t["ch_text"]}</p></div>
+        {sec_head(t["spots_label"], t["spots_title"], t["spots_sub"])}
+        <div class="spot-grid">{"".join(spots)}</div>
       </div>
     </section>
 
-    <section id="support" class="block">
+    <section id="play" class="band band-base play-band">
       <div class="wrap">
-        <div class="sec-head"><h2>{t["help_title"]}</h2></div>
+        {sec_head(t["play_label"], t["play_title"], t["play_sub"])}
+        <div class="play-layout">
+          <div class="play-main">
+            <ol class="play">{play}</ol>
+            <div class="challenge-promo">
+              <h3>{t["ch_title"]}</h3>
+              <p>{t["ch_text"]}</p>
+            </div>
+          </div>
+          <div class="play-media">
+            <video class="fight-video" data-src="/assets/media/fight.mp4" poster="/assets/media/fight-poster.jpg" width="720" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="band band-alt support-band">
+      <div class="wrap support-layout">
+        {sec_head(t["help_label"], t["help_title"], t["help_sub"])}
         <div class="faq">{faq}</div>
       </div>
     </section>
