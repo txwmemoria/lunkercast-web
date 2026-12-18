@@ -171,12 +171,12 @@ img { max-width: 100%; height: auto; display: block; }
   z-index: -1;
   background:
     linear-gradient(180deg,
-      rgb(8 18 16 / 0.62) 0%,
-      rgb(8 18 16 / 0.16) 17%,
-      rgb(8 18 16 / 0.08) 32%,
-      rgb(8 18 16 / 0.46) 43%,
-      rgb(8 18 16 / 0.78) 58%,
-      rgb(8 18 16 / 0.93) 78%,
+      rgb(8 18 16 / 0.45) 0%,
+      transparent 14%,
+      transparent 36%,
+      rgb(8 18 16 / 0.45) 50%,
+      rgb(8 18 16 / 0.8) 70%,
+      rgb(8 18 16 / 0.93) 86%,
       var(--bg) 100%);
 }
 .hero-inner {
@@ -302,16 +302,12 @@ img { max-width: 100%; height: auto; display: block; }
   }
   .hero-shade {
     background:
-      linear-gradient(90deg,
-        rgb(8 18 16 / 0.90) 0%,
-        rgb(8 18 16 / 0.78) 38%,
-        rgb(8 18 16 / 0.28) 64%,
-        rgb(8 18 16 / 0.05) 100%),
+      radial-gradient(70% 85% at 18% 62%, rgb(8 18 16 / 0.62) 0%, rgb(8 18 16 / 0.34) 55%, transparent 80%),
       linear-gradient(180deg,
-        rgb(8 18 16 / 0.56) 0%,
-        transparent 16%,
-        transparent 74%,
-        rgb(8 18 16 / 0.84) 92%,
+        rgb(8 18 16 / 0.42) 0%,
+        transparent 14%,
+        transparent 80%,
+        rgb(8 18 16 / 0.7) 94%,
         var(--bg) 100%);
   }
   .hero-inner {
@@ -1395,3 +1391,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   text-decoration: none;
 }
 .foot a:hover { color: var(--ink); }
+
+/* ---------- line breaking (Chinese especially) ---------- */
+:lang(zh-Hans) { line-break: strict; }
+p, li, figcaption, summary, .lede, dd { text-wrap: pretty; }
+h1, h2, h3, .sec-head p, .spot p, .catch .meta, .tile b, .tile small, .fc-lines p, .how, .eats { text-wrap: balance; }
+.brand, .tag, .chips li, .fav li, .tiers li, .lv, .specs li, .fc-chip .n, .fc-chip .m, .lure-btn span, .kicker,
+.btn, .top nav a, .catch h3 small, .num, .k, .moodring span { white-space: nowrap; }
+
+/* Warm the dawn a little and keep hero text crisp over the lighter scrim. */
+.hero-poster, .hero-video { filter: saturate(1.18) contrast(1.06) brightness(1.04); }
+.hero-copy h1, .hero-copy .lede, .hero-copy .kicker { text-shadow: 0 2px 18px rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.5); }
+/* Chinese: break lines only at punctuation and spaces, never inside a word; very long runs may still break. */
+:lang(zh-Hans) :is(h1, h2, h3, p, li, summary, figcaption, small, b, .tile, .k) { word-break: keep-all; overflow-wrap: anywhere; }
+
+.phr { display: inline-block; }

@@ -19,7 +19,7 @@
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
-  <link rel="stylesheet" href="/assets/site.css?v=9" />
+  <link rel="stylesheet" href="/assets/site.css?v=13" />
 </head>
 <body class="home">
   <header class="top">
@@ -36,7 +36,7 @@
       <div class="hero-media" aria-hidden="true">
         <picture>
           <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
-          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
+          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1320" height="880" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
@@ -48,7 +48,9 @@
         var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
-        v.src = base + ".mp4";
+        // Safari plays HEVC: same picture at about 60 % of the size.
+        var hevc = v.canPlayType && v.canPlayType('video/mp4; codecs="hvc1"');
+        v.src = base + (hevc ? "-hevc.mp4" : ".mp4");
         v.autoplay = true;
         v.preload = "auto";
         var p = v.play();
@@ -60,7 +62,7 @@
         <div class="hero-copy">
           <p class="kicker">iPhone 路亚钓鱼游戏 · Lunkercast</p>
           <h1>选对饵，<br>读懂水，<br>亲手遛上来。</h1>
-          <p class="lede">每种饵都有自己的手法；天气、季节和潮水按真实时间走；中鱼之后，竿子、鱼线和卸力全在你手里。</p>
+          <p class="lede"><span class="phr">每种饵都有自己的手法；</span><span class="phr">天气、季节和潮水按真实时间走；</span><span class="phr">中鱼之后，</span><span class="phr">竿子、鱼线和卸力全在你手里。</span></p>
           <ul class="chips"><li>即将上架 App Store</li><li>离线可玩</li><li>无广告</li><li>iOS 18 及以上</li></ul>
           <div class="cta"><a class="btn" aria-disabled="true">还没有上架</a><a class="btn ghost" href="#forecast">看今日鱼情 ↓</a></div>
         </div>
@@ -71,7 +73,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">01 · 实时鱼情</p>
-          <div class="sec-title-row"><h2>今日鱼情</h2><p class="sec-intro">实时计算，和游戏用的是同一个时钟：现在打开游戏，鱼口就是这样。</p></div>
+          <div class="sec-title-row"><h2>今日鱼情</h2><p class="sec-intro"><span class="phr">实时计算，</span><span class="phr">和游戏用的是同一个时钟：</span><span class="phr">现在打开游戏，</span><span class="phr">鱼口就是这样。</span></p></div>
         </div>
         <div id="fc" class="fc" data-lang="zh">
           <div class="fc-spots" role="tablist" aria-label="今日鱼情"></div>
@@ -84,7 +86,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">02 · 渔获墙</p>
-          <div class="sec-title-row"><h2>刚出水</h2><p class="sec-intro">游戏里真实的渔获，称过、量过。</p></div>
+          <div class="sec-title-row"><h2>刚出水</h2><p class="sec-intro"><span class="phr">游戏里真实的渔获，</span><span class="phr">称过、量过。</span></p></div>
         </div>
         <div class="catch-grid">
         <figure class="catch catch-feature crop-legend">
@@ -149,7 +151,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">03 · 拟饵图鉴</p>
-          <div class="sec-title-row"><h2>饵盒</h2><p class="sec-intro">9 种饵，9 种手法。点一个看它在水里怎么走。</p></div>
+          <div class="sec-title-row"><h2>饵盒</h2><p class="sec-intro"><span class="phr">9 种饵，</span><span class="phr">9 种手法。</span><span class="phr">点一个看它在水里怎么走。</span></p></div>
         </div>
         <div class="tacklebox">
           <div class="lure-grid" role="tablist" aria-label="饵盒"><button type="button" class="lure-btn" role="tab" aria-selected="true" aria-controls="lp-spinner" id="lb-spinner" data-lure="spinner"><svg class="lure-art" viewBox="0 0 120 48" aria-hidden="true">
@@ -240,7 +242,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">读秒控层，匀速收线保持泳层。</p>
+            <p class="how"><span class="phr">读秒控层，</span><span class="phr">匀速收线保持泳层。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 白斑狗鱼、美国红鱼、虹鳟、马口、溪石斑</p>
           </div>
         </div>
@@ -283,7 +285,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">收线潜至 1.2 米，抽两下停一下等咬口。</p>
+            <p class="how"><span class="phr">收线潜至 1.2 米，</span><span class="phr">抽两下停一下等咬口。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 大口黑鲈、白斑狗鱼、条纹鲈、白眼鱼、虹鳟、翘嘴、马口、溪石斑</p>
           </div>
         </div>
@@ -323,7 +325,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">沉底后跳一下停一下，不怕挂草。</p>
+            <p class="how"><span class="phr">沉底后跳一下停一下，</span><span class="phr">不怕挂草。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 大口黑鲈、美国红鱼、斑点叉尾鮰、黑鱼、蓝鳃太阳鱼、溪石斑</p>
           </div>
         </div>
@@ -366,7 +368,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">在明水面一抽一停，等水纹散开。清晨和傍晚最好用。</p>
+            <p class="how"><span class="phr">在明水面一抽一停，</span><span class="phr">等水纹散开。</span><span class="phr">清晨和傍晚最好用。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 条纹鲈、黑鱼、翘嘴、蓝鳃太阳鱼</p>
           </div>
         </div>
@@ -408,7 +410,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">点一下跳一步，能过荷叶；炸水后等一拍再刺鱼。</p>
+            <p class="how"><span class="phr">点一下跳一步，</span><span class="phr">能过荷叶；</span><span class="phr">炸水后等一拍再刺鱼。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 黑鱼</p>
           </div>
         </div>
@@ -451,7 +453,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">匀速收线让它下潜，碰石头弹开时最容易咬口；挂住了就停手，让它浮出来。</p>
+            <p class="how"><span class="phr">匀速收线让它下潜，</span><span class="phr">碰石头弹开时最容易咬口；</span><span class="phr">挂住了就停手，</span><span class="phr">让它浮出来。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 小口黑鲈、白斑狗鱼</p>
           </div>
         </div>
@@ -494,7 +496,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">先沉下去，抬竿后让它飘落。鱼多在下落时咬。</p>
+            <p class="how"><span class="phr">先沉下去，</span><span class="phr">抬竿后让它飘落。</span><span class="phr">鱼多在下落时咬。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 白眼鱼、斑点叉尾鮰、翘嘴、马口</p>
           </div>
         </div>
@@ -536,7 +538,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">贴底慢拖，轻跳一下，咬口多在下落时。</p>
+            <p class="how"><span class="phr">贴底慢拖，</span><span class="phr">轻跳一下，</span><span class="phr">咬口多在下落时。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 大口黑鲈、小口黑鲈、美国红鱼、斑点叉尾鮰</p>
           </div>
         </div>
@@ -577,7 +579,7 @@
   <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
           <div class="lure-notes">
-            <p class="how">铅坠贴底原地不动，轻抖竿尖。感到轻顿立刻扬竿。</p>
+            <p class="how"><span class="phr">铅坠贴底原地不动，</span><span class="phr">轻抖竿尖。</span><span class="phr">感到轻顿立刻扬竿。</span></p>
             <p class="eats"><b>爱吃它的鱼</b> 小口黑鲈、条纹鲈、白眼鱼、虹鳟、蓝鳃太阳鱼</p>
           </div>
         </div></div>
@@ -589,7 +591,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">04 · 鱼种档案</p>
-          <div class="sec-title-row"><h2>鱼种图鉴</h2><p class="sec-intro">13 种鱼，各有脾气。超过对应重量就拿到那一档勋章。</p></div>
+          <div class="sec-title-row"><h2>鱼种图鉴</h2><p class="sec-intro"><span class="phr">13 种鱼，</span><span class="phr">各有脾气。</span><span class="phr">超过对应重量就拿到那一档勋章。</span></p></div>
         </div>
         <div class="fish-grid">
         <article class="fish">
@@ -599,7 +601,7 @@
               <h3>大口黑鲈</h3>
               <p class="sci">Micropterus salmoides</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>800 g</span></li><li class="t1"><b>银</b><span>1.5 kg</span></li><li class="t2"><b>金</b><span>2.5 kg</span></li><li class="t3"><b>钻</b><span>3.6 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>800 g</span></li><li class="t1"><b>银</b><span>1.5 kg</span></li><li class="t2"><b>金</b><span>2.5 kg</span></li><li class="t3"><b>钻</b><span>3.6 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -627,7 +629,7 @@
               <h3>小口黑鲈</h3>
               <p class="sci">Micropterus dolomieu</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>700 g</span></li><li class="t1"><b>银</b><span>1.2 kg</span></li><li class="t2"><b>金</b><span>2 kg</span></li><li class="t3"><b>钻</b><span>2.8 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>700 g</span></li><li class="t1"><b>银</b><span>1.2 kg</span></li><li class="t2"><b>金</b><span>2 kg</span></li><li class="t3"><b>钻</b><span>2.8 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-crk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5a1e"/><stop offset=".5" stop-color="#c7d43a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs>
@@ -656,7 +658,7 @@
               <h3>白斑狗鱼</h3>
               <p class="sci">Esox lucius</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>3.8 kg</span></li><li class="t2"><b>金</b><span>6.5 kg</span></li><li class="t3"><b>钻</b><span>10 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>3.8 kg</span></li><li class="t2"><b>金</b><span>6.5 kg</span></li><li class="t3"><b>钻</b><span>10 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -688,7 +690,7 @@
               <h3>美国红鱼</h3>
               <p class="sci">Sciaenops ocellatus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>2.5 kg</span></li><li class="t1"><b>银</b><span>4.5 kg</span></li><li class="t2"><b>金</b><span>8 kg</span></li><li class="t3"><b>钻</b><span>12 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>2.5 kg</span></li><li class="t1"><b>银</b><span>4.5 kg</span></li><li class="t2"><b>金</b><span>8 kg</span></li><li class="t3"><b>钻</b><span>12 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -716,7 +718,7 @@
               <h3>条纹鲈</h3>
               <p class="sci">Morone saxatilis</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>4 kg</span></li><li class="t2"><b>金</b><span>7 kg</span></li><li class="t3"><b>钻</b><span>11 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>4 kg</span></li><li class="t2"><b>金</b><span>7 kg</span></li><li class="t3"><b>钻</b><span>11 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
@@ -746,7 +748,7 @@
               <h3>白眼鱼</h3>
               <p class="sci">Sander vitreus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>1 kg</span></li><li class="t1"><b>银</b><span>1.8 kg</span></li><li class="t2"><b>金</b><span>3 kg</span></li><li class="t3"><b>钻</b><span>4.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>1 kg</span></li><li class="t1"><b>银</b><span>1.8 kg</span></li><li class="t2"><b>金</b><span>3 kg</span></li><li class="t3"><b>钻</b><span>4.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><radialGradient id="g-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#eaffc4"/><stop offset=".6" stop-color="#9ef06c"/><stop offset="1" stop-color="#3f8a2c"/></radialGradient>
@@ -776,7 +778,7 @@
               <h3>斑点叉尾鮰</h3>
               <p class="sci">Ictalurus punctatus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>3.5 kg</span></li><li class="t2"><b>金</b><span>6 kg</span></li><li class="t3"><b>钻</b><span>8.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>2 kg</span></li><li class="t1"><b>银</b><span>3.5 kg</span></li><li class="t2"><b>金</b><span>6 kg</span></li><li class="t3"><b>钻</b><span>8.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -804,7 +806,7 @@
               <h3>虹鳟</h3>
               <p class="sci">Oncorhynchus mykiss</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>600 g</span></li><li class="t1"><b>银</b><span>1.1 kg</span></li><li class="t2"><b>金</b><span>2 kg</span></li><li class="t3"><b>钻</b><span>3 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>600 g</span></li><li class="t1"><b>银</b><span>1.1 kg</span></li><li class="t2"><b>金</b><span>2 kg</span></li><li class="t3"><b>钻</b><span>3 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -834,7 +836,7 @@
               <h3>黑鱼</h3>
               <p class="sci">Channa argus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>1.5 kg</span></li><li class="t1"><b>银</b><span>2.8 kg</span></li><li class="t2"><b>金</b><span>4.5 kg</span></li><li class="t3"><b>钻</b><span>6.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>1.5 kg</span></li><li class="t1"><b>银</b><span>2.8 kg</span></li><li class="t2"><b>金</b><span>4.5 kg</span></li><li class="t3"><b>钻</b><span>6.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M22,24 Q30,10 56,11 Q80,12 84,24 Q80,36 56,37 Q30,38 22,24Z" fill="#4c8b3a"/>
@@ -862,7 +864,7 @@
               <h3>翘嘴</h3>
               <p class="sci">Culter alburnus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>800 g</span></li><li class="t1"><b>银</b><span>1.8 kg</span></li><li class="t2"><b>金</b><span>3.5 kg</span></li><li class="t3"><b>钻</b><span>4.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>800 g</span></li><li class="t1"><b>银</b><span>1.8 kg</span></li><li class="t2"><b>金</b><span>3.5 kg</span></li><li class="t3"><b>钻</b><span>4.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
@@ -894,7 +896,7 @@
               <h3>蓝鳃太阳鱼</h3>
               <p class="sci">Lepomis macrochirus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>180 g</span></li><li class="t1"><b>银</b><span>300 g</span></li><li class="t2"><b>金</b><span>450 g</span></li><li class="t3"><b>钻</b><span>620 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>180 g</span></li><li class="t1"><b>银</b><span>300 g</span></li><li class="t2"><b>金</b><span>450 g</span></li><li class="t3"><b>钻</b><span>620 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -921,7 +923,7 @@
               <h3>马口</h3>
               <p class="sci">Opsariichthys bidens</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>70 g</span></li><li class="t1"><b>银</b><span>120 g</span></li><li class="t2"><b>金</b><span>170 g</span></li><li class="t3"><b>钻</b><span>220 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>70 g</span></li><li class="t1"><b>银</b><span>120 g</span></li><li class="t2"><b>金</b><span>170 g</span></li><li class="t3"><b>钻</b><span>220 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -953,7 +955,7 @@
               <h3>溪石斑</h3>
               <p class="sci">Onychostoma barbatulum</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>铜</b><span>80 g</span></li><li class="t1"><b>银</b><span>140 g</span></li><li class="t2"><b>金</b><span>210 g</span></li><li class="t3"><b>钻</b><span>270 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>铜</b><span>80 g</span></li><li class="t1"><b>银</b><span>140 g</span></li><li class="t2"><b>金</b><span>210 g</span></li><li class="t3"><b>钻</b><span>270 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>最爱</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -982,7 +984,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">05 · 六大水域</p>
-          <div class="sec-title-row"><h2>钓点</h2><p class="sec-intro">6 个钓点，每个 3 个钓位。等级越高，开放的水越多。</p></div>
+          <div class="sec-title-row"><h2>钓点</h2><p class="sec-intro"><span class="phr">6 个钓点，</span><span class="phr">每个 3 个钓位。</span><span class="phr">等级越高，</span><span class="phr">开放的水越多。</span></p></div>
         </div>
         <div class="spot-grid">
         <article class="spot">
@@ -990,7 +992,7 @@
           <span class="lv">Lv 1</span>
           <div class="spot-body">
             <h3>清晨水库湾</h3>
-            <p>草边、倒木和陡坡，人人从这里起步。</p>
+            <p><span class="phr">草边、倒木和陡坡，</span><span class="phr">人人从这里起步。</span></p>
             <p class="fishes">大口黑鲈、白斑狗鱼、翘嘴、蓝鳃太阳鱼</p>
           </div>
         </article>
@@ -999,7 +1001,7 @@
           <span class="lv">Lv 3</span>
           <div class="spot-body">
             <h3>山溪</h3>
-            <p>清澈的急流和深潭，鱼小手轻，口快。</p>
+            <p><span class="phr">清澈的急流和深潭，</span><span class="phr">鱼小手轻，</span><span class="phr">口快。</span></p>
             <p class="fishes">马口、溪石斑</p>
           </div>
         </article>
@@ -1008,7 +1010,7 @@
           <span class="lv">Lv 6</span>
           <div class="spot-body">
             <h3>草塘荷塘</h3>
-            <p>雷蛙走荷叶，黑鱼在叶下炸水。</p>
+            <p><span class="phr">雷蛙走荷叶，</span><span class="phr">黑鱼在叶下炸水。</span></p>
             <p class="fishes">黑鱼、大口黑鲈</p>
           </div>
         </article>
@@ -1017,7 +1019,7 @@
           <span class="lv">Lv 7</span>
           <div class="spot-body">
             <h3>大石河湾</h3>
-            <p>流水夹缝和大石头，摇滚饵碰石最灵。</p>
+            <p><span class="phr">流水夹缝和大石头，</span><span class="phr">摇滚饵碰石最灵。</span></p>
             <p class="fishes">小口黑鲈、虹鳟</p>
           </div>
         </article>
@@ -1026,7 +1028,7 @@
           <span class="lv">Lv 9</span>
           <div class="spot-body">
             <h3>夜钓码头</h3>
-            <p>码头灯引来小鱼，夜光匙下落时咬口。</p>
+            <p><span class="phr">码头灯引来小鱼，</span><span class="phr">夜光匙下落时咬口。</span></p>
             <p class="fishes">白眼鱼、斑点叉尾鮰</p>
           </div>
         </article>
@@ -1035,7 +1037,7 @@
           <span class="lv">Lv 10</span>
           <div class="spot-body">
             <h3>入海口石堤</h3>
-            <p>花岗岩堤和真实潮汐，流水才是好时候。</p>
+            <p><span class="phr">花岗岩堤和真实潮汐，</span><span class="phr">流水才是好时候。</span></p>
             <p class="fishes">美国红鱼、条纹鲈</p>
           </div>
         </article></div>
@@ -1046,14 +1048,14 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-eyebrow">06 · 上手指南</p>
-          <div class="sec-title-row"><h2>怎么玩</h2><p class="sec-intro">抛竿、操饵、刺鱼、控线遛鱼，全程自己拿捏。</p></div>
+          <div class="sec-title-row"><h2>怎么玩</h2><p class="sec-intro"><span class="phr">抛竿、操饵、刺鱼、控线遛鱼，</span><span class="phr">全程自己拿捏。</span></p></div>
         </div>
         <div class="play-layout">
           <div class="play-main">
-            <ol class="play"><li><span class="step">01</span><h3>抛竿</h3><p>转动手机或拖动，把黄色落点圈放到想钓的位置，向上一甩。</p></li><li><span class="step">02</span><h3>操饵</h3><p>转动渔轮收线。每种饵节奏不同，第一次用时会教你。</p></li><li><span class="step">03</span><h3>刺鱼</h3><p>咬口时点一下。用雷蛙要等鱼吞稳。</p></li><li><span class="step">04</span><h3>遛鱼</h3><p>让张力留在绿区。鱼冲就松，线松就收。</p></li></ol>
+            <ol class="play"><li><span class="step">01</span><h3>抛竿</h3><p><span class="phr">转动手机或拖动，</span><span class="phr">把黄色落点圈放到想钓的位置，</span><span class="phr">向上一甩。</span></p></li><li><span class="step">02</span><h3>操饵</h3><p><span class="phr">转动渔轮收线。</span><span class="phr">每种饵节奏不同，</span><span class="phr">第一次用时会教你。</span></p></li><li><span class="step">03</span><h3>刺鱼</h3><p><span class="phr">咬口时点一下。</span><span class="phr">用雷蛙要等鱼吞稳。</span></p></li><li><span class="step">04</span><h3>遛鱼</h3><p><span class="phr">让张力留在绿区。</span><span class="phr">鱼冲就松，</span><span class="phr">线松就收。</span></p></li></ol>
             <div class="challenge-promo">
               <h3>和朋友比一场</h3>
-              <p>发一串挑战码，两人在同一片水、同样的天气和鱼群里各钓 15 分钟，比谁的鱼最大。不用注册，不用服务器。</p>
+              <p><span class="phr">发一串挑战码，</span><span class="phr">两人在同一片水、同样的天气和鱼群里各钓 15 分钟，</span><span class="phr">比谁的鱼最大。</span><span class="phr">不用注册，</span><span class="phr">不用服务器。</span></p>
             </div>
           </div>
           <div class="play-media">
@@ -1067,7 +1069,7 @@
       <div class="wrap support-layout">
         <div class="sec-head">
           <p class="sec-eyebrow">07 · 常见问题</p>
-          <div class="sec-title-row"><h2>帮助</h2><p class="sec-intro">关于云盘备份、声音、省电和好友挑战的说明。</p></div>
+          <div class="sec-title-row"><h2>帮助</h2><p class="sec-intro"><span class="phr">关于云盘备份、声音、省电和好友挑战的说明。</span></p></div>
         </div>
         <div class="faq"><details><summary>备份和换手机</summary><p>打开“设置 → 进度备份”，选一个 iCloud 云盘里的文件夹，之后每次渔获都会自动保存。换新手机选同一个文件夹，等级和渔获就回来了。两台手机选同一个文件夹，记录会合并。</p></details><details><summary>没有声音？</summary><p>游戏默认遵循静音开关。可以在设置里打开“忽略静音开关播放声音”。</p></details><details><summary>手机发热？</summary><p>在游戏设置里打开“省电画质”，或打开 iPhone 的低电量模式。</p></details><details><summary>总是断线？</summary><p>把卸力调松一格，或在钓具盒里换更结实的线。</p></details><details><summary>朋友发来挑战链接</summary><p>在 iPhone 上打开链接，复制挑战码，然后在游戏里打开“设置 → 好友挑战 → 输入挑战码”。</p></details><details><summary>联系我们</summary><p>在 X 上给 <a href="https://x.com/oom_dev" target="_blank" rel="noopener">@oom_dev</a> 发私信，写上手机型号、系统版本和游戏版本（在设置最下方）。</p></details></div>
       </div>
@@ -1082,7 +1084,7 @@
       <a href="https://sdkpod.com/zh/" target="_blank" rel="noopener">SDK Pods 出品</a>
     </div>
   </footer>
-  <script src="/assets/forecast.js?v=9" defer></script>
-  <script src="/assets/app.js?v=9" defer></script>
+  <script src="/assets/forecast.js?v=13" defer></script>
+  <script src="/assets/app.js?v=13" defer></script>
 </body>
 </html>

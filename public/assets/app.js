@@ -53,7 +53,7 @@
     hotNow: "爆口中，还剩", nextHot: "下一波爆口", noHot: "一小时内没有爆口", in: "后",
     now: "现在", m30: "30 分钟", m60: "60 分钟", strip: "未来一小时的鱼口",
     sky: { clear: "晴", partlyCloudy: "多云", overcast: "阴", rain: "雨" },
-    wind: function (w) { return "风 " + w.toFixed(1) + " 米/秒"; },
+    wind: function (w) { return "风\u00a0" + w.toFixed(1) + "\u00a0米/秒"; },
     pressure: { falling: "气压下降", steady: "气压平稳", rising: "气压上升" },
     pressureNote: { falling: "锋面前，鱼口好", steady: "正常", rising: "锋面过后，鱼偏懒" },
     water: "水温", weather: "天气", press: "气压", season: "当季", none: "暂无突出鱼种",

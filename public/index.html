@@ -23,7 +23,7 @@
       if (!pick && /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "")) location.replace("/zh/" + location.hash);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=9" />
+  <link rel="stylesheet" href="/assets/site.css?v=13" />
 </head>
 <body class="home">
   <header class="top">
@@ -40,7 +40,7 @@
       <div class="hero-media" aria-hidden="true">
         <picture>
           <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
-          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
+          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1320" height="880" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
@@ -52,7 +52,9 @@
         var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
-        v.src = base + ".mp4";
+        // Safari plays HEVC: same picture at about 60 % of the size.
+        var hevc = v.canPlayType && v.canPlayType('video/mp4; codecs="hvc1"');
+        v.src = base + (hevc ? "-hevc.mp4" : ".mp4");
         v.autoplay = true;
         v.preload = "auto";
         var p = v.play();
@@ -603,7 +605,7 @@
               <h3>Largemouth Bass</h3>
               <p class="sci">Micropterus salmoides</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.5 kg</span></li><li class="t2"><b>Gold</b><span>2.5 kg</span></li><li class="t3"><b>Diamond</b><span>3.6 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.5 kg</span></li><li class="t2"><b>Gold</b><span>2.5 kg</span></li><li class="t3"><b>Diamond</b><span>3.6 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -631,7 +633,7 @@
               <h3>Smallmouth Bass</h3>
               <p class="sci">Micropterus dolomieu</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>700 g</span></li><li class="t1"><b>Silver</b><span>1.2 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>2.8 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>700 g</span></li><li class="t1"><b>Silver</b><span>1.2 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>2.8 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-crk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5a1e"/><stop offset=".5" stop-color="#c7d43a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs>
@@ -660,7 +662,7 @@
               <h3>Northern Pike</h3>
               <p class="sci">Esox lucius</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.8 kg</span></li><li class="t2"><b>Gold</b><span>6.5 kg</span></li><li class="t3"><b>Diamond</b><span>10 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.8 kg</span></li><li class="t2"><b>Gold</b><span>6.5 kg</span></li><li class="t3"><b>Diamond</b><span>10 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -692,7 +694,7 @@
               <h3>Red Drum</h3>
               <p class="sci">Sciaenops ocellatus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2.5 kg</span></li><li class="t1"><b>Silver</b><span>4.5 kg</span></li><li class="t2"><b>Gold</b><span>8 kg</span></li><li class="t3"><b>Diamond</b><span>12 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2.5 kg</span></li><li class="t1"><b>Silver</b><span>4.5 kg</span></li><li class="t2"><b>Gold</b><span>8 kg</span></li><li class="t3"><b>Diamond</b><span>12 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -720,7 +722,7 @@
               <h3>Striped Bass</h3>
               <p class="sci">Morone saxatilis</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>4 kg</span></li><li class="t2"><b>Gold</b><span>7 kg</span></li><li class="t3"><b>Diamond</b><span>11 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>4 kg</span></li><li class="t2"><b>Gold</b><span>7 kg</span></li><li class="t3"><b>Diamond</b><span>11 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
@@ -750,7 +752,7 @@
               <h3>Walleye</h3>
               <p class="sci">Sander vitreus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>1 kg</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>1 kg</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><radialGradient id="g-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#eaffc4"/><stop offset=".6" stop-color="#9ef06c"/><stop offset="1" stop-color="#3f8a2c"/></radialGradient>
@@ -780,7 +782,7 @@
               <h3>Channel Catfish</h3>
               <p class="sci">Ictalurus punctatus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.5 kg</span></li><li class="t2"><b>Gold</b><span>6 kg</span></li><li class="t3"><b>Diamond</b><span>8.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>2 kg</span></li><li class="t1"><b>Silver</b><span>3.5 kg</span></li><li class="t2"><b>Gold</b><span>6 kg</span></li><li class="t3"><b>Diamond</b><span>8.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -808,7 +810,7 @@
               <h3>Rainbow Trout</h3>
               <p class="sci">Oncorhynchus mykiss</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>600 g</span></li><li class="t1"><b>Silver</b><span>1.1 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>3 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>600 g</span></li><li class="t1"><b>Silver</b><span>1.1 kg</span></li><li class="t2"><b>Gold</b><span>2 kg</span></li><li class="t3"><b>Diamond</b><span>3 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -838,7 +840,7 @@
               <h3>Northern Snakehead</h3>
               <p class="sci">Channa argus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>1.5 kg</span></li><li class="t1"><b>Silver</b><span>2.8 kg</span></li><li class="t2"><b>Gold</b><span>4.5 kg</span></li><li class="t3"><b>Diamond</b><span>6.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>1.5 kg</span></li><li class="t1"><b>Silver</b><span>2.8 kg</span></li><li class="t2"><b>Gold</b><span>4.5 kg</span></li><li class="t3"><b>Diamond</b><span>6.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M22,24 Q30,10 56,11 Q80,12 84,24 Q80,36 56,37 Q30,38 22,24Z" fill="#4c8b3a"/>
@@ -866,7 +868,7 @@
               <h3>Topmouth Culter</h3>
               <p class="sci">Culter alburnus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3.5 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>800 g</span></li><li class="t1"><b>Silver</b><span>1.8 kg</span></li><li class="t2"><b>Gold</b><span>3.5 kg</span></li><li class="t3"><b>Diamond</b><span>4.5 kg</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-min" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6f8f"/><stop offset=".45" stop-color="#bfe3ee"/><stop offset="1" stop-color="#f5fbfd"/></linearGradient></defs>
@@ -898,7 +900,7 @@
               <h3>Bluegill</h3>
               <p class="sci">Lepomis macrochirus</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>180 g</span></li><li class="t1"><b>Silver</b><span>300 g</span></li><li class="t2"><b>Gold</b><span>450 g</span></li><li class="t3"><b>Diamond</b><span>620 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>180 g</span></li><li class="t1"><b>Silver</b><span>300 g</span></li><li class="t2"><b>Gold</b><span>450 g</span></li><li class="t3"><b>Diamond</b><span>620 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -925,7 +927,7 @@
               <h3>Chinese Hooksnout Carp</h3>
               <p class="sci">Opsariichthys bidens</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>70 g</span></li><li class="t1"><b>Silver</b><span>120 g</span></li><li class="t2"><b>Gold</b><span>170 g</span></li><li class="t3"><b>Diamond</b><span>220 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>70 g</span></li><li class="t1"><b>Silver</b><span>120 g</span></li><li class="t2"><b>Gold</b><span>170 g</span></li><li class="t3"><b>Diamond</b><span>220 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <defs><linearGradient id="g-spin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#d9b25a"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
@@ -957,7 +959,7 @@
               <h3>Banded Stream Barb</h3>
               <p class="sci">Onychostoma barbatulum</p>
             </div>
-            <ol class="tiers"><li class="t0"><b>Bronze</b><span>80 g</span></li><li class="t1"><b>Silver</b><span>140 g</span></li><li class="t2"><b>Gold</b><span>210 g</span></li><li class="t3"><b>Diamond</b><span>270 g</span></li></ol>
+            <ol class="tiers"><li class="t0"><b>Bronze</b><span>80 g</span></li><li class="t1"><b>Silver</b><span>140 g</span></li><li class="t2"><b>Gold</b><span>210 g</span></li><li class="t3"><b>Diamond</b><span>270 g</span></li></ol>
             <div class="fish-meta">
               <p class="row"><b>Best on</b></p><ul class="fav"><li><svg class="mini" viewBox="0 0 120 48" aria-hidden="true">
       <path d="M10,24 l9,-5 v10z" fill="#6c7378"/>
@@ -1086,7 +1088,7 @@
       <a href="https://sdkpod.com/en/" target="_blank" rel="noopener">Made by SDK Pods</a>
     </div>
   </footer>
-  <script src="/assets/forecast.js?v=9" defer></script>
-  <script src="/assets/app.js?v=9" defer></script>
+  <script src="/assets/forecast.js?v=13" defer></script>
+  <script src="/assets/app.js?v=13" defer></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 Run: python3 build/build.py
 """
 import html
+import re
 import os
 import sys
 
@@ -12,7 +13,7 @@ from data import SPOTS, SPECIES, LURES, CATCHES, T  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
-VER = "9"
+VER = "13"
 
 CATCH_META = {
     "catch-legendCatch.jpg": (848, 900, "crop-legend"),
@@ -53,7 +54,7 @@ def kg(w, k):
 
 
 def kg_short(w):
-    return f"{round(w * 1000)} g" if w < 1 else f"{w:g} kg"
+    return f"{round(w * 1000)}\u00a0g" if w < 1 else f"{w:g}\u00a0kg"
 
 
 def lure_svg(lid, cls="lure-art"):
@@ -103,8 +104,16 @@ def retrieve_svg(lid, k):
 </svg>'''
 
 
+def phr(text):
+    """Chinese: wrap each clause (ending in ，；。：！？) so a line breaks between clauses, not inside a phrase."""
+    if not re.search(r"[\u4e00-\u9fff]", text) or "<" in text:
+        return text
+    parts = [x for x in re.split(r"(?<=[，；。：！？])", text) if x]
+    return "".join(f'<span class="phr">{x}</span>' for x in parts)
+
+
 def sec_head(label, title, sub=None):
-    intro = f'<p class="sec-intro">{sub}</p>' if sub else ""
+    intro = f'<p class="sec-intro">{phr(sub)}</p>' if sub else ""
     return f'''<div class="sec-head">
           <p class="sec-eyebrow">{label}</p>
           <div class="sec-title-row"><h2>{title}</h2>{intro}</div>
@@ -161,7 +170,7 @@ def page(k):
           </div>
           <div class="retrieve-wrap">{retrieve_svg(lid, k)}</div>
           <div class="lure-notes">
-            <p class="how">{html.escape(l[7] if zh else l[6])}</p>
+            <p class="how">{phr(html.escape(l[7] if zh else l[6]))}</p>
             {f'<p class="eats"><b>{t["eats"]}</b> {html.escape(eat_txt)}</p>' if eaters else ''}
           </div>
         </div>''')
@@ -196,12 +205,12 @@ def page(k):
           <span class="lv">Lv {lvl}</span>
           <div class="spot-body">
             <h3>{html.escape(zhn if zh else en)}</h3>
-            <p>{html.escape(note_zh if zh else note_en)}</p>
+            <p>{phr(html.escape(note_zh if zh else note_en))}</p>
             <p class="fishes">{html.escape(names)}</p>
           </div>
         </article>''')
 
-    play = "".join(f'<li><span class="step">{i + 1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(t["play"]))
+    play = "".join(f'<li><span class="step">{i + 1:02d}</span><h3>{a}</h3><p>{phr(b)}</p></li>' for i, (a, b) in enumerate(t["play"]))
     faq = "".join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in t["faq"])
     badges = "".join(f"<li>{b}</li>" for b in t["badges"])
     canon = "https://lunkercast.com" + t["path"]
@@ -249,7 +258,7 @@ def page(k):
       <div class="hero-media" aria-hidden="true">
         <picture>
           <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
-          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
+          <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1320" height="880" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
@@ -261,7 +270,9 @@ def page(k):
         var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
-        v.src = base + ".mp4";
+        // Safari plays HEVC: same picture at about 60 % of the size.
+        var hevc = v.canPlayType && v.canPlayType('video/mp4; codecs="hvc1"');
+        v.src = base + (hevc ? "-hevc.mp4" : ".mp4");
         v.autoplay = true;
         v.preload = "auto";
         var p = v.play();
@@ -273,7 +284,7 @@ def page(k):
         <div class="hero-copy">
           <p class="kicker">{t["kicker"]}</p>
           <h1>{t["h1"]}</h1>
-          <p class="lede">{t["lede"]}</p>
+          <p class="lede">{phr(t["lede"])}</p>
           <ul class="chips">{badges}</ul>
           <div class="cta"><a class="btn" aria-disabled="true">{t["cta"]}</a><a class="btn ghost" href="#forecast">{t["cta2"]}</a></div>
         </div>
@@ -329,7 +340,7 @@ def page(k):
             <ol class="play">{play}</ol>
             <div class="challenge-promo">
               <h3>{t["ch_title"]}</h3>
-              <p>{t["ch_text"]}</p>
+              <p>{phr(t["ch_text"])}</p>
             </div>
           </div>
           <div class="play-media">
