@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>今日鱼情 — 实时钓鱼预报 — 一竿巨物</title>
+  <meta name="description" content="一竿巨物各钓点的实时鱼情：鱼口时段、天气、气压、水温和潮水，和游戏用的是同一个时钟。" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b1614" />
+  <link rel="canonical" href="https://lunkercast.com/zh/bite/" />
+  <link rel="alternate" hreflang="en" href="https://lunkercast.com/bite/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://lunkercast.com/zh/bite/" />
+  <link rel="alternate" hreflang="x-default" href="https://lunkercast.com/bite/" />
+  <meta property="og:title" content="今日鱼情 — 实时钓鱼预报 — 一竿巨物" />
+  <meta property="og:description" content="一竿巨物各钓点的实时鱼情：鱼口时段、天气、气压、水温和潮水，和游戏用的是同一个时钟。" />
+  <meta property="og:image" content="https://lunkercast.com/assets/media/catch-bass.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lunkercast.com/zh/bite/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+  <link rel="stylesheet" href="/assets/site.css?v=26" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://lunkercast.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "今日鱼情", "item": "https://lunkercast.com/zh/bite/"}]}</script>
+</head>
+<body class="sub">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/"><img src="/assets/img/icon.jpg" alt="" />一竿巨物</a>
+      <nav aria-label="主导航"><a href="/zh/bite/" aria-current="page">鱼情</a><a href="/zh/lures/">饵盒</a><a href="/zh/fish/">图鉴</a><a href="/zh/waters/">钓点</a><a href="/zh/help/">帮助</a>
+        <a class="lang" href="/bite/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/zh/">首页</a></li><li aria-current="page">今日鱼情</li></ol></nav></div>
+    <section class="band band-alt forecast page-first">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">实时鱼情</p>
+          <div class="sec-title-row"><h1>今日鱼情</h1><p class="sec-intro">实时计算，和游戏用的是同一个时钟：现在打开游戏，鱼口就是这样。</p></div>
+        </div>
+        <div id="fc" class="fc" data-lang="zh">
+          <div class="fc-spots" role="tablist" aria-label="今日鱼情"></div>
+          <div class="fc-main"><noscript>需要开启 JavaScript 才能看到实时鱼情。</noscript></div>
+        </div>
+      </div>
+    </section>
+    <section class="band band-base">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow"></p>
+          <div class="sec-title-row"><h2>鱼情是怎么算的</h2></div>
+        </div>
+        <div class="explain-grid"><div class="explain"><h3>鱼口时段</h3><p>鱼是一阵一阵开口的。每个钓点每 6 分钟换一段，沉寂、普通或爆口，交替时有 90 秒过渡；大约四分之一的时段是爆口。柱状图显示接下来一小时。</p></div><div class="explain"><h3>天气和锋面</h3><p>天气每 20 分钟变一步，随锋面在晴、多云、阴、雨之间走。下雨前气压下降，鱼开口；雨后气压回升，鱼偏懒。</p></div><div class="explain"><h3>季节和水温</h3><p>水温跟着日历走。每种鱼有自己喜欢的水温，当季最突出的鱼会和它最爱的饵一起显示。</p></div><div class="explain"><h3>石堤潮水</h3><p>入海口石堤按真实的潮汐走，一个周期 12 小时 25 分。流水时最好钓，大潮前后更明显。</p></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 一竿巨物</span>
+      <a href="/zh/bite/">今日鱼情</a>
+      <a href="/zh/lures/">饵盒</a>
+      <a href="/zh/fish/">图鉴</a>
+      <a href="/zh/waters/">钓点</a>
+      <a href="/zh/help/">帮助</a>
+      <a href="/zh/privacy/">隐私政策</a>
+      <a href="https://sdkpod.com/zh/" target="_blank" rel="noopener">SDK Pods 出品</a>
+    </div>
+  </footer>
+  <script src="/assets/forecast.js?v=26" defer></script><script src="/assets/app.js?v=26" defer></script>
+</body>
+</html>

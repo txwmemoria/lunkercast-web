@@ -96,7 +96,7 @@
 
   var spotsEl = root.querySelector(".fc-spots"), mainEl = root.querySelector(".fc-main");
   var data = F.forecast(new Date());
-  var current = data.slice().sort(function (a, b) { return b.activity - a.activity; })[0].spot;
+  var current = root.dataset.spot || data.slice().sort(function (a, b) { return b.activity - a.activity; })[0].spot;
 
   function chips() {
     spotsEl.innerHTML = "";

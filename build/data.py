@@ -134,3 +134,43 @@ T = {
         "weightFmt": "zh",
     },
 }
+
+# In-game descriptions (Localizable.xcstrings, species.<id>.desc).
+FISH_DESC = {
+    'largemouthBass': ('Ambush predator holding tight to sunken timber, weed edges, and rocky drop-offs. Famous for explosive strikes and head-shaking jumps.', '常守在倒木、草边与陡坡结构的伏击型掠食鱼，咬口干脆凶猛，中鱼后爱跃出水面甩头洗鳃。'),
+    'topmouthCulter': ('Sleek, silver open-water sprinter with an upturned jaw. Packs slash baitfish schools near the surface at dawn and dusk—soft mouth demands smooth drag.', '体型修长银白、下颌上翘的中上层游猎鱼，晨昏常成群追击小鱼炸水，偏爱快收亮片或米诺抽停，口薄需控好卸力。'),
+    'chineseHookSnout': ('Feisty, vividly marked stream predator patrolling clear riffle tails and pool heads. Small in frame, but smacks ultralight spinners with surprising punch.', '栖息于山溪急流尾与清潭口的小型掠食鱼，体色艳丽、性情凶猛，微物亮片与小米诺常能引出利落咬口。'),
+    'bandedStreamBarb': ('Boldly barred bottom dweller hugging cobble runs and boulder crevices in gin-clear mountain creeks. Dives straight for stone cover the moment it feels steel.', '体侧具鲜明黑斑的溪流底层鱼，喜贴底潜伏于乱石缝与砾石滩，中鱼后拼命向石缝深处钻。'),
+    'snakehead': ('Heavy-bodied apex hunter lurking in warm lotus and duckweed pockets. Blasts topwater frogs through the mat—pause a beat so it commits before driving the hook home.', '潜伏于荷叶草洞的顶级伏击掠食者，常在水面炸水吞蛙，需停顿一秒等其吃实再大力刺鱼硬拔出草。'),
+    'smallmouthBass': ('Bronze river bass with dark vertical bars and a red eye. Holds in the slack water behind boulders and darts out into the current. Pound for pound the hardest fighter in the river, and it jumps.', '古铜色的河鲈，身上有深色竖纹，眼睛发红。守在大石后的缓水里，冲进急流抢食。同样大小的鱼里它最能打，还爱跳水。'),
+    'rainbowTrout': ('Silver trout with a pink stripe and black spots. Faces upstream in the current seams and riffle tails, waiting for food to drift by. Soft mouth, long runs and cartwheeling jumps.', '银色的鳟鱼，侧线一道粉红，背上满是黑点。在流线和浅滩尾头朝上游，等食物漂下来。嘴软，会长距离冲线，还会翻身跃出水面。'),
+    'bluegill': ('Round, hand-sized sunfish with a dark ear flap and an orange chest. Small groups hang along the weed edge all day and peck at anything small. Circles hard on the line for its size.', '巴掌大的圆盘形太阳鱼，鳃盖后一块黑斑，胸口橙黄。三五成群整天待在草边，见到小东西就啄。个头不大，上钩后绕圈挣扎很有劲。'),
+    'walleye': ('Olive-gold night hunter with big glassy eyes that see in the dark. Waits at the edge of the dock lights for baitfish to stray out of them. A light, sucking bite; it shakes its head but seldom jumps.', '橄榄金色的夜猎手，一对玻璃般的大眼睛在黑暗里也看得清。守在码头灯光的边缘，等小鱼游出光圈。咬口很轻，上钩后甩头，很少跳水。'),
+    'channelCatfish': ('Slate-blue, spotted, whiskered, with a forked tail. Noses along the bottom under the dock at night, finding food by smell and touch. Takes slowly, then pulls hard and long for the pilings.', '青灰色身体带黑斑，长着胡须和叉形尾巴。夜里在码头下的湖底一路找食，靠嗅觉和触须。吃饵慢，吃实后会长时间猛冲向木桩。'),
+    'northernPike': ('Long, green and flecked with pale spots, with a duck-bill jaw full of teeth. Lies still along the weed edge and takes a flashing spinner or spoon in one rush. Shakes its head hard and can bite through a thin line; fluorocarbon stands up to the teeth best.', '身体修长，绿底上布满浅色斑点，鸭嘴似的长嘴里满是利齿。静静伏在草边，见到闪光的亮片或匙片就猛冲一口咬住。上钩后甩头很凶，能咬断细线；碳线最耐咬。'),
+    'redDrum': ('Copper-bronze with one black spot at the tail. Noses along the foot of the rocks for crabs and shrimp, and takes a soft plastic hopped on the bottom. Pulls long and steady and does not give up; the big ones are called bull reds.', '铜红色，尾柄上有一个黑斑。贴着堤脚找螃蟹和虾，爱吃沿底跳动的软饵。中鱼后长时间稳稳地往外拉，很难服输；大个体被叫作“公牛红鱼”。'),
+    'stripedBass': ('Silver with seven or eight black stripes from head to tail. Hunts the rips where the tide pours past the rocks, best at dawn, dusk and at night. Smashes a popper in a blitz and runs hard for the rocks when hooked.', '银白色，从头到尾有七八道黑色纵纹。在潮水冲过石头的急流里猎食，清晨、傍晚和夜里最活跃。追鱼群时会猛砸波爬，中鱼后拼命往石头里钻。'),
+}
+
+# Comfortable water temperature, °C (SeasonModel.comfortRange).
+COMFORT = {
+    "largemouthBass": (18, 28), "smallmouthBass": (15, 24), "bluegill": (20, 29), "snakehead": (20, 30),
+    "topmouthCulter": (16, 27), "channelCatfish": (20, 29), "chineseHookSnout": (14, 24), "bandedStreamBarb": (12, 22),
+    "rainbowTrout": (8, 17), "walleye": (10, 20), "northernPike": (8, 19), "redDrum": (18, 30), "stripedBass": (11, 22),
+}
+
+SLUG_FISH = {
+    "largemouthBass": "largemouth-bass", "smallmouthBass": "smallmouth-bass", "northernPike": "northern-pike",
+    "redDrum": "red-drum", "stripedBass": "striped-bass", "walleye": "walleye", "channelCatfish": "channel-catfish",
+    "rainbowTrout": "rainbow-trout", "snakehead": "snakehead", "topmouthCulter": "topmouth-culter", "bluegill": "bluegill",
+    "chineseHookSnout": "hooksnout-carp", "bandedStreamBarb": "banded-stream-barb",
+}
+SLUG_LURE = {
+    "spinner": "spinner", "minnow": "minnow", "softPlasticTexas": "texas-rig", "popper": "popper", "frog": "frog",
+    "crankbait": "crankbait", "glowSpoon": "glow-spoon", "footballJig": "football-jig", "dropShot": "drop-shot",
+}
+SLUG_SPOT = {
+    "reservoirBay": "reservoir-bay", "mountainStream": "mountain-stream", "weedPond": "lotus-pond",
+    "riverBend": "river-bend", "nightDock": "night-dock", "rockyJetty": "inlet-jetty",
+}
+
