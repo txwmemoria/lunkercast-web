@@ -46,10 +46,10 @@ def spot_name(sid, k):
 
 def kg(w, k):
     if w < 1:
-        g = f"{round(w * 1000)} g"
-        return g if k == "zh" else f"{g} ({w * 2.20462:.2f} lb)"
-    s = f"{w:.2f} kg"
-    return s if k == "zh" else f"{s} ({w * 2.20462:.2f} lb)"
+        g = f"{round(w * 1000)}\u00a0g"
+        return g if k == "zh" else f"{g} ({w * 2.20462:.2f}\u00a0lb)"
+    s = f"{w:.2f}\u00a0kg"
+    return s if k == "zh" else f"{s} ({w * 2.20462:.2f}\u00a0lb)"
 
 
 def kg_short(w):
@@ -130,7 +130,7 @@ def page(k):
             badges = f'<span class="tag legend">♛ {t["legend"]}</span>' + badges
         if badge == "golden":
             badges = f'<span class="tag golden">✦ {t["golden"]}</span>' + badges
-        cm_txt = f"{cm} cm" if zh else f"{cm} cm ({cm / 2.54:.1f} in)"
+        cm_txt = f"{cm}\u00a0cm" if zh else f"{cm}\u00a0cm ({cm / 2.54:.1f}\u00a0in)"
         cw, ch, crop = CATCH_META.get(img, (900, 955, ""))
         feat = " catch-feature" if idx == 0 else ""
         catches.append(f'''
@@ -141,7 +141,7 @@ def page(k):
           </div>
           <figcaption>
             <h3>{html.escape(name)}{f' <small>{html.escape(sub)}</small>' if sub else ''}</h3>
-            <p class="num">{kg(w, k)} · {cm_txt}</p>
+            <p class="num"><span>{kg(w, k)}</span> <span class="sep" aria-hidden="true">·</span> <span>{cm_txt}</span></p>
             <p class="meta">{html.escape(lure_name(lid, k))} · {html.escape(spot_name(spot, k))}</p>
           </figcaption>
         </figure>''')
@@ -248,7 +248,7 @@ def page(k):
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <picture>
-          <source media="(orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
+          <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
           <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -258,7 +258,7 @@ def page(k):
         var v = document.getElementById("hero-video");
         if (!v) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {{ v.remove(); return; }}
-        var wide = window.innerWidth > window.innerHeight;
+        var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
         v.src = base + ".mp4";

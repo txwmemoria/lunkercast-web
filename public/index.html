@@ -39,7 +39,7 @@
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <picture>
-          <source media="(orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
+          <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
           <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -49,7 +49,7 @@
         var v = document.getElementById("hero-video");
         if (!v) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.remove(); return; }
-        var wide = window.innerWidth > window.innerHeight;
+        var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
         v.src = base + ".mp4";
@@ -98,7 +98,7 @@
           </div>
           <figcaption>
             <h3>Bronze Back <small>Smallmouth Bass</small></h3>
-            <p class="num">4.10 kg (9.04 lb) · 64 cm (25.2 in)</p>
+            <p class="num"><span>4.10 kg (9.04 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>64 cm (25.2 in)</span></p>
             <p class="meta">Square-Bill Crankbait · Big Rock River Bend</p>
           </figcaption>
         </figure>
@@ -109,7 +109,7 @@
           </div>
           <figcaption>
             <h3>Largemouth Bass</h3>
-            <p class="num">2.45 kg (5.40 lb) · 53 cm (20.9 in)</p>
+            <p class="num"><span>2.45 kg (5.40 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>53 cm (20.9 in)</span></p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
@@ -120,7 +120,7 @@
           </div>
           <figcaption>
             <h3>Northern Pike</h3>
-            <p class="num">5.20 kg (11.46 lb) · 87 cm (34.3 in)</p>
+            <p class="num"><span>5.20 kg (11.46 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>87 cm (34.3 in)</span></p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
@@ -131,7 +131,7 @@
           </div>
           <figcaption>
             <h3>Largemouth Bass</h3>
-            <p class="num">3.15 kg (6.94 lb) · 61 cm (24.0 in)</p>
+            <p class="num"><span>3.15 kg (6.94 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>61 cm (24.0 in)</span></p>
             <p class="meta">Inline Spinner #3 · Morning Reservoir Bay</p>
           </figcaption>
         </figure>
@@ -142,7 +142,7 @@
           </div>
           <figcaption>
             <h3>Banded Stream Barb</h3>
-            <p class="num">235 g (0.52 lb) · 25 cm (9.8 in)</p>
+            <p class="num"><span>235 g (0.52 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>25 cm (9.8 in)</span></p>
             <p class="meta">Suspending Minnow · Mountain Stream</p>
           </figcaption>
         </figure></div>

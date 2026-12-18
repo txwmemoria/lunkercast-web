@@ -139,7 +139,7 @@ img { max-width: 100%; height: auto; display: block; }
   position: relative;
   margin-top: calc(var(--nav-h) * -1);
   padding-top: calc(var(--nav-h) + 28px);
-  min-height: 100svh;
+  min-height: min(100svh, 860px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -172,10 +172,11 @@ img { max-width: 100%; height: auto; display: block; }
   background:
     linear-gradient(180deg,
       rgb(8 18 16 / 0.62) 0%,
-      rgb(8 18 16 / 0.18) 18%,
-      rgb(8 18 16 / 0.08) 38%,
-      rgb(8 18 16 / 0.56) 58%,
-      rgb(8 18 16 / 0.88) 78%,
+      rgb(8 18 16 / 0.16) 17%,
+      rgb(8 18 16 / 0.08) 32%,
+      rgb(8 18 16 / 0.46) 43%,
+      rgb(8 18 16 / 0.78) 58%,
+      rgb(8 18 16 / 0.93) 78%,
       var(--bg) 100%);
 }
 .hero-inner {
@@ -195,6 +196,7 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--sun2);
   font-weight: 700;
   margin: 0 0 14px;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.75);
 }
 .kicker::before {
   content: "";
@@ -328,6 +330,7 @@ img { max-width: 100%; height: auto; display: block; }
 .band {
   padding-block: clamp(56px, 6.5vw, 92px);
   scroll-margin-top: var(--nav-h);
+  overflow-x: clip;
 }
 section[id] { scroll-margin-top: var(--nav-h); }
 .band-base { background: var(--band-base); }
@@ -377,8 +380,8 @@ section[id] { scroll-margin-top: var(--nav-h); }
     gap: 24px;
     align-items: end;
   }
-  .sec-title-row h2 { grid-column: 1 / span 5; }
-  .sec-title-row .sec-intro { grid-column: 6 / span 7; justify-self: end; text-align: right; }
+  .sec-title-row h2 { grid-column: 1 / span 6; }
+  .sec-title-row .sec-intro { grid-column: 7 / span 6; justify-self: start; text-align: left; }
   .support-layout .sec-title-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .support-layout .sec-title-row h2,
   .support-layout .sec-title-row .sec-intro { grid-column: auto; justify-self: start; text-align: left; }
@@ -395,8 +398,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .forecast .sec-head { margin-bottom: clamp(18px, 2.2vw, 24px); }
 .fc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
+.fc > * { min-width: 0; }
 .fc-spots {
   display: flex;
   gap: 8px;
@@ -771,7 +776,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .catch h3 { margin: 0; font-size: 18px; line-height: 1.25; }
 .catch h3 small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-.catch .num { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--sun2); }
+.catch .num { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--sun2); display: flex; flex-wrap: wrap; gap: 0 5px; }
+.catch .num span { white-space: nowrap; }
+.catch .num .sep { color: var(--dim); }
 .catch .meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag {
@@ -824,13 +831,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .catch-feature .meta { font-size: 14px; }
   .catch:not(.catch-feature) .catch-media { aspect-ratio: 4 / 3; }
   .catch:not(.catch-feature) img { aspect-ratio: auto; }
+  .catch:not(.catch-feature) .num { font-size: 14px; }
 }
 
 /* ---------- tackle box: lure strip/tray + hero retrieve diagram ---------- */
 .tacklebox {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
+.tacklebox > * { min-width: 0; }
 .lure-grid {
   display: flex;
   gap: 8px;

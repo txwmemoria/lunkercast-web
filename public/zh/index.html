@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <picture>
-          <source media="(orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
+          <source media="(max-width: 899px) and (orientation: portrait)" srcset="/assets/media/hero-tall.jpg" />
           <img class="hero-poster" src="/assets/media/hero-wide.jpg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" />
         </picture>
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -45,7 +45,7 @@
         var v = document.getElementById("hero-video");
         if (!v) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.remove(); return; }
-        var wide = window.innerWidth > window.innerHeight;
+        var wide = window.innerWidth >= 900 || window.innerWidth > window.innerHeight;
         var base = wide ? "/assets/media/hero-wide" : "/assets/media/hero-tall";
         v.poster = base + ".jpg";
         v.src = base + ".mp4";
@@ -94,7 +94,7 @@
           </div>
           <figcaption>
             <h3>铜甲 <small>小口黑鲈</small></h3>
-            <p class="num">4.10 kg · 64 cm</p>
+            <p class="num"><span>4.10 kg</span> <span class="sep" aria-hidden="true">·</span> <span>64 cm</span></p>
             <p class="meta">方唇摇滚饵 · 大石河湾</p>
           </figcaption>
         </figure>
@@ -105,7 +105,7 @@
           </div>
           <figcaption>
             <h3>大口黑鲈</h3>
-            <p class="num">2.45 kg · 53 cm</p>
+            <p class="num"><span>2.45 kg</span> <span class="sep" aria-hidden="true">·</span> <span>53 cm</span></p>
             <p class="meta">3号旋转亮片饵 · 清晨水库湾</p>
           </figcaption>
         </figure>
@@ -116,7 +116,7 @@
           </div>
           <figcaption>
             <h3>白斑狗鱼</h3>
-            <p class="num">5.20 kg · 87 cm</p>
+            <p class="num"><span>5.20 kg</span> <span class="sep" aria-hidden="true">·</span> <span>87 cm</span></p>
             <p class="meta">3号旋转亮片饵 · 清晨水库湾</p>
           </figcaption>
         </figure>
@@ -127,7 +127,7 @@
           </div>
           <figcaption>
             <h3>大口黑鲈</h3>
-            <p class="num">3.15 kg · 61 cm</p>
+            <p class="num"><span>3.15 kg</span> <span class="sep" aria-hidden="true">·</span> <span>61 cm</span></p>
             <p class="meta">3号旋转亮片饵 · 清晨水库湾</p>
           </figcaption>
         </figure>
@@ -138,7 +138,7 @@
           </div>
           <figcaption>
             <h3>溪石斑</h3>
-            <p class="num">235 g · 25 cm</p>
+            <p class="num"><span>235 g</span> <span class="sep" aria-hidden="true">·</span> <span>25 cm</span></p>
             <p class="meta">悬浮米诺 · 山溪</p>
           </figcaption>
         </figure></div>
