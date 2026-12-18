@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lunkercast</title>
+  <meta name="robots" content="noindex" />
+  <meta property="og:title" content="A friend challenged you in Lunkercast" />
+  <meta property="og:description" content="Same water, same weather, same fish. 15 minutes. Biggest catch wins." />
+  <meta property="og:image" content="https://lunkercast.com/assets/img/icon.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <script>
+    // Challenge links look like /c/LKC-XXXX-XXXX-XXXX. This static site has no page per code,
+    // so move the code after "#" (read only by the browser) and show the challenge page.
+    (function () {
+      var m = location.pathname.match(/^\/(?:lunkercast\/)?c\/([^\/]+)\/?$/i);
+      if (m) location.replace("/c/#" + m[1]);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=1" />
+</head>
+<body>
+  <main class="wrap challenge">
+    <img class="icon" src="/assets/img/icon.jpg" width="80" height="80" alt="" />
+    <h1>Page not found · 页面不存在</h1>
+    <p class="sub"><a href="/">Lunkercast</a> · <a href="/zh/">一竿巨物</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A fishing challenge — Lunkercast</title>
+  <meta name="description" content="A friend challenged you in Lunkercast: same water, same weather, same fish, 15 minutes. Biggest catch wins." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:title" content="A friend challenged you in Lunkercast" />
+  <meta property="og:description" content="Same water, same weather, same fish. 15 minutes. Biggest catch wins." />
+  <meta property="og:image" content="https://lunkercast.com/assets/img/icon.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" id="home" href="/"><img src="/assets/img/icon.jpg" alt="" /><span id="brand">Lunkercast</span></a>
+    </div>
+  </header>
+
+  <main class="wrap challenge">
+    <img class="icon" src="/assets/img/icon.jpg" width="80" height="80" alt="" />
+    <h1 id="title">A friend challenged you</h1>
+    <p class="sub" id="sub">Same water, same weather, same fish. 15 minutes. Biggest catch wins.</p>
+
+    <div id="has-code" hidden>
+      <div class="code" id="code"></div>
+      <div class="actions">
+        <button class="btn" id="copy" type="button">Copy code</button>
+        <a class="btn ghost" id="open" href="#">Open in the game</a>
+      </div>
+      <ol class="steps" id="steps">
+        <li>Open Lunkercast on your iPhone.</li>
+        <li>Go to Settings → Friend Challenge → Enter challenge code.</li>
+        <li>Paste the code and start. Send your result code back to your friend when you finish.</li>
+      </ol>
+      <p class="note" id="open-note">“Open in the game” works only if Lunkercast is installed on this iPhone.</p>
+    </div>
+
+    <div id="no-code" hidden>
+      <p id="bad">This link has no valid challenge code. Ask your friend to send it again, or paste the code they sent in the game under Settings → Friend Challenge.</p>
+    </div>
+
+    <p class="note" id="store">Lunkercast is not on the App Store yet.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a id="foot-home" href="/">lunkercast.com</a>
+      <a id="foot-privacy" href="/privacy/">Privacy policy</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var zh = false;
+    try {
+      var pick = localStorage.getItem("lang");
+      zh = pick ? pick === "zh" : /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
+    } catch (e) {}
+
+    var T = zh ? {
+      doc: "好友挑战 — 一竿巨物", brand: "一竿巨物", title: "朋友向你发起了挑战",
+      sub: "同一片水、同样的天气和鱼群，各钓 15 分钟，比谁的鱼最大。",
+      copy: "复制挑战码", copied: "已复制", open: "在游戏中打开",
+      steps: ["在 iPhone 上打开一竿巨物。", "进入“设置 → 好友挑战 → 输入挑战码”。", "粘贴挑战码开始。钓完把成绩码发回给朋友。"],
+      openNote: "只有这台 iPhone 装了一竿巨物，“在游戏中打开”才有效。",
+      bad: "这个链接里没有有效的挑战码。请朋友重新发一次，或者把挑战码直接粘贴到游戏的“设置 → 好友挑战”里。",
+      store: "一竿巨物还没有上架 App Store。", home: "/zh/", privacy: "/zh/privacy/", privacyLabel: "隐私政策"
+    } : null;
+
+    // The code travels after "#", so it stays in this browser and is never sent to the server.
+    var raw = decodeURIComponent((location.hash || "").replace(/^#/, "")) ||
+      new URLSearchParams(location.search).get("code") || "";
+    var code = raw.trim().toUpperCase().replace(/\s+/g, "");
+    var valid = /^LKC-[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{1,4}){1,5}$/.test(code);
+
+    function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+    if (T) {
+      document.documentElement.lang = "zh-Hans";
+      document.title = T.doc;
+      set("brand", T.brand); set("title", T.title); set("sub", T.sub);
+      set("copy", T.copy); set("open", T.open); set("open-note", T.openNote);
+      set("bad", T.bad); set("store", T.store);
+      var ol = document.getElementById("steps");
+      ol.textContent = "";
+      T.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+      document.getElementById("home").href = T.home;
+      document.getElementById("foot-home").href = T.home;
+      var fp = document.getElementById("foot-privacy"); fp.href = T.privacy; fp.textContent = T.privacyLabel;
+    }
+
+    if (!valid) { document.getElementById("no-code").hidden = false; return; }
+
+    document.getElementById("has-code").hidden = false;
+    set("code", code);
+    document.getElementById("open").href = "lunkercast://c/" + encodeURIComponent(code);
+    var btn = document.getElementById("copy");
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = T ? T.copied : "Copied"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { selectCode(); });
+      } else { selectCode(); }
+    });
+    function selectCode() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("code"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+  })();
+  </script>
+</body>
+</html>
