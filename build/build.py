@@ -12,7 +12,7 @@ from data import SPOTS, SPECIES, LURES, CATCHES, T  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
-VER = "6"
+VER = "7"
 
 SP = {s[0]: s for s in SPECIES}
 LU = {l[0]: l for l in LURES}
