@@ -4,9 +4,29 @@
 
   // ---------- Reduced motion: no autoplaying video, no lure animations ----------
   if (reduce) {
-    var v = document.querySelector(".hero-video");
-    if (v) { v.removeAttribute("autoplay"); v.pause(); }
+    document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
     document.querySelectorAll("animateMotion").forEach(function (a) { a.parentNode.removeChild(a); });
+  } else {
+    var fight = document.querySelector(".fight-video");
+    if (fight && fight.dataset.src) {
+      var startFight = function () {
+        if (fight.src) return;
+        fight.src = fight.dataset.src;
+        fight.autoplay = true;
+        var p = fight.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { startFight(); io.disconnect(); }
+          });
+        }, { rootMargin: "200px 0px" });
+        io.observe(fight);
+      } else {
+        startFight();
+      }
+    }
   }
 
   // ---------- Lure box tabs ----------
@@ -84,9 +104,12 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "fc-chip mood-" + d.mood; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", d.spot === current ? "true" : "false");
-      b.innerHTML = '<img src="/assets/media/spot-' + d.spot + '.jpg" alt="" loading="lazy"><span class="n"></span><span class="m"></span>';
+      b.innerHTML =
+        '<img src="/assets/media/spot-' + d.spot + '.jpg" width="44" height="44" alt="" loading="lazy">' +
+        '<span class="fc-chip-text"><span class="n"></span><span class="m"><i></i><b></b></span></span>' +
+        '<span class="act">×' + d.activity.toFixed(2) + '</span>';
       b.querySelector(".n").textContent = N.spots[d.spot];
-      b.querySelector(".m").textContent = N.mood[d.mood];
+      b.querySelector(".m b").textContent = N.mood[d.mood];
       b.addEventListener("click", function () { current = d.spot; render(); });
       spotsEl.appendChild(b);
     });
@@ -98,9 +121,11 @@
     chips();
     var d = data.filter(function (x) { return x.spot === current; })[0];
     var hotNow = d.spells[0].level >= 1.3;
-    var countdown = hotNow ? N.hotNow + " <b data-cd='" + d.spells[0].end + "'>" + mmss(d.spells[0].end - now) + "</b>"
-      : d.nextHot ? N.nextHot + " <b data-cd='" + d.nextHot.start + "'>" + mmss(d.nextHot.start - now) + "</b>" + (N.in ? " " + N.in : "")
-        : N.noHot;
+    var cdHtml = hotNow
+      ? '<span class="cd-label">' + N.hotNow + '</span><span class="cd-val"><b data-cd="' + d.spells[0].end + '">' + mmss(d.spells[0].end - now) + '</b></span>'
+      : d.nextHot
+        ? '<span class="cd-label">' + N.nextHot + '</span><span class="cd-val"><b data-cd="' + d.nextHot.start + '">' + mmss(d.nextHot.start - now) + '</b>' + (N.in ? '<small>' + N.in + '</small>' : "") + '</span>'
+        : '<span class="cd-label cd-none">' + N.noHot + '</span>';
 
     var bars = d.spells.map(function (s, i) {
       var h = Math.round(18 + (s.level - 0.3) / 1.5 * 82);
@@ -119,17 +144,23 @@
     if (d.tide) {
       var td = d.tide, speed = Math.min(0.55, Math.max(0.05, 0.05 + 0.5 * Math.abs(td.flow) * td.spring));
       var flowTxt = zh ? "流速 " + speed.toFixed(2) + " 米/秒" : "current " + (speed * 1.944).toFixed(1) + " kn";
-      tiles.push('<div class="tile tide"><span class="k">' + N.tide + '</span>' + tideSvg(td) + '<b>' + N.tideStage[td.stage] + ' · ' + flowTxt + '</b><small>' + hm(td.minutesToTurn) + (zh ? "" : " ") + (td.nextTurnIsHigh ? N.toHigh : N.toLow) + ' · ' + N.tideNote + '</small></div>');
+      tiles.push(
+        '<div class="tile tide"><div class="tide-head"><span class="k">' + N.tide + '</span>' + tideSvg(td) + '</div>' +
+        '<div class="tide-meta"><b>' + N.tideStage[td.stage] + ' · ' + flowTxt + '</b><small>' + hm(td.minutesToTurn) + (zh ? "" : " ") + (td.nextTurnIsHigh ? N.toHigh : N.toLow) + ' · ' + N.tideNote + '</small></div></div>'
+      );
     }
 
     var best = data.slice().sort(function (a, b) { return b.activity - a.activity; })[0];
     mainEl.innerHTML =
       '<div class="fc-card mood-' + d.mood + '">' +
-      '<div class="fc-top"><div class="moodring"><span>' + N.mood[d.mood] + '</span><small>×' + d.activity.toFixed(2) + '</small></div>' +
-      '<div class="fc-lines"><h3></h3><p class="ml">' + N.moodLine[d.mood] + '</p><p class="cd">' + countdown + '</p></div></div>' +
-      '<div class="strip"><span class="k">' + N.strip + '</span><ol>' + bars + '</ol><div class="ticks"><span>' + N.now + '</span><span>' + N.m30 + '</span><span>' + N.m60 + '</span></div></div>' +
-      '<div class="tiles">' + tiles.join("") + '</div>' +
-      '<p class="best">' + N.best + ': <b></b> · ' + N.mood[best.mood] + '</p></div>';
+      '<div class="fc-top">' +
+        '<div class="moodring"><span>' + N.mood[d.mood] + '</span><small>×' + d.activity.toFixed(2) + '</small></div>' +
+        '<div class="fc-lines"><h3></h3><p class="ml">' + N.moodLine[d.mood] + '</p></div>' +
+        '<div class="cd">' + cdHtml + '</div>' +
+      '</div>' +
+      '<div class="strip"><div class="strip-head"><span class="k">' + N.strip + '</span></div><ol>' + bars + '</ol><div class="ticks"><span>' + N.now + '</span><span>' + N.m30 + '</span><span>' + N.m60 + '</span></div></div>' +
+      '<div class="tiles' + (d.tide ? " has-tide" : "") + '">' + tiles.join("") + '</div>' +
+      '<div class="fc-foot"><p class="best"><i class="live-dot" aria-hidden="true"></i><span>' + N.best + ': <b></b> · ' + N.mood[best.mood] + '</span></p></div></div>';
     mainEl.querySelector("h3").textContent = N.spots[d.spot];
     mainEl.querySelector(".best b").textContent = N.spots[best.spot];
   }
