@@ -1,5 +1,6 @@
 {
   "name": "lunkercast-web",
+  "account_id": "90e4be29a3989132d96d333a7c1d3554",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
