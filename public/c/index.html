@@ -72,8 +72,9 @@
       store: "一竿巨物还没有上架 App Store。", home: "/zh/", privacy: "/zh/privacy/", privacyLabel: "隐私政策"
     } : null;
 
-    // The code travels after "#", so it stays in this browser and is never sent to the server.
-    var raw = decodeURIComponent((location.hash || "").replace(/^#/, "")) ||
+    // Links look like /c/<code>. Older or copied addresses may carry it after "#" or as ?code=.
+    var fromPath = (location.pathname.match(/^\/c\/([^\/]+)\/?$/i) || [])[1] || "";
+    var raw = decodeURIComponent(fromPath || (location.hash || "").replace(/^#/, "")) ||
       new URLSearchParams(location.search).get("code") || "";
     var code = raw.trim().toUpperCase().replace(/\s+/g, "");
     var valid = /^LKC-[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{1,4}){1,5}$/.test(code);
