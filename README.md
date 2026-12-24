@@ -11,3 +11,10 @@ plus `sitemap.xml` and `robots.txt`. `/privacy/` and `/c/` are hand-written.
 Deploy: pushing to `main` deploys automatically (Cloudflare Workers Builds). By hand: `npx wrangler deploy`.
 
 Pages carry `noindex` until the game is on the App Store: set `INDEXABLE = True` in `build/build.py` at launch.
+
+## Waters and fish
+
+They come from the game, never by hand: names, descriptions, medal weights, lures, climates, pictures.
+1. In the game's repo run the test `WebExportTool` with `TEST_RUNNER_WEB_EXPORT=<folder>`.
+2. `python3 build/import_game.py <folder> <game repo>` writes `build/game.json`, the pictures and the forecast checks.
+3. `python3 build/build.py`, then `TZ=UTC node build/check_forecast.mjs`: the live forecast must match the game's own numbers.

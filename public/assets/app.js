@@ -45,8 +45,6 @@
   var F = window.LunkerForecast;
 
   var N = zh ? {
-    spots: { reservoirBay: "清晨水库湾", mountainStream: "山溪", weedPond: "草塘荷塘", riverBend: "大石河湾", nightDock: "夜钓码头", rockyJetty: "入海口石堤" },
-    fish: { largemouthBass: "大口黑鲈", topmouthCulter: "翘嘴", chineseHookSnout: "马口", bandedStreamBarb: "溪石斑", snakehead: "黑鱼", smallmouthBass: "小口黑鲈", rainbowTrout: "虹鳟", bluegill: "蓝鳃太阳鱼", walleye: "白眼鱼", channelCatfish: "斑点叉尾鮰", northernPike: "白斑狗鱼", redDrum: "美国红鱼", stripedBass: "条纹鲈" },
     lures: { spinner: "亮片", minnow: "米诺", softPlasticTexas: "软虫", popper: "波爬", frog: "雷蛙", crankbait: "摇滚饵", glowSpoon: "夜光匙", footballJig: "铅头钩", dropShot: "倒吊" },
     mood: { hot: "爆口", normal: "普通", slow: "沉寂" },
     moodLine: { hot: "鱼正在疯咬，赶紧抛！", normal: "有口，但要找对饵和位置。", slow: "鱼不太开口，换慢饵或等下一波。" },
@@ -61,10 +59,8 @@
     use: "用", tide: "潮水",
     tideStage: { flooding: "涨潮", ebbing: "落潮", high: "满潮", low: "干潮" },
     toHigh: "后满潮", toLow: "后干潮", tideNote: "流水时鱼口最好",
-    best: "此刻最好的钓点", jettyOnly: "只有石堤有潮水",
+    best: "此刻最好的钓点", bestNow: "此刻最好", regions: "地区",
   } : {
-    spots: { reservoirBay: "Reservoir Bay", mountainStream: "Mountain Stream", weedPond: "Lotus Pond", riverBend: "River Bend", nightDock: "Night Dock", rockyJetty: "Inlet Jetty" },
-    fish: { largemouthBass: "Largemouth bass", topmouthCulter: "Topmouth culter", chineseHookSnout: "Hooksnout carp", bandedStreamBarb: "Stream barb", snakehead: "Snakehead", smallmouthBass: "Smallmouth bass", rainbowTrout: "Rainbow trout", bluegill: "Bluegill", walleye: "Walleye", channelCatfish: "Channel catfish", northernPike: "Northern pike", redDrum: "Red drum", stripedBass: "Striped bass" },
     lures: { spinner: "spinner", minnow: "minnow", softPlasticTexas: "soft plastic", popper: "popper", frog: "frog", crankbait: "crankbait", glowSpoon: "glow spoon", footballJig: "football jig", dropShot: "drop shot" },
     mood: { hot: "Hot bite", normal: "Steady", slow: "Slow" },
     moodLine: { hot: "Fish are chewing. Get a lure in the water.", normal: "They’ll bite if you find the right lure and spot.", slow: "Tough bite. Slow down, or wait for the next spell." },
@@ -79,7 +75,7 @@
     use: "on a", tide: "Tide",
     tideStage: { flooding: "Flooding", ebbing: "Ebbing", high: "High slack", low: "Low slack" },
     toHigh: "to high water", toLow: "to low water", tideNote: "Moving water fishes best",
-    best: "Best water right now", jettyOnly: "",
+    best: "Best water right now", bestNow: "Best now", regions: "Region",
   };
 
   var ICON = {
@@ -95,12 +91,49 @@
   function temp(c) { return zh ? Math.round(c) + "°C" : Math.round(c * 9 / 5 + 32) + "°F (" + Math.round(c) + "°C)"; }
 
   var spotsEl = root.querySelector(".fc-spots"), mainEl = root.querySelector(".fc-main");
+  var G = window.LunkerGame, L = zh ? 1 : 0;
+  function spotName(id) { return G.spots[id].name[L]; }
   var data = F.forecast(new Date());
   var current = root.dataset.spot || data.slice().sort(function (a, b) { return b.activity - a.activity; })[0].spot;
 
+  // Fifty waters are too many for one row: the best six right now, or one part of the world.
+  var region = root.dataset.spot ? G.spots[current].region : "";
+  var bar = document.createElement("div");
+  bar.className = "fc-regions"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", N.regions);
+  [{ id: "", name: [N.bestNow, N.bestNow] }].concat(G.regions).forEach(function (r) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = r.name[L]; b.dataset.region = r.id;
+    b.addEventListener("click", function () {
+      region = r.id;
+      current = shown()[0].spot;
+      render();
+      revealChosen();
+    });
+    bar.appendChild(b);
+  });
+  root.insertBefore(bar, spotsEl);
+  // On a phone both rows scroll sideways: bring what is chosen into view (sideways only, never the page).
+  function reveal(row, el) {
+    if (el) row.scrollLeft += el.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+  }
+  function revealChosen() {
+    reveal(bar, bar.querySelector('[aria-pressed="true"]'));
+    reveal(spotsEl, spotsEl.querySelector('[aria-selected="true"]'));
+  }
+  function byActivity(a, b) { return b.activity - a.activity; }
+  function shown() {
+    if (region) return data.filter(function (d) { return G.spots[d.spot].region === region; });
+    var top = data.slice().sort(byActivity).slice(0, 6);
+    // The one being read stays in the row when others overtake it.
+    if (!top.some(function (d) { return d.spot === current; })) top[5] = data.filter(function (d) { return d.spot === current; })[0];
+    return top;
+  }
+
   function chips() {
+    var left = spotsEl.scrollLeft;
     spotsEl.innerHTML = "";
-    data.forEach(function (d) {
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.region === region ? "true" : "false"); });
+    shown().forEach(function (d) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "fc-chip mood-" + d.mood; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", d.spot === current ? "true" : "false");
@@ -108,11 +141,12 @@
         '<img src="/assets/media/spot-' + d.spot + '.jpg" width="44" height="44" alt="" loading="lazy">' +
         '<span class="fc-chip-text"><span class="n"></span><span class="m"><i></i><b></b></span></span>' +
         '<span class="act">×' + d.activity.toFixed(2) + '</span>';
-      b.querySelector(".n").textContent = N.spots[d.spot];
+      b.querySelector(".n").textContent = spotName(d.spot);
       b.querySelector(".m b").textContent = N.mood[d.mood];
       b.addEventListener("click", function () { current = d.spot; render(); });
       spotsEl.appendChild(b);
     });
+    spotsEl.scrollLeft = left;
   }
 
   function render() {
@@ -139,7 +173,7 @@
       '<div class="tile"><span class="k">' + N.weather + '</span><span class="ico">' + ICON[w.sky] + '</span><b>' + N.sky[w.sky] + '</b><small>' + N.wind(w.wind) + '</small></div>',
       '<div class="tile p-' + w.pressure + '"><span class="k">' + N.press + '</span><span class="big">' + ARROW[w.pressure] + '</span><b>' + N.pressure[w.pressure] + '</b><small>' + N.pressureNote[w.pressure] + '</small></div>',
       '<div class="tile"><span class="k">' + N.water + '</span><span class="big">' + temp(d.water).split(" ")[0] + '</span><b>' + N.seasonName[d.season] + '</b><small>' + (zh ? "" : temp(d.water).split(" ")[1] || "") + '</small></div>',
-      '<div class="tile"><span class="k">' + N.season + '</span>' + (hot ? '<img class="tfish" src="/assets/fish/' + hot.species + '.jpg" alt=""><b>' + N.fish[hot.species] + '</b><small>' + N.use + (zh ? "" : " ") + N.lures[hot.lure] + '</small>' : '<b>' + N.none + '</b>') + '</div>',
+      '<div class="tile"><span class="k">' + N.season + '</span>' + (hot ? '<img class="tfish" src="/assets/fish/' + hot.species + '.jpg" alt=""><b>' + G.species[hot.species].name[L] + '</b><small>' + N.use + (zh ? "" : " ") + N.lures[hot.lure] + '</small>' : '<b>' + N.none + '</b>') + '</div>',
     ];
     if (d.tide) {
       var td = d.tide, speed = Math.min(0.55, Math.max(0.05, 0.05 + 0.5 * Math.abs(td.flow) * td.spring));
@@ -161,8 +195,8 @@
       '<div class="strip"><div class="strip-head"><span class="k">' + N.strip + '</span></div><ol>' + bars + '</ol><div class="ticks"><span>' + N.now + '</span><span>' + N.m30 + '</span><span>' + N.m60 + '</span></div></div>' +
       '<div class="tiles' + (d.tide ? " has-tide" : "") + '">' + tiles.join("") + '</div>' +
       '<div class="fc-foot"><p class="best"><i class="live-dot" aria-hidden="true"></i><span>' + N.best + ': <b></b> · ' + N.mood[best.mood] + '</span></p></div></div>';
-    mainEl.querySelector("h3").textContent = N.spots[d.spot];
-    mainEl.querySelector(".best b").textContent = N.spots[best.spot];
+    mainEl.querySelector("h3").textContent = spotName(d.spot);
+    mainEl.querySelector(".best b").textContent = spotName(best.spot);
   }
 
   function tideSvg(td) {
@@ -176,6 +210,7 @@
   }
 
   render();
+  revealChosen();
   // Countdown every second; full recompute every 15 s (spells blend over 90 s, weather over minutes).
   setInterval(function () {
     var now = Date.now() / 1000, stale = false;

@@ -1,44 +1,30 @@
 # Content for the home pages, in English and Simplified Chinese.
 # Game facts (sizes, lures, unlock levels, names) are copied from the game's catalogs and strings; keep them in step.
 
-SPOTS = [
-    # id, image, unlock level, species ids, en name, zh name, en note, zh note
-    ("reservoirBay", 1, ["largemouthBass", "northernPike", "topmouthCulter", "bluegill"],
-     "Morning Reservoir Bay", "清晨水库湾",
-     "Weed edges, a sunken log and a drop-off. Where everyone starts.", "草边、倒木和陡坡，人人从这里起步。"),
-    ("mountainStream", 3, ["chineseHookSnout", "bandedStreamBarb"],
-     "Mountain Stream", "山溪",
-     "Clear riffles and pools. Small fish, light tackle, quick bites.", "清澈的急流和深潭，鱼小手轻，口快。"),
-    ("weedPond", 6, ["snakehead", "largemouthBass"],
-     "Lotus Weed Pond", "草塘荷塘",
-     "Frog over the pads, and a snakehead that explodes under them.", "雷蛙走荷叶，黑鱼在叶下炸水。"),
-    ("riverBend", 7, ["smallmouthBass", "rainbowTrout"],
-     "Big Rock River Bend", "大石河湾",
-     "Current seams and boulders. Bounce a crankbait off the rocks.", "流水夹缝和大石头，摇滚饵碰石最灵。"),
-    ("nightDock", 9, ["walleye", "channelCatfish"],
-     "Night Dock", "夜钓码头",
-     "Dock lights pull in baitfish. A glow spoon on the fall.", "码头灯引来小鱼，夜光匙下落时咬口。"),
-    ("rockyJetty", 10, ["redDrum", "stripedBass"],
-     "Inlet Jetty", "入海口石堤",
-     "Granite rocks and a real tide. Fish the moving water.", "花岗岩堤和真实潮汐，流水才是好时候。"),
-]
+import json
+import os
+import re
 
-# id: (en, zh, sci) — sizes from SpeciesCatalog trophy thresholds (kg), best lures from lurePreferences.
-SPECIES = [
-    ("largemouthBass", "Largemouth Bass", "大口黑鲈", "Micropterus salmoides", [0.8, 1.5, 2.5, 3.6], ["softPlasticTexas", "footballJig", "minnow"]),
-    ("smallmouthBass", "Smallmouth Bass", "小口黑鲈", "Micropterus dolomieu", [0.7, 1.2, 2.0, 2.8], ["crankbait", "footballJig", "dropShot"]),
-    ("northernPike", "Northern Pike", "白斑狗鱼", "Esox lucius", [2.0, 3.8, 6.5, 10.0], ["spinner", "minnow", "crankbait"]),
-    ("redDrum", "Red Drum", "美国红鱼", "Sciaenops ocellatus", [2.5, 4.5, 8.0, 12.0], ["softPlasticTexas", "footballJig", "spinner"]),
-    ("stripedBass", "Striped Bass", "条纹鲈", "Morone saxatilis", [2.0, 4.0, 7.0, 11.0], ["minnow", "popper", "dropShot"]),
-    ("walleye", "Walleye", "白眼鱼", "Sander vitreus", [1.0, 1.8, 3.0, 4.5], ["glowSpoon", "minnow", "dropShot"]),
-    ("channelCatfish", "Channel Catfish", "斑点叉尾鮰", "Ictalurus punctatus", [2.0, 3.5, 6.0, 8.5], ["softPlasticTexas", "footballJig", "glowSpoon"]),
-    ("rainbowTrout", "Rainbow Trout", "虹鳟", "Oncorhynchus mykiss", [0.6, 1.1, 2.0, 3.0], ["spinner", "minnow", "dropShot"]),
-    ("snakehead", "Northern Snakehead", "黑鱼", "Channa argus", [1.5, 2.8, 4.5, 6.5], ["frog", "softPlasticTexas", "popper"]),
-    ("topmouthCulter", "Topmouth Culter", "翘嘴", "Culter alburnus", [0.8, 1.8, 3.5, 4.5], ["minnow", "glowSpoon", "popper"]),
-    ("bluegill", "Bluegill", "蓝鳃太阳鱼", "Lepomis macrochirus", [0.18, 0.30, 0.45, 0.62], ["softPlasticTexas", "popper", "dropShot"]),
-    ("chineseHookSnout", "Chinese Hooksnout Carp", "马口", "Opsariichthys bidens", [0.07, 0.12, 0.17, 0.22], ["spinner", "minnow", "glowSpoon"]),
-    ("bandedStreamBarb", "Banded Stream Barb", "溪石斑", "Onychostoma barbatulum", [0.08, 0.14, 0.21, 0.27], ["softPlasticTexas", "minnow", "spinner"]),
-]
+# Waters and fish come from the game itself: build/import_game.py writes game.json.
+GAME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "game.json")))
+
+
+def lead(text, limit):
+    """The first sentences of a description, up to about `limit` characters (always at least one)."""
+    out = ""
+    for part in re.findall(r"[^.!?。！？]+[.!?。！？]+\s*", text) or [text]:
+        if out and len(out) + len(part) > limit:
+            break
+        out += part
+    return out.strip()
+
+
+# id, unlock level, species ids, en name, zh name, en note, zh note
+SPOTS = [(s["id"], s["level"], s["species"], *s["name"], lead(s["desc"][0], 120), lead(s["desc"][1], 44)) for s in GAME["spots"]]
+SPOT_TEXT = {s["id"]: s["desc"] for s in GAME["spots"]}
+REGIONS = [(r["id"], *r["name"], [s["id"] for s in GAME["spots"] if s["region"] == r["id"]]) for r in GAME["regions"]]
+# id, en, zh, scientific name, medal weights (kg), best lures
+SPECIES = [(f["id"], *f["name"], f["latin"], f["medals"], f["lures"]) for f in GAME["species"]]
 
 # id, unlock level, weight g, depth m, en name, zh name, en how, zh how, en short, zh short
 LURES = [
@@ -77,8 +63,8 @@ T = {
         "f_label": "01 · Live Telemetry", "f_title": "Today’s bite", "f_sub": "Live, from the same clock the game uses: open the game right now and the fish behave exactly like this.",
         "wall_label": "02 · Catch Log", "wall_title": "Fresh off the water", "wall_sub": "Real catches from the game, weighed and measured.",
         "lure_label": "03 · Tackle Box", "lure_title": "The tackle box", "lure_sub": "Nine lures, nine ways to fish them. Tap one to see how it swims.",
-        "species_label": "04 · Field Guide", "species_title": "The fish", "species_sub": "Thirteen species, each with its own habits. Weigh in above a line to earn its medal.",
-        "spots_label": "05 · Six Waters", "spots_title": "The waters", "spots_sub": "Six spots, three stations each. New water unlocks as you level up.",
+        "species_label": "04 · Field Guide", "species_title": "The fish", "species_sub": "Fifty-two species, each with its own habits. Weigh in above a line to earn its medal.",
+        "spots_label": "05 · Fifty Waters", "spots_title": "The waters", "spots_sub": "Fifty waters in ten parts of the world, three stations each. New water unlocks as you level up.",
         "play_label": "06 · On The Water", "play_title": "How it plays", "play_sub": "Cast, read the retrieve, set the hook, and work the drag.",
         "help_label": "07 · Support", "help_title": "Help", "help_sub": "Quick answers for iCloud backup, audio, battery and friend challenges.",
         "play": [("Cast", "Turn the phone or drag to put the yellow ring on your spot, then flick up."),
@@ -112,8 +98,8 @@ T = {
         "f_label": "01 · 实时鱼情", "f_title": "今日鱼情", "f_sub": "实时计算，和游戏用的是同一个时钟：现在打开游戏，鱼口就是这样。",
         "wall_label": "02 · 渔获墙", "wall_title": "刚出水", "wall_sub": "游戏里真实的渔获，称过、量过。",
         "lure_label": "03 · 拟饵图鉴", "lure_title": "饵盒", "lure_sub": "9 种饵，9 种手法。点一个看它在水里怎么走。",
-        "species_label": "04 · 鱼种档案", "species_title": "鱼种图鉴", "species_sub": "13 种鱼，各有脾气。超过对应重量就拿到那一档勋章。",
-        "spots_label": "05 · 六大水域", "spots_title": "钓点", "spots_sub": "6 个钓点，每个 3 个钓位。等级越高，开放的水越多。",
+        "species_label": "04 · 鱼种档案", "species_title": "鱼种图鉴", "species_sub": "52 种鱼，各有脾气。超过对应重量就拿到那一档勋章。",
+        "spots_label": "05 · 五十个钓点", "spots_title": "钓点", "spots_sub": "世界 10 个地区、50 个钓点，每个 3 个钓位。等级越高，开放的水越多。",
         "play_label": "06 · 上手指南", "play_title": "怎么玩", "play_sub": "抛竿、操饵、刺鱼、控线遛鱼，全程自己拿捏。",
         "help_label": "07 · 常见问题", "help_title": "帮助", "help_sub": "关于云盘备份、声音、省电和好友挑战的说明。",
         "play": [("抛竿", "转动手机或拖动，把黄色落点圈放到想钓的位置，向上一甩。"),
@@ -135,30 +121,16 @@ T = {
     },
 }
 
-# In-game descriptions (Localizable.xcstrings, species.<id>.desc).
-FISH_DESC = {
-    'largemouthBass': ('Ambush predator holding tight to sunken timber, weed edges, and rocky drop-offs. Famous for explosive strikes and head-shaking jumps.', '常守在倒木、草边与陡坡结构的伏击型掠食鱼，咬口干脆凶猛，中鱼后爱跃出水面甩头洗鳃。'),
-    'topmouthCulter': ('Sleek, silver open-water sprinter with an upturned jaw. Packs slash baitfish schools near the surface at dawn and dusk—soft mouth demands smooth drag.', '体型修长银白、下颌上翘的中上层游猎鱼，晨昏常成群追击小鱼炸水，偏爱快收亮片或米诺抽停，口薄需控好卸力。'),
-    'chineseHookSnout': ('Feisty, vividly marked stream predator patrolling clear riffle tails and pool heads. Small in frame, but smacks ultralight spinners with surprising punch.', '栖息于山溪急流尾与清潭口的小型掠食鱼，体色艳丽、性情凶猛，微物亮片与小米诺常能引出利落咬口。'),
-    'bandedStreamBarb': ('Boldly barred bottom dweller hugging cobble runs and boulder crevices in gin-clear mountain creeks. Dives straight for stone cover the moment it feels steel.', '体侧具鲜明黑斑的溪流底层鱼，喜贴底潜伏于乱石缝与砾石滩，中鱼后拼命向石缝深处钻。'),
-    'snakehead': ('Heavy-bodied apex hunter lurking in warm lotus and duckweed pockets. Blasts topwater frogs through the mat—pause a beat so it commits before driving the hook home.', '潜伏于荷叶草洞的顶级伏击掠食者，常在水面炸水吞蛙，需停顿一秒等其吃实再大力刺鱼硬拔出草。'),
-    'smallmouthBass': ('Bronze river bass with dark vertical bars and a red eye. Holds in the slack water behind boulders and darts out into the current. Pound for pound the hardest fighter in the river, and it jumps.', '古铜色的河鲈，身上有深色竖纹，眼睛发红。守在大石后的缓水里，冲进急流抢食。同样大小的鱼里它最能打，还爱跳水。'),
-    'rainbowTrout': ('Silver trout with a pink stripe and black spots. Faces upstream in the current seams and riffle tails, waiting for food to drift by. Soft mouth, long runs and cartwheeling jumps.', '银色的鳟鱼，侧线一道粉红，背上满是黑点。在流线和浅滩尾头朝上游，等食物漂下来。嘴软，会长距离冲线，还会翻身跃出水面。'),
-    'bluegill': ('Round, hand-sized sunfish with a dark ear flap and an orange chest. Small groups hang along the weed edge all day and peck at anything small. Circles hard on the line for its size.', '巴掌大的圆盘形太阳鱼，鳃盖后一块黑斑，胸口橙黄。三五成群整天待在草边，见到小东西就啄。个头不大，上钩后绕圈挣扎很有劲。'),
-    'walleye': ('Olive-gold night hunter with big glassy eyes that see in the dark. Waits at the edge of the dock lights for baitfish to stray out of them. A light, sucking bite; it shakes its head but seldom jumps.', '橄榄金色的夜猎手，一对玻璃般的大眼睛在黑暗里也看得清。守在码头灯光的边缘，等小鱼游出光圈。咬口很轻，上钩后甩头，很少跳水。'),
-    'channelCatfish': ('Slate-blue, spotted, whiskered, with a forked tail. Noses along the bottom under the dock at night, finding food by smell and touch. Takes slowly, then pulls hard and long for the pilings.', '青灰色身体带黑斑，长着胡须和叉形尾巴。夜里在码头下的湖底一路找食，靠嗅觉和触须。吃饵慢，吃实后会长时间猛冲向木桩。'),
-    'northernPike': ('Long, green and flecked with pale spots, with a duck-bill jaw full of teeth. Lies still along the weed edge and takes a flashing spinner or spoon in one rush. Shakes its head hard and can bite through a thin line; fluorocarbon stands up to the teeth best.', '身体修长，绿底上布满浅色斑点，鸭嘴似的长嘴里满是利齿。静静伏在草边，见到闪光的亮片或匙片就猛冲一口咬住。上钩后甩头很凶，能咬断细线；碳线最耐咬。'),
-    'redDrum': ('Copper-bronze with one black spot at the tail. Noses along the foot of the rocks for crabs and shrimp, and takes a soft plastic hopped on the bottom. Pulls long and steady and does not give up; the big ones are called bull reds.', '铜红色，尾柄上有一个黑斑。贴着堤脚找螃蟹和虾，爱吃沿底跳动的软饵。中鱼后长时间稳稳地往外拉，很难服输；大个体被叫作“公牛红鱼”。'),
-    'stripedBass': ('Silver with seven or eight black stripes from head to tail. Hunts the rips where the tide pours past the rocks, best at dawn, dusk and at night. Smashes a popper in a blitz and runs hard for the rocks when hooked.', '银白色，从头到尾有七八道黑色纵纹。在潮水冲过石头的急流里猎食，清晨、傍晚和夜里最活跃。追鱼群时会猛砸波爬，中鱼后拼命往石头里钻。'),
-}
+FISH_DESC = {f["id"]: f["desc"] for f in GAME["species"]}
+# Comfortable water temperature, °C.
+COMFORT = {f["id"]: f["comfort"] for f in GAME["species"]}
 
-# Comfortable water temperature, °C (SeasonModel.comfortRange).
-COMFORT = {
-    "largemouthBass": (18, 28), "smallmouthBass": (15, 24), "bluegill": (20, 29), "snakehead": (20, 30),
-    "topmouthCulter": (16, 27), "channelCatfish": (20, 29), "chineseHookSnout": (14, 24), "bandedStreamBarb": (12, 22),
-    "rainbowTrout": (8, 17), "walleye": (10, 20), "northernPike": (8, 19), "redDrum": (18, 30), "stripedBass": (11, 22),
-}
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("’", "").replace("'", "")).strip("-")
+
+
+# Addresses that were out before the names came from the game keep their old form.
 SLUG_FISH = {
     "largemouthBass": "largemouth-bass", "smallmouthBass": "smallmouth-bass", "northernPike": "northern-pike",
     "redDrum": "red-drum", "stripedBass": "striped-bass", "walleye": "walleye", "channelCatfish": "channel-catfish",
@@ -173,4 +145,7 @@ SLUG_SPOT = {
     "reservoirBay": "reservoir-bay", "mountainStream": "mountain-stream", "weedPond": "lotus-pond",
     "riverBend": "river-bend", "nightDock": "night-dock", "rockyJetty": "inlet-jetty",
 }
-
+for _f in GAME["species"]:
+    SLUG_FISH.setdefault(_f["id"], slug(_f["name"][0]))
+for _s in GAME["spots"]:
+    SLUG_SPOT.setdefault(_s["id"], slug(_s["name"][0]))

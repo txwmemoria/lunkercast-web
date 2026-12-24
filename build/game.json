@@ -1,0 +1,3140 @@
+{
+ "species": [
+  {
+   "bass": true,
+   "cold": false,
+   "comfort": [
+    18,
+    28
+   ],
+   "id": "largemouthBass",
+   "latin": "Micropterus salmoides",
+   "lures": [
+    "softPlasticTexas",
+    "footballJig",
+    "minnow"
+   ],
+   "medals": [
+    0.8,
+    1.5,
+    2.5,
+    3.6
+   ],
+   "name": [
+    "Largemouth Bass",
+    "大口黑鲈"
+   ],
+   "desc": [
+    "Ambush predator holding tight to sunken timber, weed edges, and rocky drop-offs. Famous for explosive strikes and head-shaking jumps.",
+    "常守在倒木、草边与陡坡结构的伏击型掠食鱼，咬口干脆凶猛，中鱼后爱跃出水面甩头洗鳃。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    16,
+    27
+   ],
+   "id": "topmouthCulter",
+   "latin": "Culter alburnus",
+   "lures": [
+    "minnow",
+    "glowSpoon",
+    "popper"
+   ],
+   "medals": [
+    0.8,
+    1.8,
+    3.5,
+    4.5
+   ],
+   "name": [
+    "Topmouth Culter",
+    "翘嘴"
+   ],
+   "desc": [
+    "Sleek, silver open-water sprinter with an upturned jaw. Packs slash baitfish schools near the surface at dawn and dusk—soft mouth demands smooth drag.",
+    "体型修长银白、下颌上翘的中上层游猎鱼，晨昏常成群追击小鱼炸水，偏爱快收亮片或米诺抽停，口薄需控好卸力。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    24
+   ],
+   "id": "chineseHookSnout",
+   "latin": "Opsariichthys bidens",
+   "lures": [
+    "spinner",
+    "minnow",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.07,
+    0.12,
+    0.17,
+    0.22
+   ],
+   "name": [
+    "Chinese Hooksnout Carp",
+    "马口"
+   ],
+   "desc": [
+    "Feisty, vividly marked stream predator patrolling clear riffle tails and pool heads. Small in frame, but smacks ultralight spinners with surprising punch.",
+    "栖息于山溪急流尾与清潭口的小型掠食鱼，体色艳丽、性情凶猛，微物亮片与小米诺常能引出利落咬口。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    12,
+    22
+   ],
+   "id": "bandedStreamBarb",
+   "latin": "Onychostoma barbatulum",
+   "lures": [
+    "softPlasticTexas",
+    "minnow",
+    "spinner"
+   ],
+   "medals": [
+    0.08,
+    0.14,
+    0.21,
+    0.27
+   ],
+   "name": [
+    "Banded Stream Barb",
+    "溪石斑"
+   ],
+   "desc": [
+    "Boldly barred bottom dweller hugging cobble runs and boulder crevices in gin-clear mountain creeks. Dives straight for stone cover the moment it feels steel.",
+    "体侧具鲜明黑斑的溪流底层鱼，喜贴底潜伏于乱石缝与砾石滩，中鱼后拼命向石缝深处钻。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    20,
+    30
+   ],
+   "id": "snakehead",
+   "latin": "Channa argus",
+   "lures": [
+    "frog",
+    "softPlasticTexas",
+    "popper"
+   ],
+   "medals": [
+    1.5,
+    2.8,
+    4.5,
+    6.5
+   ],
+   "name": [
+    "Northern Snakehead",
+    "黑鱼"
+   ],
+   "desc": [
+    "Heavy-bodied apex hunter lurking in warm lotus and duckweed pockets. Blasts topwater frogs through the mat—pause a beat so it commits before driving the hook home.",
+    "潜伏于荷叶草洞的顶级伏击掠食者，常在水面炸水吞蛙，需停顿一秒等其吃实再大力刺鱼硬拔出草。"
+   ]
+  },
+  {
+   "bass": true,
+   "cold": false,
+   "comfort": [
+    15,
+    24
+   ],
+   "id": "smallmouthBass",
+   "latin": "Micropterus dolomieu",
+   "lures": [
+    "crankbait",
+    "footballJig",
+    "dropShot"
+   ],
+   "medals": [
+    0.7,
+    1.2,
+    2,
+    2.8
+   ],
+   "name": [
+    "Smallmouth Bass",
+    "小口黑鲈"
+   ],
+   "desc": [
+    "Bronze river bass with dark vertical bars and a red eye. Holds in the slack water behind boulders and darts out into the current. Pound for pound the hardest fighter in the river, and it jumps.",
+    "古铜色的河鲈，身上有深色竖纹，眼睛发红。守在大石后的缓水里，冲进急流抢食。同样大小的鱼里它最能打，还爱跳水。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    8,
+    17
+   ],
+   "id": "rainbowTrout",
+   "latin": "Oncorhynchus mykiss",
+   "lures": [
+    "spinner",
+    "minnow",
+    "dropShot"
+   ],
+   "medals": [
+    0.6,
+    1.1,
+    2,
+    3
+   ],
+   "name": [
+    "Rainbow Trout",
+    "虹鳟"
+   ],
+   "desc": [
+    "Silver trout with a pink stripe and black spots. Faces upstream in the current seams and riffle tails, waiting for food to drift by. Soft mouth, long runs and cartwheeling jumps.",
+    "银色的鳟鱼，侧线一道粉红，背上满是黑点。在流线和浅滩尾头朝上游，等食物漂下来。嘴软，会长距离冲线，还会翻身跃出水面。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    20,
+    29
+   ],
+   "id": "bluegill",
+   "latin": "Lepomis macrochirus",
+   "lures": [
+    "softPlasticTexas",
+    "popper",
+    "dropShot"
+   ],
+   "medals": [
+    0.18,
+    0.3,
+    0.45,
+    0.62
+   ],
+   "name": [
+    "Bluegill",
+    "蓝鳃太阳鱼"
+   ],
+   "desc": [
+    "Round, hand-sized sunfish with a dark ear flap and an orange chest. Small groups hang along the weed edge all day and peck at anything small. Circles hard on the line for its size.",
+    "巴掌大的圆盘形太阳鱼，鳃盖后一块黑斑，胸口橙黄。三五成群整天待在草边，见到小东西就啄。个头不大，上钩后绕圈挣扎很有劲。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    10,
+    20
+   ],
+   "id": "walleye",
+   "latin": "Sander vitreus",
+   "lures": [
+    "glowSpoon",
+    "minnow",
+    "dropShot"
+   ],
+   "medals": [
+    1,
+    1.8,
+    3,
+    4.5
+   ],
+   "name": [
+    "Walleye",
+    "白眼鱼"
+   ],
+   "desc": [
+    "Olive-gold night hunter with big glassy eyes that see in the dark. Waits at the edge of the dock lights for baitfish to stray out of them. A light, sucking bite; it shakes its head but seldom jumps.",
+    "橄榄金色的夜猎手，一对玻璃般的大眼睛在黑暗里也看得清。守在码头灯光的边缘，等小鱼游出光圈。咬口很轻，上钩后甩头，很少跳水。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    20,
+    29
+   ],
+   "id": "channelCatfish",
+   "latin": "Ictalurus punctatus",
+   "lures": [
+    "softPlasticTexas",
+    "footballJig",
+    "glowSpoon"
+   ],
+   "medals": [
+    2,
+    3.5,
+    6,
+    8.5
+   ],
+   "name": [
+    "Channel Catfish",
+    "斑点叉尾鮰"
+   ],
+   "desc": [
+    "Slate-blue, spotted, whiskered, with a forked tail. Noses along the bottom under the dock at night, finding food by smell and touch. Takes slowly, then pulls hard and long for the pilings.",
+    "青灰色身体带黑斑，长着胡须和叉形尾巴。夜里在码头下的湖底一路找食，靠嗅觉和触须。吃饵慢，吃实后会长时间猛冲向木桩。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    8,
+    19
+   ],
+   "id": "northernPike",
+   "latin": "Esox lucius",
+   "lures": [
+    "spinner",
+    "minnow",
+    "crankbait"
+   ],
+   "medals": [
+    2,
+    3.8,
+    6.5,
+    10
+   ],
+   "name": [
+    "Northern Pike",
+    "白斑狗鱼"
+   ],
+   "desc": [
+    "Long, green and flecked with pale spots, with a duck-bill jaw full of teeth. Lies still along the weed edge and takes a flashing spinner or spoon in one rush. Shakes its head hard and can bite through a thin line; fluorocarbon stands up to the teeth best.",
+    "身体修长，绿底上布满浅色斑点，鸭嘴似的长嘴里满是利齿。静静伏在草边，见到闪光的亮片或匙片就猛冲一口咬住。上钩后甩头很凶，能咬断细线；碳线最耐咬。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    18,
+    30
+   ],
+   "id": "redDrum",
+   "latin": "Sciaenops ocellatus",
+   "lures": [
+    "softPlasticTexas",
+    "footballJig",
+    "spinner"
+   ],
+   "medals": [
+    2.5,
+    4.5,
+    8,
+    12
+   ],
+   "name": [
+    "Red Drum",
+    "美国红鱼"
+   ],
+   "desc": [
+    "Copper-bronze with one black spot at the tail. Noses along the foot of the rocks for crabs and shrimp, and takes a soft plastic hopped on the bottom. Pulls long and steady and does not give up; the big ones are called bull reds.",
+    "铜红色，尾柄上有一个黑斑。贴着堤脚找螃蟹和虾，爱吃沿底跳动的软饵。中鱼后长时间稳稳地往外拉，很难服输；大个体被叫作“公牛红鱼”。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    11,
+    22
+   ],
+   "id": "stripedBass",
+   "latin": "Morone saxatilis",
+   "lures": [
+    "minnow",
+    "popper",
+    "dropShot"
+   ],
+   "medals": [
+    2,
+    4,
+    7,
+    11
+   ],
+   "name": [
+    "Striped Bass",
+    "条纹鲈"
+   ],
+   "desc": [
+    "Silver with seven or eight black stripes from head to tail. Hunts the rips where the tide pours past the rocks, best at dawn, dusk and at night. Smashes a popper in a blitz and runs hard for the rocks when hooked.",
+    "银白色，从头到尾有七八道黑色纵纹。在潮水冲过石头的急流里猎食，清晨、傍晚和夜里最活跃。追鱼群时会猛砸波爬，中鱼后拼命往石头里钻。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    12,
+    25
+   ],
+   "id": "whiteCrappie",
+   "latin": "Pomoxis annularis",
+   "lures": [
+    "dropShot",
+    "minnow",
+    "footballJig"
+   ],
+   "medals": [
+    0.35,
+    0.65,
+    1,
+    1.35
+   ],
+   "name": [
+    "Crappie",
+    "白刺盖太阳鱼"
+   ],
+   "desc": [
+    "Silver-olive panfish marked with irregular dark vertical bars and tall opposing dorsal and anal fins. Suspends in tight schools around flooded standing timber and bridge pilings — best at dawn, dusk, and under bridge lights at night. Takes with a delicate tap and has a papery mouth: ease off the drag.",
+    "体侧银白泛橄榄色，带有不规则深色竖纹与宽大对称的背臀鳍。常成群悬停在淹没立木和桥墩中层，黎明、黄昏及夜间桥灯下最活跃。咬口极轻如轻点，嘴唇薄脆易拉豁，中鱼后切忌卸力锁得太死。"
+   ]
+  },
+  {
+   "bass": true,
+   "cold": false,
+   "comfort": [
+    13,
+    25
+   ],
+   "id": "spottedBass",
+   "latin": "Micropterus punctulatus",
+   "lures": [
+    "footballJig",
+    "dropShot",
+    "crankbait"
+   ],
+   "medals": [
+    0.7,
+    1.25,
+    1.85,
+    2.35
+   ],
+   "name": [
+    "Spotted Bass",
+    "斑点鲈"
+   ],
+   "desc": [
+    "Streamlined southern black bass with rows of crisp dark spots along its white lower flanks. Holds deeper than largemouth on bridge pilings, clay points, and creek-channel drop-offs, biting eagerly even in clear, cool water. Smaller than a largemouth, but fights harder pound for pound.",
+    "体型修长的南方黑鲈，侧线下方雪白腹侧排列着整齐的深色斑点行。比大口黑鲈栖息更深，偏爱桥墩、红泥岬角和深槽陡坎，冷水清水中依然积极开口。体型略小，但同等体重下爆发力更强。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    27
+   ],
+   "id": "mandarinFish",
+   "latin": "Siniperca chuatsi",
+   "lures": [
+    "footballJig",
+    "softPlasticTexas",
+    "dropShot"
+   ],
+   "medals": [
+    0.5,
+    1,
+    1.6,
+    2.4
+   ],
+   "name": [
+    "Mandarin Fish",
+    "鳜鱼"
+   ],
+   "desc": [
+    "The prize of China's rivers: golden, blotched with black, a dark bar through the eye and a mouth that shuts on whole fish. It lies among stones and strikes from a hand's breadth away. Drop a jig beside its rock and let it sit. Mind the spines.",
+    "江河里的名贵鱼：金黄的身子布满黑斑，一道黑纹斜穿眼睛，大嘴能吞下整条小鱼。平时伏在石缝里，等猎物到了嘴边才出击。把铅头钩放到石头边，停一停。背鳍有硬刺，当心扎手。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    15,
+    28
+   ],
+   "id": "yellowcheek",
+   "latin": "Elopichthys bambusa",
+   "lures": [
+    "glowSpoon",
+    "spinner",
+    "minnow"
+   ],
+   "medals": [
+    2.6,
+    5,
+    8.5,
+    12
+   ],
+   "name": [
+    "Yellowcheek",
+    "鳡鱼"
+   ],
+   "desc": [
+    "The tiger of China's big waters: long, silver, yellow along the cheek, and faster than anything it hunts. It runs down whole shoals in the open. Cast far, wind fast, and when it takes, let it run: no line stops the first rush.",
+    "大江大湖里的“水老虎”：身子又长又银亮，两颊金黄，比猎物都快。在开阔水面追着整群小鱼跑。抛远、收快，中鱼后先让它跑，第一波冲刺硬拉是拉不住的。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    18,
+    31
+   ],
+   "id": "bowfin",
+   "latin": "Amia calva",
+   "lures": [
+    "softPlasticTexas",
+    "footballJig",
+    "frog"
+   ],
+   "medals": [
+    1.6,
+    2.9,
+    4.6,
+    6.6
+   ],
+   "name": [
+    "Bowfin",
+    "弓鳍鱼"
+   ],
+   "desc": [
+    "A fish from the time of the dinosaurs, with one long rippling fin and an eye painted on its tail. It breathes air in water too warm for others. Crawl a soft bait along the grass, and hold on: it rolls.",
+    "恐龙时代留下来的鱼，背上一条长鳍像波浪，尾根有一只“假眼”。水热得别的鱼受不了，它能浮上来换气。软虫贴着草边慢慢爬，中鱼后握紧，它会翻滚。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    16,
+    29
+   ],
+   "id": "spottedSeatrout",
+   "latin": "Cynoscion nebulosus",
+   "lures": [
+    "popper",
+    "minnow",
+    "softPlasticTexas"
+   ],
+   "medals": [
+    0.9,
+    1.7,
+    2.8,
+    4.4
+   ],
+   "name": [
+    "Spotted Seatrout",
+    "云斑海鳟"
+   ],
+   "desc": [
+    "Silver, slim, and sprinkled with black spots from the shoulders to the tail. Comes into the shallows with the rising tide and lies in wait for shrimp and mullet. At first light it will take a popper. The mouth tears easily: go gently.",
+    "银色细长，黑点从肩背一直洒到尾巴。涨潮时跟着水进到浅处，等着虾和小鲻鱼经过。天刚亮时会冲上来咬波爬。嘴很薄，容易撕裂，别拉太猛。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    21,
+    31
+   ],
+   "id": "snook",
+   "latin": "Centropomus undecimalis",
+   "lures": [
+    "minnow",
+    "popper",
+    "softPlasticTexas"
+   ],
+   "medals": [
+    2,
+    3.8,
+    6,
+    9
+   ],
+   "name": [
+    "Common Snook",
+    "锯盖鱼"
+   ],
+   "desc": [
+    "Gold on the back, silver below, and one black line from gill to tail. Lies among the mangrove roots with its nose to the current and waits. The strike cracks like a door; then it turns for the roots. Do not let it get there.",
+    "背上金黄，肚子银白，一条黑线从鳃盖直通尾巴。它躲在红树林的根里，头朝水流等食。咬口像摔门一样脆，咬完就往树根里钻，千万别让它钻进去。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    21,
+    32
+   ],
+   "id": "tarpon",
+   "latin": "Megalops atlanticus",
+   "lures": [
+    "crankbait",
+    "minnow",
+    "glowSpoon"
+   ],
+   "medals": [
+    4.5,
+    8,
+    12,
+    16
+   ],
+   "name": [
+    "Atlantic Tarpon",
+    "大海鲢"
+   ],
+   "desc": [
+    "Sides like polished mirrors, scales the size of your palm. It rolls at the surface to swallow air. Young ones grow up in the mangroves; the old ones pass a hundred kilos. Hook one and it goes straight up: give it slack when it jumps.",
+    "身侧亮得像镜子，鳞片有巴掌大。它会翻到水面吞一口空气。小鱼在红树林里长大，老鱼能超过一百公斤。一中钩就往天上蹿，它跳起来时记得松线。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    26
+   ],
+   "id": "bluefish",
+   "latin": "Pomatomus saltatrix",
+   "lures": [
+    "popper",
+    "spinner",
+    "crankbait"
+   ],
+   "medals": [
+    1.8,
+    3.6,
+    5.4,
+    7.6
+   ],
+   "name": [
+    "Bluefish",
+    "蓝鱼"
+   ],
+   "desc": [
+    "Blue-green back, silver sides and a row of teeth like a saw. Bluefish hunt in packs, tear into a school of bait and leave the water slick with oil. Give them something loud and fast. They cut soft baits in half, and fingers too.",
+    "蓝绿的背，银白的身子，一排锯子似的牙。蓝鱼成群打猎，冲进饵鱼群里撕咬，水面会漂起一层油花。要用动静大、跑得快的饵。软饵会被它咬成两截，手指也一样。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    7,
+    17
+   ],
+   "id": "lingcod",
+   "latin": "Ophiodon elongatus",
+   "lures": [
+    "footballJig",
+    "softPlasticTexas",
+    "glowSpoon"
+   ],
+   "medals": [
+    3.4,
+    6.2,
+    9.5,
+    13
+   ],
+   "name": [
+    "Lingcod",
+    "长蛇齿单线鱼"
+   ],
+   "desc": [
+    "Neither a ling nor a cod: a bucket of a head full of teeth, painted like the reef it lies on. It sits still in a crack and swallows whatever drops past, its own kind included. Bounce a heavy jig on the rocks, and lift hard: it goes straight back to its hole.",
+    "头像个桶，满嘴尖牙，一身花纹和礁石一个样。它趴在石缝里不动，什么落到嘴边就吞什么，连同类也不放过。用重铅头在石头上一跳一跳，中鱼后马上往上提，它会直奔老窝。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    8,
+    18
+   ],
+   "id": "brownTrout",
+   "latin": "Salmo trutta",
+   "lures": [
+    "minnow",
+    "spinner",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.8,
+    1.5,
+    2.6,
+    4
+   ],
+   "name": [
+    "Brown Trout",
+    "褐鳟"
+   ],
+   "desc": [
+    "Butter-gold, with black and red spots, each in a pale ring. Keeps to the deep, dark side of the creek under the bank and behind the rocks, and comes out to hunt when the light goes. The big ones have seen every lure there is.",
+    "黄油般的金褐色，身上的黑点和红点各带一圈浅边。白天躲在对岸底下和石头后面的深暗处，天色一暗才出来捕食。大个体见过世上所有的假饵。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    6,
+    16
+   ],
+   "id": "brookTrout",
+   "latin": "Salvelinus fontinalis",
+   "lures": [
+    "spinner",
+    "minnow",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.2,
+    0.38,
+    0.65,
+    1.05
+   ],
+   "name": [
+    "Brook Trout",
+    "溪红点鲑"
+   ],
+   "desc": [
+    "Dark green, scribbled over with pale worm-tracks, red spots ringed in blue, and white edges to its fins. Small, quick and greedy, it holds in the cold broken water at the head of the pool.",
+    "墨绿的背上爬满浅色的蠕虫纹，红点套着蓝圈，鳍边一道白。个头不大，又快又贪吃，守在潭头冰凉的碎浪里。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    7,
+    18
+   ],
+   "id": "yamame",
+   "latin": "Oncorhynchus masou",
+   "lures": [
+    "minnow",
+    "spinner",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.14,
+    0.26,
+    0.45,
+    0.75
+   ],
+   "name": [
+    "Yamame",
+    "山女鱼"
+   ],
+   "desc": [
+    "Silver, with a row of blue-grey ovals down its side that it keeps all its life. The queen of the mountain stream holds in the open current, comes like a flash, and is gone as fast if anything looks wrong.",
+    "银色的身子，体侧一排蓝灰色椭圆斑，一辈子不褪。溪流女王守在明流里，来得像一道光，稍有不对，走得也一样快。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    5,
+    15
+   ],
+   "id": "iwana",
+   "latin": "Salvelinus leucomaenis",
+   "lures": [
+    "minnow",
+    "spinner",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.18,
+    0.36,
+    0.65,
+    1.05
+   ],
+   "name": [
+    "Iwana",
+    "岩鱼"
+   ],
+   "desc": [
+    "Brown as a wet rock and sown with pale spots. It lives higher up than any other fish, tight under the fall and behind the boulders, and eats whatever the stream brings down.",
+    "颜色像湿石头，撒着浅色斑点。它住得比别的鱼都高，紧贴瀑布脚下和大石背后，溪水冲下什么就吃什么。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    12,
+    25
+   ],
+   "id": "seaBass",
+   "latin": "Lateolabrax japonicus",
+   "lures": [
+    "crankbait",
+    "spinner",
+    "glowSpoon"
+   ],
+   "medals": [
+    1.5,
+    3,
+    4.6,
+    6.4
+   ],
+   "name": [
+    "Japanese Sea Bass",
+    "海鲈"
+   ],
+   "desc": [
+    "Suzuki: silver, quick, and at home under street lamps. It comes up the canals with the tide, waits in the dark at the edge of the light, and when it feels the hook it goes to the top and shakes its head with its gills wide open.",
+    "银亮、敏捷，在路灯底下过日子。它跟着潮水进运河，守在灯光边缘的暗处；一旦中钩就冲上水面，张开鳃盖拼命甩头。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    26
+   ],
+   "id": "blackSeabream",
+   "latin": "Acanthopagrus schlegelii",
+   "lures": [
+    "crankbait",
+    "footballJig",
+    "softPlasticTexas"
+   ],
+   "medals": [
+    0.75,
+    1.3,
+    1.8,
+    2.35
+   ],
+   "name": [
+    "Black Seabream",
+    "黑鲷"
+   ],
+   "desc": [
+    "Kurodai: a gunmetal fish with teeth for cracking mussels, happy to live between a bridge and a shopping street. Clever and suspicious, it will follow a lure for metres along the bottom before it makes up its mind.",
+    "一身枪灰色，牙齿能咬碎贻贝，在桥墩和商店街之间也住得惯。它聪明又多疑，会贴着水底跟饵好几米，才决定要不要下口。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    25
+   ],
+   "id": "jackMackerel",
+   "latin": "Trachurus japonicus",
+   "lures": [
+    "glowSpoon",
+    "spinner",
+    "minnow"
+   ],
+   "medals": [
+    0.18,
+    0.3,
+    0.4,
+    0.52
+   ],
+   "name": [
+    "Japanese Jack Mackerel",
+    "竹荚鱼"
+   ],
+   "desc": [
+    "Aji: a hand’s length of blue-green and gold with a ridge of scutes down its side. It comes to the harbour lamps in schools after dark, taps the lure and is gone. Its lips are thin, so play it gently.",
+    "巴掌长，青背金边，身侧有一道硬硬的棱鳞。天黑后成群来到港口的灯下，叩一下饵就走。它嘴皮薄，要轻轻地收。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    26
+   ],
+   "id": "yellowtail",
+   "latin": "Seriola quinqueradiata",
+   "lures": [
+    "popper",
+    "minnow",
+    "glowSpoon"
+   ],
+   "medals": [
+    3.5,
+    6,
+    8.2,
+    10.5
+   ],
+   "name": [
+    "Japanese Yellowtail",
+    "青甘鱼"
+   ],
+   "desc": [
+    "Buri: steel blue, white, and a yellow stripe drawn between them. It rides the warm current along the rocks and changes its name as it grows. It hits like a slammed door, and its first run asks how good your knots are.",
+    "钢蓝的背，雪白的腹，中间一道黄线。它随暖流沿着矶石巡游，在日本每长大一截就换一个名字。咬口像摔门，头一波冲刺专考你的线结。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    3,
+    10
+   ],
+   "id": "atlanticCod",
+   "latin": "Gadus morhua",
+   "lures": [
+    "footballJig",
+    "glowSpoon",
+    "dropShot"
+   ],
+   "medals": [
+    3,
+    5.5,
+    9,
+    12
+   ],
+   "name": [
+    "Atlantic Cod",
+    "大西洋鳕"
+   ],
+   "desc": [
+    "Olive and brown, spotted like old brass, with a pale line down its side and one whisker on its chin. It lives on the bottom and eats what the bottom offers. It does not run far; it simply refuses to leave.",
+    "橄榄褐色，斑点像旧黄铜，体侧一条浅线，下巴上一根须。它贴着海底过日子，底下有什么就吃什么。它不会冲远，只是死活不肯走。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    5,
+    11
+   ],
+   "id": "saithe",
+   "latin": "Pollachius virens",
+   "lures": [
+    "glowSpoon",
+    "minnow",
+    "spinner"
+   ],
+   "medals": [
+    2,
+    3.8,
+    5.6,
+    7.4
+   ],
+   "name": [
+    "Saithe",
+    "青鳕"
+   ],
+   "desc": [
+    "Coalfish: green-black above, silver below, one straight white line between. It hunts in packs in the middle of the water, eyes up. For its size nothing in the fjord pulls harder.",
+    "背上墨绿，腹下银白，中间一条笔直的白线。它成群在中层水域打猎，眼睛总往上看。论同等个头，峡湾里没有谁比它更有劲。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    10,
+    22
+   ],
+   "id": "europeanPerch",
+   "latin": "Perca fluviatilis",
+   "lures": [
+    "spinner",
+    "glowSpoon",
+    "crankbait"
+   ],
+   "medals": [
+    0.35,
+    0.65,
+    1,
+    1.45
+   ],
+   "name": [
+    "European Perch",
+    "河鲈"
+   ],
+   "desc": [
+    "Green and gold with dark bars, a back fin like a sail and belly fins dipped in red paint. It hunts in a gang and gives up as one. The small ones are bold; the big ones got big by not being.",
+    "金绿的身子配黑条纹，背鳍像一面帆，腹鳍像蘸过红漆。它们成群打猎，也成群收手。小的胆大，大的正是因为胆小才长大。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    6,
+    22
+   ],
+   "id": "zander",
+   "latin": "Sander lucioperca",
+   "lures": [
+    "softPlasticTexas",
+    "dropShot",
+    "footballJig"
+   ],
+   "medals": [
+    1.6,
+    3,
+    5,
+    6.8
+   ],
+   "name": [
+    "Zander",
+    "梭鲈"
+   ],
+   "desc": [
+    "Grey-gold, long and hard, with two dog teeth in front and eyes made for the dark. It does not chase; it waits until the bait stops falling, and closes its mouth. You feel a tap, and then a weight that shakes its head.",
+    "灰金色，又长又硬，前面两颗犬牙，眼睛生来就是看黑暗的。它不追，只等饵停止下沉，然后合上嘴。你先感到一下轻敲，接着是一份会摇头的重量。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    4,
+    14
+   ],
+   "id": "atlanticSalmon",
+   "latin": "Salmo salar",
+   "lures": [
+    "glowSpoon",
+    "minnow",
+    "spinner"
+   ],
+   "medals": [
+    4.5,
+    8,
+    12,
+    15.5
+   ],
+   "name": [
+    "Atlantic Salmon",
+    "大西洋鲑"
+   ],
+   "desc": [
+    "Silver from the sea, with a few black crosses above the line. It has come a thousand miles to the river where it was born, and it has not eaten since the coast. When it takes, it takes like a door closing, and then it leaves.",
+    "从海里带来一身银光，侧线上方散着几个黑十字。它游了上千公里回到出生的河，离开海岸后就没再吃过东西。它咬钩时像一扇门关上，然后转身就走。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    6,
+    18
+   ],
+   "id": "grayling",
+   "latin": "Thymallus thymallus",
+   "lures": [
+    "spinner",
+    "minnow",
+    "glowSpoon"
+   ],
+   "medals": [
+    0.55,
+    1,
+    1.5,
+    2
+   ],
+   "name": [
+    "European Grayling",
+    "茴鱼"
+   ],
+   "desc": [
+    "Pewter and rose, with a back fin like a banner, rows of dark spots across it. It smells faintly of thyme, and is named for it. It rises to look, turns away, and rises again; a small mouth, so strike softly.",
+    "锡灰里透着玫瑰色，背鳍像一面旗，上面一排排深色斑点。它身上有淡淡的百里香味，学名就由此而来。它会浮上来看一眼，转身，再浮上来。嘴很小，扬竿要轻。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    4,
+    13
+   ],
+   "id": "arcticChar",
+   "latin": "Salvelinus alpinus",
+   "lures": [
+    "glowSpoon",
+    "footballJig",
+    "spinner"
+   ],
+   "medals": [
+    0.9,
+    1.8,
+    3,
+    4.4
+   ],
+   "name": [
+    "Arctic Char",
+    "北极红点鲑"
+   ],
+   "desc": [
+    "Left behind in deep mountain lakes when the ice went north. A dark back, small pink spots, white edges on the lower fins, and in autumn a belly like embers. It lives where the water never warms, and takes a flutter in the dark.",
+    "冰川退回北方时，它留在了深深的高山湖里。背色深，身上散着粉色小点，下方的鳍镶着白边，到了秋天腹部红得像炭火。它住在水永远不暖的深处，爱咬黑暗里飘落的一闪。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    15,
+    27
+   ],
+   "id": "welsCatfish",
+   "latin": "Silurus glanis",
+   "lures": [
+    "footballJig",
+    "softPlasticTexas",
+    "glowSpoon"
+   ],
+   "medals": [
+    9,
+    18,
+    28,
+    40
+   ],
+   "name": [
+    "Wels Catfish",
+    "欧洲巨鲶"
+   ],
+   "desc": [
+    "The largest fish of Europe’s rivers: a head like a shovel, two long whiskers that taste the dark, a body that goes on and on. It lies on the bottom by day and hunts by night, by feel and by sound. The first run is never the last.",
+    "欧洲江河里最大的鱼。头像一把铲子，两根长须在黑暗里尝味道，身子长得好像没有尽头。白天趴在河底，夜里靠触觉和声音捕食。它的第一次冲刺，从来不是最后一次。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    24,
+    32
+   ],
+   "id": "giantSnakehead",
+   "latin": "Channa micropeltes",
+   "lures": [
+    "popper",
+    "frog",
+    "crankbait"
+   ],
+   "medals": [
+    3,
+    5.5,
+    8,
+    11
+   ],
+   "name": [
+    "Giant Snakehead",
+    "巨鳢"
+   ],
+   "desc": [
+    "The strongest shoulders in the jungle. It comes up for air like a dog breaking the surface, guards its ball of red fry as if it meant it, and hits a popper as an insult. Black above, cream below, all temper between.",
+    "雨林里肩膀最硬的鱼。它浮上来换气，动静像狗从水里钻出来；护着一团红色的鱼苗，谁靠近就咬谁；波爬在它眼里就是挑衅。背黑，肚白，中间全是脾气。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    24,
+    33
+   ],
+   "id": "barramundi",
+   "latin": "Lates calcarifer",
+   "lures": [
+    "minnow",
+    "softPlasticTexas",
+    "popper"
+   ],
+   "medals": [
+    3.5,
+    8,
+    14,
+    22
+   ],
+   "name": [
+    "Barramundi",
+    "尖吻鲈"
+   ],
+   "desc": [
+    "Silver plate over a bronze back, a scooped forehead, an eye that glows red in a torch. It opens a mouth like a bucket and the lure is simply gone. Then it jumps, all of it, gills rattling. Every one you catch over a metre is a lady.",
+    "青铜色的背，银板一样的身子，额头凹下去一块，手电一照眼睛发红。它把水桶似的嘴一张，饵就没了。接着整条鱼跳出水面，鳃盖哗哗响。过了一米的，条条都是母的。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    22,
+    31
+   ],
+   "id": "mangroveJack",
+   "latin": "Lutjanus argentimaculatus",
+   "lures": [
+    "minnow",
+    "softPlasticTexas",
+    "crankbait"
+   ],
+   "medals": [
+    1.2,
+    2.4,
+    3.8,
+    5.8
+   ],
+   "name": [
+    "Mangrove Jack",
+    "红友"
+   ],
+   "desc": [
+    "Copper red, wide in the shoulder, with teeth it is not shy about. It lives under one root and defends it like a landlord. The take and the run home are the same movement; you have about a second to disagree.",
+    "学名紫红笛鲷，一身铜红，肩膀宽，牙也不藏着。它守着一条树根过日子，像个房东。咬饵和回家是同一个动作，留给你反对的时间大约一秒。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    14,
+    27
+   ],
+   "id": "goldenMahseer",
+   "latin": "Tor putitora",
+   "lures": [
+    "glowSpoon",
+    "crankbait",
+    "minnow"
+   ],
+   "medals": [
+    4.5,
+    10,
+    17,
+    25
+   ],
+   "name": [
+    "Golden Mahseer",
+    "金吉罗鱼"
+   ],
+   "desc": [
+    "Scales like gold coins, thick lips, a tail built for rapids. Anglers have come to these rivers for it for a hundred and fifty years. It takes on the swing, turns downstream, and lets the whole river pull for it.",
+    "鳞片像金币，嘴唇厚实，尾巴是为急流长的。一百五十年来，钓鱼人为它来到这些河边。它在饵横漂的时候咬口，掉头往下游走，让整条河帮它拉。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    24,
+    31
+   ],
+   "id": "stripedSnakehead",
+   "latin": "Channa striata",
+   "lures": [
+    "frog",
+    "popper",
+    "spinner"
+   ],
+   "medals": [
+    1,
+    1.8,
+    2.6,
+    3.4
+   ],
+   "name": [
+    "Striped Snakehead",
+    "线鳢"
+   ],
+   "desc": [
+    "Dark bars slanting over ochre, a white belly, a flat hard head. It lives in ditches, ponds and flooded fields, breathes air, and sits out the dry months in the mud. Small beside its cousins and twice as quick: it hits a frog before the ripple has gone.",
+    "土黄的身子上斜着一道道黑纹，白肚皮，头又扁又硬。沟渠、水塘、淹水的稻田它都能住，会上来换气，旱季就钻进泥里熬着。个头比它的亲戚小，动作快一倍：蛙饵的水圈还没散，它已经咬上了。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    25,
+    32
+   ],
+   "id": "peacockBass",
+   "latin": "Cichla temensis",
+   "lures": [
+    "popper",
+    "minnow",
+    "crankbait"
+   ],
+   "medals": [
+    2.5,
+    4.8,
+    7,
+    9.2
+   ],
+   "name": [
+    "Peacock Bass",
+    "孔雀鲈"
+   ],
+   "desc": [
+    "Gold and green with three black bars, and a black eye on its tail with a gold ring round it. No bass at all, and meaner than any. It does not nip at a surface lure; it blows a hole in the water where the lure was.",
+    "金绿的身子，三道黑杠，尾巴上有只镶金边的黑眼睛。它其实不是鲈鱼，脾气却比哪种鲈鱼都坏。水面饵它不是咬，是把饵所在的那块水面炸出一个洞。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    18,
+    30
+   ],
+   "id": "goldenDorado",
+   "latin": "Salminus brasiliensis",
+   "lures": [
+    "minnow",
+    "glowSpoon",
+    "popper"
+   ],
+   "medals": [
+    4,
+    9,
+    14,
+    19
+   ],
+   "name": [
+    "Golden Dorado",
+    "黄金河虎"
+   ],
+   "desc": [
+    "A bar of gold with a black stripe through its tail and a jaw like a gin trap. It hunts in packs, against the current, in daylight. The take is a robbery; then it is in the air, shaking its head, and half of them throw the hook there.",
+    "一根金条，尾巴中间一道黑，嘴像捕兽夹。它们成群结队，大白天顶着水流打猎。咬口就是抢劫，接着整条鱼跳到半空里甩头，一半的鱼就在那时把钩甩掉。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    22,
+    29
+   ],
+   "id": "nilePerch",
+   "latin": "Lates niloticus",
+   "lures": [
+    "crankbait",
+    "glowSpoon",
+    "minnow"
+   ],
+   "medals": [
+    9,
+    20,
+    36,
+    56
+   ],
+   "name": [
+    "Nile Perch",
+    "尼罗尖吻鲈"
+   ],
+   "desc": [
+    "Grey-blue over silver, a yellow eye, shoulders like a door. The old Egyptians buried them with honours. It takes without hurry, goes down without hurry, and it is only then that you learn how much of it there is.",
+    "背上灰蓝，两侧银白，黄眼睛，肩膀像一扇门。古埃及人会给它们体面下葬。它咬得不急，下潜也不急，直到那时你才知道这条鱼到底有多大。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    20,
+    29
+   ],
+   "id": "tigerfish",
+   "latin": "Hydrocynus vittatus",
+   "lures": [
+    "glowSpoon",
+    "minnow",
+    "spinner"
+   ],
+   "medals": [
+    2.6,
+    6,
+    9.5,
+    13
+   ],
+   "name": [
+    "Tigerfish",
+    "虎鱼"
+   ],
+   "desc": [
+    "Silver, striped in black, tail dipped in orange, and teeth that interlock on the outside of its face. For its size nothing in fresh water hits harder. Most of them jump and most of those are gone. The ones you land, hold by the tail.",
+    "银色的身子，黑色的条纹，尾巴像蘸过橙色颜料，牙齿在脸外面上下咬合。同样个头的淡水鱼里，没有谁撞得更狠。大多数会跳，跳起来的大多数就跑了。真钓上来了，记得抓尾巴。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    22,
+    33
+   ],
+   "id": "saratoga",
+   "latin": "Scleropages jardinii",
+   "lures": [
+    "frog",
+    "popper",
+    "minnow"
+   ],
+   "medals": [
+    2.4,
+    4.6,
+    7,
+    9.4
+   ],
+   "name": [
+    "Saratoga",
+    "星点龙鱼"
+   ],
+   "desc": [
+    "An old fish: its kind watched the dinosaurs drink. A flat back made for hanging under the surface, scales like roof tiles with a red crescent on each, and a hard trapdoor of a mouth that hooks hate. It carries its young in there. Be gentle.",
+    "很古老的鱼，它的祖先看过恐龙喝水。背是平的，专为贴着水面待着；鳞片像屋瓦，每片都带一弯红月牙；嘴硬得像活板门，鱼钩最头疼。它把小鱼含在嘴里养，请轻一点。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": true,
+   "comfort": [
+    14,
+    27
+   ],
+   "id": "murrayCod",
+   "latin": "Maccullochella peelii",
+   "lures": [
+    "crankbait",
+    "softPlasticTexas",
+    "spinner"
+   ],
+   "medals": [
+    5,
+    11,
+    21,
+    34
+   ],
+   "name": [
+    "Murray Cod",
+    "墨累鳕"
+   ],
+   "desc": [
+    "Green marble over cream, a scooped face, a mouth you could park a boot in. No cod at all, but the biggest fish of the inland rivers, and it can outlive the angler. It keeps one snag, throws out the lodgers, and eats what falls in. Let the big ones go.",
+    "奶油底色上铺着绿色大理石花纹，凹脸，嘴大得能塞进一只靴子。它其实不是鳕鱼，却是内陆河里最大的鱼，可能比钓它的人活得还久。一条鱼占一处沉木，赶走房客，吃掉一切掉下来的东西。大的请放回去。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    24,
+    31
+   ],
+   "id": "giantTrevally",
+   "latin": "Caranx ignobilis",
+   "lures": [
+    "popper",
+    "minnow",
+    "crankbait"
+   ],
+   "medals": [
+    8,
+    17,
+    30,
+    46
+   ],
+   "name": [
+    "Giant Trevally",
+    "浪人鲹"
+   ],
+   "desc": [
+    "Silver to nearly black, a forehead like a battering ram, a tail like a pair of scythes. It has been filmed taking birds out of the air. It does not take a popper so much as rob it, and then it goes for the coral with everything you own.",
+    "从银色到近乎全黑，额头像攻城锤，尾巴像两把镰刀。有人拍到过它跃出水面吃鸟。它不是咬波爬，是抢波爬，然后带着你的全部家当冲向珊瑚。"
+   ]
+  },
+  {
+   "bass": false,
+   "cold": false,
+   "comfort": [
+    20.5,
+    30
+   ],
+   "id": "mahiMahi",
+   "latin": "Coryphaena hippurus",
+   "lures": [
+    "spinner",
+    "minnow",
+    "popper"
+   ],
+   "medals": [
+    4,
+    8.5,
+    14,
+    21
+   ],
+   "name": [
+    "Mahi-mahi",
+    "鬼头刀"
+   ],
+   "desc": [
+    "Blue fire along the back, gold down the side, a forehead like a cliff on the old bulls. It lives fast, grows a pound a week, and spends half the fight in the air. Out of the water the lights go out one by one, so look at it properly, and look now.",
+    "背上一道蓝火，身侧一片金，老公鱼的额头像悬崖。它活得快，长得也快，搏斗时一半时间在空中。出了水，身上的光会一盏一盏熄灭，所以要好好看，现在就看。"
+   ]
+  }
+ ],
+ "spots": [
+  {
+   "id": "reservoirBay",
+   "lat": 28.9,
+   "level": 1,
+   "lon": 118.3,
+   "region": "china",
+   "shiftMinutes": 0,
+   "species": [
+    "largemouthBass",
+    "topmouthCulter",
+    "northernPike",
+    "bluegill"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    15,
+    10
+   ],
+   "wind": 0.6,
+   "name": [
+    "Morning Reservoir Bay",
+    "清晨水库湾"
+   ],
+   "short": [
+    "Reservoir",
+    "水库湾"
+   ],
+   "desc": [
+    "Quiet dawn cove with submerged weed beds, a sharp drop-off, and a sunken timber log.",
+    "安静的清晨水库湾，水草带、陡坡与沉木倒木交错。"
+   ]
+  },
+  {
+   "id": "mountainStream",
+   "lat": 27.4,
+   "level": 3,
+   "lon": 107.6,
+   "region": "china",
+   "shiftMinutes": 3,
+   "species": [
+    "chineseHookSnout",
+    "bandedStreamBarb"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    10,
+    6
+   ],
+   "wind": -0.4,
+   "name": [
+    "Mountain Stream",
+    "山溪"
+   ],
+   "short": [
+    "Stream",
+    "山溪"
+   ],
+   "desc": [
+    "Clear mountain creek with frothy riffles, an emerald deep pool, and boulder pockets.",
+    "清澈的山间溪流，浅滩白水与翡翠深潭交错，乱石缝间藏鱼丰富。"
+   ]
+  },
+  {
+   "id": "weedPond",
+   "lat": 30.4,
+   "level": 6,
+   "lon": 113.2,
+   "region": "china",
+   "shiftMinutes": -2,
+   "species": [
+    "snakehead",
+    "largemouthBass"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    17,
+    11
+   ],
+   "wind": -0.2,
+   "name": [
+    "Lotus Weed Pond",
+    "草塘荷塘"
+   ],
+   "short": [
+    "Weed Pond",
+    "荷塘"
+   ],
+   "desc": [
+    "Warm, shallow backwater matted with duckweed, lotus pads, and dark ambush pockets.",
+    "浮萍荷叶覆盖的浅水静塘，草洞暗藏伏击巨物。"
+   ]
+  },
+  {
+   "id": "riverBend",
+   "lat": 41.8,
+   "level": 7,
+   "lon": -75.3,
+   "region": "northernAmerica",
+   "shiftMinutes": 5,
+   "species": [
+    "smallmouthBass",
+    "rainbowTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    13,
+    9
+   ],
+   "wind": -0.1,
+   "name": [
+    "Big Rock River Bend",
+    "大石河湾"
+   ],
+   "short": [
+    "River Bend",
+    "河湾"
+   ],
+   "desc": [
+    "Wide, clear northern river bend. Huge granite boulders break the current: smallmouth in the eddies behind them, rainbow trout in the seams.",
+    "北方林间开阔清澈的河湾，巨大的花岗岩挡住水流：小口黑鲈守在石后缓水，虹鳟待在流线里。"
+   ]
+  },
+  {
+   "id": "nightDock",
+   "lat": 43.4,
+   "level": 9,
+   "lon": -95.1,
+   "region": "northernAmerica",
+   "shiftMinutes": -4,
+   "species": [
+    "walleye",
+    "channelCatfish"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    14,
+    9
+   ],
+   "wind": 0.3,
+   "name": [
+    "Night Dock",
+    "夜钓码头"
+   ],
+   "short": [
+    "Dock",
+    "码头"
+   ],
+   "desc": [
+    "An old wooden dock on a deep lake, its lamps lit after dark. Baitfish crowd the light; walleye wait at its edge, catfish on the bottom under the pilings.",
+    "深水湖边一座老木码头，入夜亮起灯。小鱼聚在灯光里，白眼鱼守在光圈边缘，鮰鱼贴着木桩下的湖底。"
+   ]
+  },
+  {
+   "id": "rockyJetty",
+   "lat": 35.2,
+   "level": 10,
+   "lon": -75.6,
+   "region": "americanCoasts",
+   "shiftMinutes": 7,
+   "species": [
+    "redDrum",
+    "stripedBass"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    17,
+    7
+   ],
+   "wind": 0.9,
+   "name": [
+    "Inlet Jetty",
+    "入海口石堤"
+   ],
+   "short": [
+    "Jetty",
+    "石堤"
+   ],
+   "desc": [
+    "A granite jetty where an inlet meets the sea. The tide runs in and out past the rocks: red drum root along their foot, striped bass hunt the rip at the channel edge. Fish the moving water.",
+    "入海口的一道花岗岩石堤。潮水从石头边涨进退出：美国红鱼沿着堤脚找食，条纹鲈在航道边的急流里追鱼。要钓流水。"
+   ]
+  },
+  {
+   "id": "southernReservoir",
+   "lat": 33,
+   "level": 12,
+   "lon": -97.7,
+   "region": "southernAmerica",
+   "shiftMinutes": -6,
+   "species": [
+    "whiteCrappie",
+    "spottedBass",
+    "largemouthBass",
+    "channelCatfish"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    18.5,
+    9.5
+   ],
+   "wind": 0.2,
+   "name": [
+    "Southern Reservoir",
+    "南方水库"
+   ],
+   "short": [
+    "Southern",
+    "南方水库"
+   ],
+   "desc": [
+    "A warm southern impoundment of flooded standing timber, red clay points, and a concrete highway bridge across the far channel. Crappie suspend in the trees and pilings; spotted bass hunt the deeper drop-offs.",
+    "温暖的南方水库，水下密布淹没枯木、红泥岬角，远端深槽横跨公路大桥。白刺盖太阳鱼成群悬停在枯树与桥墩旁，斑点鲈巡游在更深的陡坎边。"
+   ]
+  },
+  {
+   "id": "loonLake",
+   "lat": 49.8,
+   "level": 11,
+   "lon": -95,
+   "region": "northernAmerica",
+   "shiftMinutes": 11,
+   "species": [
+    "northernPike",
+    "walleye",
+    "smallmouthBass"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    10.5,
+    8.5
+   ],
+   "wind": 0.4,
+   "name": [
+    "Loon Lake",
+    "潜鸟湖"
+   ],
+   "short": [
+    "Loon Lake",
+    "潜鸟湖"
+   ],
+   "desc": [
+    "A cold lake in bare granite, ringed with spruce, its water clear and brown as tea. Pike lie along the weeds by the bank, walleye on the steep break, smallmouth on a boulder reef that rises out of the deep.",
+    "花岗岩里的一片冷水湖，四周是云杉，湖水清澈，颜色像茶。狗鱼守在岸边水草旁，白眼鱼贴着陡坎，小口黑鲈待在深水里隆起的石礁上。"
+   ]
+  },
+  {
+   "id": "whitecapShoal",
+   "lat": 46.3,
+   "level": 13,
+   "lon": -83.4,
+   "region": "northernAmerica",
+   "shiftMinutes": 13,
+   "species": [
+    "smallmouthBass",
+    "walleye",
+    "rainbowTrout"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    9.5,
+    8
+   ],
+   "wind": 0.9,
+   "name": [
+    "Whitecap Shoal",
+    "大湖礁滩"
+   ],
+   "short": [
+    "Shoal",
+    "大湖礁滩"
+   ],
+   "desc": [
+    "The open shore of a Great Lake: cobbles, turquoise shallows and swells rolling in from a horizon with no land. Smallmouth crowd a boulder shoal, walleye wait below the first break, and rainbow trout patrol the open water.",
+    "五大湖的开阔湖岸：卵石滩、碧绿的浅水，涌浪从看不到陆地的天边推过来。小口黑鲈聚在石礁上，白眼鱼守在第一道坎下，虹鳟在开阔水面巡游。"
+   ]
+  },
+  {
+   "id": "redwallCanyon",
+   "lat": 37.3,
+   "level": 14,
+   "lon": -111,
+   "region": "southernAmerica",
+   "shiftMinutes": 17,
+   "species": [
+    "stripedBass",
+    "smallmouthBass",
+    "channelCatfish"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    17,
+    8.5
+   ],
+   "wind": 0,
+   "name": [
+    "Redwall Canyon",
+    "红崖峡谷"
+   ],
+   "short": [
+    "Canyon",
+    "红崖峡谷"
+   ],
+   "desc": [
+    "A reservoir in the desert, deep and clear between walls of red sandstone. The pale ring on the cliffs shows how high the water once stood. Striped bass herd baitfish in the open, smallmouth hold on the ledges and a drowned rock slide, catfish wait in the deep.",
+    "沙漠里的水库，夹在红色砂岩峭壁之间，水深而清。崖壁上的白边是从前的水位。条纹鲈在开阔水面围捕小鱼，小口黑鲈守着岩阶和水下乱石堆，鲶鱼待在深处。"
+   ]
+  },
+  {
+   "id": "cityPark",
+   "lat": 33.9,
+   "level": 4,
+   "lon": -83.8,
+   "region": "southernAmerica",
+   "shiftMinutes": 23,
+   "species": [
+    "bluegill",
+    "largemouthBass",
+    "channelCatfish"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    19,
+    9
+   ],
+   "wind": -0.3,
+   "name": [
+    "City Park Pond",
+    "城市公园池塘"
+   ],
+   "short": [
+    "City Park",
+    "公园池塘"
+   ],
+   "desc": [
+    "A pond in a park, ten minutes from the office, with the towers of downtown over the trees. Bluegill crowd the weed line, a few old largemouth know every lure by name, and stocked catfish lie in the hole by the fountain.",
+    "离公司十分钟的公园池塘，树梢后面就是市中心的高楼。蓝鳃太阳鱼挤在草边，几条老黑鲈什么饵都见过，放流的鮰鱼待在喷泉旁的深坑里。"
+   ]
+  },
+  {
+   "id": "cypressSwamp",
+   "lat": 29.9,
+   "level": 8,
+   "lon": -90.7,
+   "region": "southernAmerica",
+   "shiftMinutes": 31,
+   "species": [
+    "largemouthBass",
+    "whiteCrappie",
+    "channelCatfish"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    21.5,
+    7.5
+   ],
+   "wind": -0.5,
+   "name": [
+    "Cypress Swamp",
+    "柏树沼泽"
+   ],
+   "short": [
+    "Swamp",
+    "柏树沼泽"
+   ],
+   "desc": [
+    "Black water among living cypress, moss hanging from every limb. Largemouth wait under the pads, crappie hang beside the swollen trunks, and channel catfish work the old bayou bed. Mind the knees: they eat lures.",
+    "活柏树立在黑水里，枝头挂满苔藓。大口黑鲈躲在浮叶下，白刺盖太阳鱼贴着粗大的树干，鮰鱼在旧河道里觅食。小心水里的树根，专吃饵。"
+   ]
+  },
+  {
+   "id": "jiangnanSluice",
+   "lat": 31.6,
+   "level": 5,
+   "lon": 121,
+   "region": "china",
+   "shiftMinutes": 37,
+   "species": [
+    "mandarinFish",
+    "topmouthCulter"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    17.5,
+    10.5
+   ],
+   "wind": 0.1,
+   "name": [
+    "Jiangnan Sluice",
+    "江南水闸"
+   ],
+   "short": [
+    "Sluice",
+    "江南水闸"
+   ],
+   "desc": [
+    "White walls, black tiles, and an old sluice with one gate ajar. Mandarin fish lie among the stones below the gates, and culter chase bait where the water comes in. Let a jig rest beside a rock, or draw a minnow across the pool.",
+    "粉墙黛瓦，老水闸留着一道缝，闸下是一汪深潭。鳜鱼伏在乱石里，翘嘴在进水口追小鱼。让铅头钩停在石头边，或者用米诺横着扫过潭面。"
+   ]
+  },
+  {
+   "id": "mountainReservoir",
+   "lat": 32,
+   "level": 15,
+   "lon": 108.5,
+   "region": "china",
+   "shiftMinutes": 43,
+   "species": [
+    "yellowcheek",
+    "mandarinFish",
+    "topmouthCulter"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    16,
+    9
+   ],
+   "wind": 0.4,
+   "name": [
+    "Mountain Reservoir",
+    "深山大水库"
+   ],
+   "short": [
+    "Big Water",
+    "深山大水库"
+   ],
+   "desc": [
+    "A valley drowned behind a dam, ridge behind ridge going blue. Yellowcheek run down shoals in the open water and take all the line you have; mandarin fish keep to a sunken crag. Throw a spoon as far as it will go, and wind.",
+    "大坝拦出来的一谷深水，青山一层淡过一层。鳡鱼在开阔水面追鱼群，中钩后能把线拉空；鳜鱼守着水下的石崖。把铁板抛到最远，然后快收。"
+   ]
+  },
+  {
+   "id": "rockyCreek",
+   "lat": 44.6,
+   "level": 2,
+   "lon": -109.5,
+   "region": "northernAmerica",
+   "shiftMinutes": 47,
+   "species": [
+    "brownTrout",
+    "brookTrout",
+    "rainbowTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    8,
+    6
+   ],
+   "wind": 0.3,
+   "name": [
+    "Rocky Mountain Creek",
+    "落基山鳟溪"
+   ],
+   "short": [
+    "Trout Creek",
+    "落基山鳟溪"
+   ],
+   "desc": [
+    "Snowmelt running over round stones under granite peaks. Brook trout crowd the broken water, rainbows hold in the seam, and a brown trout older than your rod lies under the far bank by the fallen spruce.",
+    "花岗岩雪峰下，融雪水漫过圆石。溪红点鲑挤在碎浪里，虹鳟守着主流边，倒下的云杉旁，对岸底下还躺着一条比你的竿子还老的褐鳟。"
+   ]
+  },
+  {
+   "id": "sawgrassMarsh",
+   "lat": 26.3,
+   "level": 16,
+   "lon": -80.7,
+   "region": "southernAmerica",
+   "shiftMinutes": 22,
+   "species": [
+    "bowfin",
+    "largemouthBass",
+    "bluegill"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    25,
+    5
+   ],
+   "wind": 0.5,
+   "name": [
+    "Sawgrass Marsh",
+    "大草海"
+   ],
+   "short": [
+    "Marsh",
+    "大草海"
+   ],
+   "desc": [
+    "A river of grass, eye-high and sharp as a saw, under the biggest sky in the south. Largemouth cruise the lily sloughs, bluegill peck along the weeds, and the bowfin, older than the dinosaurs, comes up to breathe. Watch for the rings.",
+    "一条长满草的大河，草有齐眼高，边缘像锯子，头顶是南方最大的天空。大口黑鲈在睡莲水道里巡游，蓝鳃在草边啄食，弓鳍鱼不时浮上来换气。留意水面的圈。"
+   ]
+  },
+  {
+   "id": "saltMarsh",
+   "lat": 31.6,
+   "level": 17,
+   "lon": -81.3,
+   "region": "americanCoasts",
+   "shiftMinutes": 13,
+   "species": [
+    "spottedSeatrout",
+    "redDrum"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    20.5,
+    7.5
+   ],
+   "wind": 0.6,
+   "name": [
+    "Salt Marsh Creek",
+    "盐沼水道"
+   ],
+   "short": [
+    "Tide Creek",
+    "盐沼"
+   ],
+   "desc": [
+    "A creek that fills and empties twice a day, between mud banks and gold-green cordgrass. When the tide comes in, seatrout slide up the channel edge after shrimp, and red drum root around the oysters. At low water you can see where they were.",
+    "一天涨落两次的水道，两边是泥岸和金绿色的米草。涨潮时，海鳟沿着深槽边追虾，美国红鱼在牡蛎礁旁翻找食物。退潮后泥滩露出来，正好看清它们待过的地方。"
+   ]
+  },
+  {
+   "id": "mangroveCreek",
+   "lat": 25.4,
+   "level": 18,
+   "lon": -81.1,
+   "region": "americanCoasts",
+   "shiftMinutes": 37,
+   "species": [
+    "snook",
+    "tarpon",
+    "redDrum"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    25.5,
+    5
+   ],
+   "wind": 0,
+   "name": [
+    "Mangrove Creek",
+    "红树林水道"
+   ],
+   "short": [
+    "Mangroves",
+    "红树林"
+   ],
+   "desc": [
+    "Green water winding between red mangroves, with a pass out to the bay. Snook lie in the shade of the roots, red drum work the edges, and young tarpon roll in the channel at first light. Cast close to the roots, and pull hard before the fish gets back in.",
+    "绿水在红树林之间绕行，一个水口通向海湾。锯盖鱼躲在树根的阴影里，美国红鱼沿着边缘找食，天刚亮时小海鲢在深槽里翻身。饵要抛到树根边上，中鱼后赶紧往外拉，别让它钻回去。"
+   ]
+  },
+  {
+   "id": "bayBridge",
+   "lat": 39,
+   "level": 19,
+   "lon": -76.4,
+   "region": "americanCoasts",
+   "shiftMinutes": 53,
+   "species": [
+    "stripedBass",
+    "bluefish",
+    "spottedSeatrout"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    15,
+    10.5
+   ],
+   "wind": 0.5,
+   "name": [
+    "Bay Bridge",
+    "跨海大桥"
+   ],
+   "short": [
+    "Bridge",
+    "大桥"
+   ],
+   "desc": [
+    "A bridge that runs out of sight, and you are standing under its first piers. Striped bass wait in their shadow with the tide, bluefish tear through the open water in packs, and seatrout hold along the drop. After dark the lamps come on and the big ones move up to the edge of the light.",
+    "大桥一眼望不到头，你就站在最前面的几根桥墩下。条纹鲈躲在桥墩的影子里等潮水，蓝鱼成群扫过开阔水面，云斑海鳟守着陡坎。天黑后桥灯亮起，大鱼会靠到光影的边上来。"
+   ]
+  },
+  {
+   "id": "kelpCoast",
+   "lat": 36.6,
+   "level": 20,
+   "lon": -121.4,
+   "region": "americanCoasts",
+   "shiftMinutes": 59,
+   "species": [
+    "lingcod",
+    "stripedBass"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    13.2,
+    1.8
+   ],
+   "wind": 0.8,
+   "name": [
+    "Kelp Coast",
+    "海带岸"
+   ],
+   "short": [
+    "Kelp",
+    "海带岸"
+   ],
+   "desc": [
+    "Granite, cold green water and a forest of kelp that lies down on the swell. Lingcod wait in the cracks of the reef for a jig to fall, striped bass patrol the edge of the beds, and an otter watches you fish.",
+    "花岗岩，冷绿的海水，一片海带林随着涌浪躺在水面上。长蛇齿单线鱼守在礁石缝里等铅头落下，条纹鲈沿着海带边巡游，还有一只海獭看着你钓鱼。"
+   ]
+  },
+  {
+   "id": "toriiLake",
+   "lat": 36.4,
+   "level": 10,
+   "lon": 137.6,
+   "region": "japan",
+   "shiftMinutes": 61,
+   "species": [
+    "largemouthBass",
+    "rainbowTrout"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    13.5,
+    9
+   ],
+   "wind": 0.2,
+   "name": [
+    "Torii Lake",
+    "鸟居湖"
+   ],
+   "short": [
+    "Torii",
+    "鸟居湖"
+   ],
+   "desc": [
+    "An old crater full of clear water, with a volcano looking in over the rim. The bass here have seen every lure there is: go small, go slow, and shake it on the slope. Rainbow trout cross the deep water at first light.",
+    "一座老火山口，盛满清水，远处的火山越过湖沿望进来。这里的黑鲈什么饵都见过：饵要小，动作要慢，在陡坡上轻轻抖。天刚亮时，虹鳟会从深水上层游过。"
+   ]
+  },
+  {
+   "id": "cedarStream",
+   "lat": 39.7,
+   "level": 21,
+   "lon": 140.8,
+   "region": "japan",
+   "shiftMinutes": 67,
+   "species": [
+    "yamame",
+    "iwana"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    9.5,
+    5.5
+   ],
+   "wind": -0.2,
+   "name": [
+    "Cedar Stream",
+    "杉影溪"
+   ],
+   "short": [
+    "Cedar",
+    "杉影溪"
+   ],
+   "desc": [
+    "A side stream falls into a green pool between slopes of old cedar. Yamame hold in the open current and see everything; iwana sit in the dark under the fall and behind the rocks. Small minnows, short casts, soft steps.",
+    "老杉树夹着山谷，一股支流落进碧绿的深潭。山女鱼守在明流里，什么都看得见；岩鱼躲在瀑布脚下和石头背后。小米诺，短抛，脚步放轻。"
+   ]
+  },
+  {
+   "id": "urbanCanal",
+   "lat": 35.2,
+   "level": 22,
+   "lon": 139.9,
+   "region": "japan",
+   "shiftMinutes": 71,
+   "species": [
+    "seaBass",
+    "blackSeabream"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    17.5,
+    7.5
+   ],
+   "wind": -0.3,
+   "name": [
+    "Lantern Canal",
+    "运河夜街"
+   ],
+   "short": [
+    "Canal",
+    "运河夜街"
+   ],
+   "desc": [
+    "The last train has gone, and the canal is yours. Sea bass come up with the tide and wait on the dark side of the bridge lights; black bream pick along the foot of the piers. Cast across the light, and bring the lure out into the dark.",
+    "末班车开走了，整条运河都是你的。海鲈随潮水进来，守在桥灯的暗侧；黑鲷沿着桥墩脚下找吃的。抛过光亮，再把饵带进黑暗里。"
+   ]
+  },
+  {
+   "id": "fishingHarbour",
+   "lat": 34.6,
+   "level": 23,
+   "lon": 132.4,
+   "region": "japan",
+   "shiftMinutes": 73,
+   "species": [
+    "jackMackerel",
+    "blackSeabream",
+    "seaBass"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    18.4,
+    6.6
+   ],
+   "wind": 0.2,
+   "name": [
+    "Squid Boat Harbour",
+    "灯船渔港"
+   ],
+   "short": [
+    "Harbour",
+    "灯船渔港"
+   ],
+   "desc": [
+    "The boats go out at dusk and come home with the sun. Under their lamps the jack mackerel turn in silver rounds; bream clean the foot of the quay. Let a small shiny lure sink to their depth, and mind their thin lips.",
+    "渔船傍晚出海，天亮归来。船灯底下，竹荚鱼一圈圈地打转，闪着银光；黑鲷在码头脚下找吃的。让小亮片沉到鱼群那一层，收线要轻，它们嘴皮薄。"
+   ]
+  },
+  {
+   "id": "basaltShore",
+   "lat": 31.6,
+   "level": 24,
+   "lon": 131,
+   "region": "japan",
+   "shiftMinutes": 79,
+   "species": [
+    "yellowtail",
+    "blackSeabream",
+    "seaBass"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    21.2,
+    4.6
+   ],
+   "wind": 0.9,
+   "name": [
+    "Basalt Ledge",
+    "柱石外矶"
+   ],
+   "short": [
+    "Basalt",
+    "柱石外矶"
+   ],
+   "desc": [
+    "Six-sided stone, white water, and nothing between you and the ocean. The warm current brings yellowtail along the ledge, and they come up from the blue for a popper like a door slammed shut. Hold on: the first run is the long one.",
+    "脚下是六角的石柱，眼前是白浪，再往外就是大洋。暖流把青甘鱼带到矶边，它们从深蓝里冲上来咬波爬，动静像摔门。握紧竿子，头一波冲刺最长。"
+   ]
+  },
+  {
+   "id": "fjord",
+   "lat": 61.6,
+   "level": 25,
+   "lon": 6.4,
+   "region": "nordic",
+   "shiftMinutes": 83,
+   "species": [
+    "atlanticCod",
+    "saithe"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    8.6,
+    3.8
+   ],
+   "wind": 0.2,
+   "name": [
+    "Red Cabin Fjord",
+    "红屋峡湾"
+   ],
+   "short": [
+    "Fjord",
+    "红屋峡湾"
+   ],
+   "desc": [
+    "Rock walls with snow on top, two falls that never stop talking, and red cabins on stilts. The bottom drops away as steeply as the walls rise. Send a jig all the way down, knock on the rock, and a cod will answer. On clear nights the sky turns green.",
+    "两侧石壁顶着雪，瀑布日夜不停，红色渔屋踩着木桩站在水边。水下和岸上一样陡。把铅头钩一直放到底，在石头上敲两下，鳕鱼会来应门。晴朗的夜里，天空会变绿。"
+   ]
+  },
+  {
+   "id": "archipelago",
+   "lat": 59.2,
+   "level": 26,
+   "lon": 18.9,
+   "region": "nordic",
+   "shiftMinutes": 89,
+   "species": [
+    "europeanPerch",
+    "northernPike"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    10.4,
+    8
+   ],
+   "wind": 0.4,
+   "name": [
+    "Reed Archipelago",
+    "芦苇群岛"
+   ],
+   "short": [
+    "Archipelago",
+    "芦苇群岛"
+   ],
+   "desc": [
+    "Twenty thousand islands, and someone has built a red boathouse on nearly every one. The water is half sea, half lake. Perch hunt in packs along the reeds, and where the perch are, a pike lies watching them. Wind a spinner past both.",
+    "两万座小岛，几乎每座都有一间红船屋。这里的水一半是海，一半是湖。河鲈沿着芦苇成群打猎，河鲈在哪儿，狗鱼就趴在哪儿盯着。让旋转亮片从它们面前匀速游过。"
+   ]
+  },
+  {
+   "id": "forestLake",
+   "lat": 62.3,
+   "level": 27,
+   "lon": 27.4,
+   "region": "nordic",
+   "shiftMinutes": 97,
+   "species": [
+    "zander",
+    "europeanPerch"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    9.8,
+    8.6
+   ],
+   "wind": -0.5,
+   "name": [
+    "Sauna Lake",
+    "桑拿湖"
+   ],
+   "short": [
+    "Sauna Lake",
+    "桑拿湖"
+   ],
+   "desc": [
+    "Black water, white birches, and smoke going straight up from a log sauna. Nothing happens here until the light goes. Then the zander come up the slope from the deep, eyes like coins, and take a soft bait the moment it stops falling.",
+    "黑水，白桦，木屋桑拿的烟笔直往上走。天没暗之前，这里什么都不会发生。天一黑，梭鲈就从深处沿坡上来，眼睛亮得像硬币，软饵刚停止下沉就被它叼走。"
+   ]
+  },
+  {
+   "id": "salmonRiver",
+   "lat": 64.3,
+   "level": 28,
+   "lon": 11.8,
+   "region": "nordic",
+   "shiftMinutes": 101,
+   "species": [
+    "atlanticSalmon",
+    "brownTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    7.4,
+    6
+   ],
+   "wind": 0.2,
+   "name": [
+    "The Salmon River",
+    "三文鱼大河"
+   ],
+   "short": [
+    "Salmon River",
+    "三文鱼大河"
+   ],
+   "desc": [
+    "A wide strong river between farms, with hay drying on wires. The salmon stopped eating when they left the sea. They take a lure because it swings into their way, and because it annoys them. You may cast all day for one. One is enough.",
+    "一条又宽又急的河，从农场之间流过，干草晾在铁丝架上。三文鱼离开大海后就不再进食，它们咬饵，只因为饵横到了眼前，惹恼了它们。你可能抛一整天才等来一条，一条就够了。"
+   ]
+  },
+  {
+   "id": "arcticRiver",
+   "lat": 68,
+   "level": 29,
+   "lon": 20.4,
+   "region": "nordic",
+   "shiftMinutes": 103,
+   "species": [
+    "grayling",
+    "brownTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    6.4,
+    5.6
+   ],
+   "wind": 0.8,
+   "name": [
+    "River Above the Trees",
+    "极北河"
+   ],
+   "short": [
+    "Arctic River",
+    "极北河"
+   ],
+   "desc": [
+    "North of the last tree. A tent on the bank, reindeer on the hill, and water so clear the stones look dry. In June the sun forgets to set; in winter the sky burns green. The grayling rise all the same, in small parties, sails up.",
+    "最后一棵树以北。岸上一顶帐篷，坡上几头驯鹿，水清得石头像是干的。六月太阳忘了落山，冬天夜空烧成绿色。茴鱼照样成小群浮上来，张着背帆。"
+   ]
+  },
+  {
+   "id": "polderCanal",
+   "lat": 52.3,
+   "level": 30,
+   "lon": 4.9,
+   "region": "centralEurope",
+   "shiftMinutes": 107,
+   "species": [
+    "zander",
+    "europeanPerch"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    11.8,
+    7.6
+   ],
+   "wind": 0.9,
+   "name": [
+    "Windmill Canal",
+    "风车运河"
+   ],
+   "short": [
+    "Windmill Canal",
+    "风车运河"
+   ],
+   "desc": [
+    "The canal lies higher than the fields beside it; the mills pumped the land dry and nobody has told them to stop. Tulips in stripes, cows on the dike. Zander lie in the boat channel, perch along the weed. Let a soft bait touch the bed and leave it there.",
+    "运河的水面比两边的田还高。风车当年把地抽干，之后也没人叫它们停。郁金香一道一道，奶牛站在堤上。梭鲈趴在航道里，河鲈沿着草边。让软饵碰到河底，然后别动它。"
+   ]
+  },
+  {
+   "id": "dehesa",
+   "lat": 39.4,
+   "level": 31,
+   "lon": -6,
+   "region": "centralEurope",
+   "shiftMinutes": 109,
+   "species": [
+    "largemouthBass"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    17.6,
+    7.6
+   ],
+   "wind": -0.2,
+   "name": [
+    "Drowned Church",
+    "淹没教堂"
+   ],
+   "short": [
+    "Drowned Church",
+    "淹没教堂"
+   ],
+   "desc": [
+    "They filled the valley in the fifties, and the village moved up the hill. The church stayed. Storks nest on its tower, a castle looks the other way, and bass from another continent patrol the old walls. Bump a crankbait along them.",
+    "五十年代，这里蓄水成湖，村子搬上了山，教堂留在原地。白鹳在塔顶筑巢，城堡望着别处，来自另一块大陆的黑鲈在老墙间巡游。让摇滚饵一路磕着墙过去。"
+   ]
+  },
+  {
+   "id": "alpineLake",
+   "lat": 47.6,
+   "level": 32,
+   "lon": 13,
+   "region": "centralEurope",
+   "shiftMinutes": 113,
+   "species": [
+    "arcticChar",
+    "brownTrout"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    8.4,
+    5.4
+   ],
+   "wind": -0.3,
+   "name": [
+    "Lake Under the Walls",
+    "雪峰下的湖"
+   ],
+   "short": [
+    "Alpine Lake",
+    "高山湖"
+   ],
+   "desc": [
+    "Grey walls with snow in their folds, cowbells somewhere above, and a chapel standing in its own reflection. The water comes off the ice and is the colour of old glass. Char live far down where it never warms. Lift a spoon off the slope, and let it flutter back.",
+    "灰色的岩壁褶子里夹着雪，山上隐约有牛铃声，一座小教堂立在自己的倒影上。水从冰雪里来，颜色像旧玻璃。红点鲑住在永远不暖的深处。把匙饵从坡上提起来，再让它飘回去。"
+   ]
+  },
+  {
+   "id": "chalkStream",
+   "lat": 51.1,
+   "level": 33,
+   "lon": -1.6,
+   "region": "centralEurope",
+   "shiftMinutes": 127,
+   "species": [
+    "brownTrout",
+    "grayling"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    10.8,
+    2.6
+   ],
+   "wind": -0.2,
+   "name": [
+    "The Mill Stream",
+    "磨坊溪"
+   ],
+   "short": [
+    "Chalk Stream",
+    "白垩溪"
+   ],
+   "desc": [
+    "Rain that fell on the downs years ago, filtered through chalk and let out at ten degrees, summer and winter. Weed combed long and green, a mill with its feet in the race, swans who own the place. You can see every trout. Every trout can see you.",
+    "多年前落在丘陵上的雨，经白垩岩滤过，冬夏都以十度左右涌出来。水草被梳得又长又绿，磨坊的脚泡在水里，天鹅把这里当成自己家。你看得见每一条鳟鱼，每一条鳟鱼也看得见你。"
+   ]
+  },
+  {
+   "id": "danubeNight",
+   "lat": 48.1,
+   "level": 34,
+   "lon": 17.4,
+   "region": "centralEurope",
+   "shiftMinutes": 131,
+   "species": [
+    "welsCatfish",
+    "zander"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    12.6,
+    9.4
+   ],
+   "wind": 0.1,
+   "name": [
+    "Castle Reach",
+    "古堡河段"
+   ],
+   "short": [
+    "Night River",
+    "大河夜钓"
+   ],
+   "desc": [
+    "The river is two hundred metres wide here and has been arguing with this rock since before the castle. By day it carries gravel. After dark the lamps come on, the barge goes quiet, and something longer than a man comes up the slope to feed. Drag a heavy jig, and hold on.",
+    "河面在这里有两百米宽，城堡还没建的时候，河水就在和这块岩石较劲了。白天它运砂石。天黑后灯亮起来，驳船安静下来，有个比人还长的家伙沿着坡上来觅食。拖一颗重铅头钩，握紧竿子。"
+   ]
+  },
+  {
+   "id": "rainforestReservoir",
+   "lat": 9,
+   "level": 35,
+   "lon": 98.8,
+   "region": "southAsia",
+   "shiftMinutes": 137,
+   "species": [
+    "giantSnakehead"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    28.6,
+    1.3
+   ],
+   "wind": -0.4,
+   "name": [
+    "The Drowned Valley",
+    "沉林谷"
+   ],
+   "short": [
+    "Jungle Lake",
+    "雨林水库"
+   ],
+   "desc": [
+    "They closed the dam forty years ago and the forest stood where it was. The dead trees are still up, grey as bone, and the towers of limestone still have clouds on them. In between, something black comes up to breathe. Put a popper on the ring it leaves.",
+    "四十年前大坝合龙，森林就站在原地没动。枯树还立着，灰得像骨头；石灰岩峰顶上还挂着云。树和树之间，有个黑家伙上来换气。把波爬抛到它留下的那圈水纹上。"
+   ]
+  },
+  {
+   "id": "mangroveEstuary",
+   "lat": 5.9,
+   "level": 36,
+   "lon": 116,
+   "region": "southAsia",
+   "shiftMinutes": 139,
+   "species": [
+    "barramundi",
+    "mangroveJack"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    29,
+    0.9
+   ],
+   "wind": 0,
+   "name": [
+    "Water Village",
+    "水上人家"
+   ],
+   "short": [
+    "River Mouth",
+    "红树林河口"
+   ],
+   "desc": [
+    "Green river, brown tide, and the two of them quarrelling over the mud all day. The village stands on its own legs. Under the roots a mangrove jack keeps house; along the edge the barramundi waits with its red eye for whatever the ebb brings. Twitch it past, and stop.",
+    "绿的是河，黄的是潮，两股水为一片泥滩吵了一整天。村子用自己的腿站着。树根底下住着红友；水边上，尖吻鲈睁着红眼睛，等退潮送点什么过来。让饵抽动着从它面前过，然后停住。"
+   ]
+  },
+  {
+   "id": "fishingPond",
+   "lat": 13.7,
+   "level": 37,
+   "lon": 100.7,
+   "region": "southAsia",
+   "shiftMinutes": 149,
+   "species": [
+    "barramundi",
+    "giantSnakehead"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    29.4,
+    1.7
+   ],
+   "wind": -0.6,
+   "name": [
+    "Neon Pond",
+    "霓虹鱼塘"
+   ],
+   "short": [
+    "Pay Pond",
+    "曼谷钓鱼池"
+   ],
+   "desc": [
+    "A hole in the ground behind a car wash, stocked by a man who does not believe in small fish. Rent a hut, order the noodles, mind the string lights on your back cast. The barramundi in here have seen every lure ever sold. A soft worm crawled past their nose still works.",
+    "洗车店后面挖出来的一口塘，老板放鱼从来不放小的。租个草亭，点碗面，甩竿时小心后面的彩灯。这里的尖吻鲈见过市面上所有的饵。把一条软虫慢慢爬过它鼻子前面，还是管用。"
+   ]
+  },
+  {
+   "id": "himalayaRiver",
+   "lat": 29.8,
+   "level": 38,
+   "lon": 80.2,
+   "region": "southAsia",
+   "shiftMinutes": 151,
+   "species": [
+    "goldenMahseer"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    17,
+    4.6
+   ],
+   "wind": 0.2,
+   "name": [
+    "Flags Over the River",
+    "经幡渡"
+   ],
+   "short": [
+    "Himalayan River",
+    "喜马拉雅山河"
+   ],
+   "desc": [
+    "The snow up there let go of this water about a week ago. Down here it is green and loud and strong enough to argue with. Under the prayer flags the golden mahseer holds in the fast water where nothing else can. Swing a spoon through it, and stand somewhere solid.",
+    "这水大约一个星期前还是山顶的雪。到了这里，它又绿又响，力气大得能跟人吵架。经幡底下，金吉罗鱼停在别的鱼站不住的急流里。让亮片横着漂过去，自己先找块站得稳的石头。"
+   ]
+  },
+  {
+   "id": "paddyCanal",
+   "lat": 10.6,
+   "level": 39,
+   "lon": 105,
+   "region": "southAsia",
+   "shiftMinutes": 157,
+   "species": [
+    "stripedSnakehead"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    28.2,
+    1.8
+   ],
+   "wind": -0.1,
+   "name": [
+    "Rice and Water",
+    "稻花渠"
+   ],
+   "short": [
+    "Paddy Canal",
+    "稻田水渠"
+   ],
+   "desc": [
+    "Out here the roads are water and the fields are too. Frogs talk all night in the rice, and all day something under the lilies is listening. The striped snakehead feeds half the villages along this canal. Drag a frog over the pads, count to two when it blows up, then strike.",
+    "在这里，路是水，田也是水。青蛙在稻子里说一整夜的话，睡莲底下有东西听一整天。沿渠半数村子的饭桌上都有线鳢。把雷蛙拖过莲叶，水炸开的时候数两下，再扬竿。"
+   ]
+  },
+  {
+   "id": "amazonLagoon",
+   "lat": -1,
+   "level": 40,
+   "lon": -62.5,
+   "region": "tropicalRivers",
+   "shiftMinutes": 163,
+   "species": [
+    "peacockBass"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    29,
+    0.8
+   ],
+   "wind": -0.6,
+   "name": [
+    "The Drowned Forest",
+    "没顶森林"
+   ],
+   "short": [
+    "Amazon Lagoon",
+    "亚马逊泻湖"
+   ],
+   "desc": [
+    "The river rises twelve metres here and the forest simply stands in it. The water is the colour of tea and as still as glass until something with a painted tail breaks it. Pink dolphins come to look at you. Rip a big popper past the trunks, and hold on to the rod with both hands.",
+    "这里河水一涨就是十二米，森林干脆站在水里。水色像茶，静得像玻璃，直到一条画着眼睛的尾巴把它打碎。粉红色的河豚会过来看你。大波爬狠狠抽过树干边，两只手都握紧竿子。"
+   ]
+  },
+  {
+   "id": "patagoniaRiver",
+   "lat": -49.3,
+   "level": 41,
+   "lon": -72.9,
+   "region": "tropicalRivers",
+   "shiftMinutes": 167,
+   "species": [
+    "rainbowTrout",
+    "brownTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    8.6,
+    4
+   ],
+   "wind": 2.2,
+   "name": [
+    "The Last River South",
+    "最南的河"
+   ],
+   "short": [
+    "Patagonian River",
+    "巴塔哥尼亚河"
+   ],
+   "desc": [
+    "The wind has crossed an ice field and has nothing left to stop it. The trout came by ship a hundred years ago and have forgotten that they are not from here. Gold grass, blue water, granite at the end of it. Cast low, under the wind, and wind the spinner home.",
+    "风刚翻过一整片冰原，再也没有东西能拦住它。一百年前鳟鱼坐船来到这里，早就忘了自己是外乡人。金色的草，蓝色的水，尽头是花岗岩的尖峰。压低竿子从风底下抛出去，把亮片一路收回来。"
+   ]
+  },
+  {
+   "id": "greatWetland",
+   "lat": -17.5,
+   "level": 42,
+   "lon": -57.2,
+   "region": "tropicalRivers",
+   "shiftMinutes": 173,
+   "species": [
+    "goldenDorado"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    25.8,
+    3.2
+   ],
+   "wind": 0,
+   "name": [
+    "Where the Plain Drowns",
+    "淹没的平原"
+   ],
+   "short": [
+    "Great Wetland",
+    "潘塔纳尔湿地"
+   ],
+   "desc": [
+    "For half the year this is a lake, for the other half a meadow, and nobody has told the cattle. The caimans on the bank have eaten. The golden dorado has not. It runs bait down the edge of the channel like a wolf: twitch a minnow through the middle of it, and use wire.",
+    "这里半年是湖，半年是草地，没人通知过牛。岸上的凯门鳄已经吃饱了，黄金河虎还没有。它像狼一样沿着河道边赶小鱼：让米诺从中间抽过去，记得用钢丝前导。"
+   ]
+  },
+  {
+   "id": "nileLake",
+   "lat": -1.6,
+   "level": 43,
+   "lon": 33.2,
+   "region": "tropicalRivers",
+   "shiftMinutes": 179,
+   "species": [
+    "nilePerch"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    25.2,
+    0.9
+   ],
+   "wind": 0.8,
+   "name": [
+    "Where the Nile Begins",
+    "尼罗河的起点"
+   ],
+   "short": [
+    "Nile Lake",
+    "尼罗大湖"
+   ],
+   "desc": [
+    "The far shore is another country. Boats come home under sails that are mostly patches, and the hippos have the right of way. Below the last stone it goes down into the dark, and the biggest perch in the world lies there like something parked. Drive a crankbait down to it.",
+    "对岸是另一个国家。渔船挂着满是补丁的帆回家，河马永远有优先通行权。过了最后一块石头，水底一路沉进黑暗，世界上最大的鲈鱼就停在那里，像停着一辆车。用摇滚饵潜下去找它。"
+   ]
+  },
+  {
+   "id": "zambeziRiver",
+   "lat": -17.9,
+   "level": 44,
+   "lon": 25.8,
+   "region": "tropicalRivers",
+   "shiftMinutes": 181,
+   "species": [
+    "tigerfish"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    24.4,
+    3.4
+   ],
+   "wind": 0,
+   "name": [
+    "The Smoke That Thunders",
+    "雷鸣之烟"
+   ],
+   "short": [
+    "Zambezi",
+    "赞比西河"
+   ],
+   "desc": [
+    "That is not a bush fire at the end of the river. That is the river, going over the edge. Up here the elephants drink first and nobody argues. The tigerfish wait in the fast seams with their teeth outside their mouths: swing a spoon through, strike hard, and then strike again.",
+    "河尽头那股烟不是野火，是河水自己从崖边掉下去了。在这里大象先喝水，没人有意见。虎鱼龇着牙守在急流的边线上：让夜光匙横着扫过去，用力扬竿，然后再扬一次。"
+   ]
+  },
+  {
+   "id": "southIslandRiver",
+   "lat": -44,
+   "level": 45,
+   "lon": 170.1,
+   "region": "oceania",
+   "shiftMinutes": 191,
+   "species": [
+    "brownTrout"
+   ],
+   "stream": true,
+   "tidal": false,
+   "water": [
+    10.2,
+    3.8
+   ],
+   "wind": 0.8,
+   "name": [
+    "Under the White Mountain",
+    "白山之下"
+   ],
+   "short": [
+    "South Island River",
+    "新西兰南岛清溪"
+   ],
+   "desc": [
+    "You can see every stone, and every trout, and every trout can see you. There are not many. Each is as long as your arm and has a hundred yards of river to itself. The lupins do not belong here either. Stay low, throw a minnow well above it, and let the first shadow be the lure's.",
+    "每块石头都看得见，每条鳟鱼都看得见，每条鳟鱼也都看得见你。鱼不多，每条都有你手臂那么长，独占一百米河道。这里的鲁冰花也是外来户。压低身子，把米诺抛到它上游，让它先看到饵的影子。"
+   ]
+  },
+  {
+   "id": "billabong",
+   "lat": -12.9,
+   "level": 46,
+   "lon": 132.5,
+   "region": "oceania",
+   "shiftMinutes": 193,
+   "species": [
+    "saratoga",
+    "barramundi"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    28.2,
+    2.4
+   ],
+   "wind": -0.8,
+   "name": [
+    "Read the Sign",
+    "先看警示牌"
+   ],
+   "short": [
+    "Billabong",
+    "北澳水潭"
+   ],
+   "desc": [
+    "The sign says what it says about crocodiles, and it is not there for decoration. Behind you the red wall holds the last light; in front the lilies hold saratoga, all scales and temper, looking up. Walk a frog over the pads. Stand well back from the edge. Further than that.",
+    "牌子上写着有鳄鱼，那可不是装饰。红色断崖留着最后的光，睡莲下面藏着星点龙鱼，一身鳞片，一身脾气，眼睛朝上看。让雷蛙从莲叶上走过去。离水边远一点。再远一点。"
+   ]
+  },
+  {
+   "id": "inlandRiver",
+   "lat": -34.6,
+   "level": 47,
+   "lon": 141.6,
+   "region": "oceania",
+   "shiftMinutes": 197,
+   "species": [
+    "murrayCod"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    18.4,
+    6.6
+   ],
+   "wind": -0.4,
+   "name": [
+    "The Long Brown River",
+    "长长的棕色大河"
+   ],
+   "short": [
+    "Inland River",
+    "内陆大河"
+   ],
+   "desc": [
+    "Two thousand kilometres of brown water, and no hurry in any of it. The red gums drop their arms into the river, and under every one of them lives a Murray cod with an opinion. Bump a crankbait off the timber. When the timber moves, hold on.",
+    "两千公里的棕色河水，没有一段是着急的。赤桉把枯枝丢进河里，每一根下面都住着一条有主见的墨累鳕。用摇滚饵去磕那些木头。要是木头动了，抓紧竿子。"
+   ]
+  },
+  {
+   "id": "coralReef",
+   "lat": -16.6,
+   "level": 48,
+   "lon": 150,
+   "region": "oceania",
+   "shiftMinutes": 199,
+   "species": [
+    "giantTrevally"
+   ],
+   "stream": false,
+   "tidal": true,
+   "water": [
+    27.2,
+    1.7
+   ],
+   "wind": 1,
+   "name": [
+    "Where the Ocean Stops",
+    "大洋停下的地方"
+   ],
+   "short": [
+    "Coral Reef",
+    "珊瑚礁盘"
+   ],
+   "desc": [
+    "A ring of coral in the middle of nothing. Outside it the ocean arrives from a thousand miles away and stops, white, all day long. Inside stand palms, a wreck, and you. The giant trevally patrol the edge like bouncers. Throw the biggest popper you own, and make a noise.",
+    "茫茫大海中间的一圈珊瑚。圈外，海浪从千里之外赶来，在这里停下，整天翻着白花。圈内有椰子树、一艘沉船，还有你。浪人鲹像看场子的一样沿着礁边巡逻。抛出你最大的波爬，弄出点动静来。"
+   ]
+  },
+  {
+   "id": "blueWater",
+   "lat": -31.8,
+   "level": 49,
+   "lon": 159.2,
+   "region": "oceania",
+   "shiftMinutes": 211,
+   "species": [
+    "mahiMahi"
+   ],
+   "stream": false,
+   "tidal": false,
+   "water": [
+    23.4,
+    2
+   ],
+   "wind": 1.2,
+   "name": [
+    "Off the Edge of the Map",
+    "地图之外"
+   ],
+   "short": [
+    "Blue Water",
+    "蓝水外海"
+   ],
+   "desc": [
+    "Four hours out, over a mountain that never made it to the surface. There is a buoy with a beard of weed, a rock taller than most towers, and a blue you could fall into. The mahi hang under the weed like lit signs. Cast a spinner past the buoy and wind it home, fast.",
+    "开船四个小时，脚下是一座没能长出水面的山。这里有一只挂满海草的浮标，一块比多数高楼还高的岩石，还有一片能让人掉进去的蓝。鬼头刀停在海草下，像亮着的招牌。把亮片抛过浮标，快收回来。"
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "china",
+   "name": [
+    "China",
+    "中国"
+   ]
+  },
+  {
+   "id": "northernAmerica",
+   "name": [
+    "Northern America",
+    "北美北部"
+   ]
+  },
+  {
+   "id": "southernAmerica",
+   "name": [
+    "American South",
+    "北美南部"
+   ]
+  },
+  {
+   "id": "americanCoasts",
+   "name": [
+    "American Coasts",
+    "北美海岸"
+   ]
+  },
+  {
+   "id": "japan",
+   "name": [
+    "Japan",
+    "日本"
+   ]
+  },
+  {
+   "id": "nordic",
+   "name": [
+    "Nordic Countries",
+    "北欧"
+   ]
+  },
+  {
+   "id": "centralEurope",
+   "name": [
+    "Central & Southern Europe",
+    "中南欧"
+   ]
+  },
+  {
+   "id": "southAsia",
+   "name": [
+    "South & Southeast Asia",
+    "南亚和东南亚"
+   ]
+  },
+  {
+   "id": "tropicalRivers",
+   "name": [
+    "South America & Africa",
+    "南美和非洲"
+   ]
+  },
+  {
+   "id": "oceania",
+   "name": [
+    "Oceania & Open Sea",
+    "大洋洲和远海"
+   ]
+  }
+ ]
+}

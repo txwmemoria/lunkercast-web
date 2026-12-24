@@ -9,14 +9,15 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import SPOTS, SPECIES, LURES, CATCHES, T, FISH_DESC, COMFORT, SLUG_FISH, SLUG_LURE, SLUG_SPOT  # noqa: E402
+from data import GAME, REGIONS, SPOT_TEXT, SPOTS, SPECIES, LURES, CATCHES, T, FISH_DESC, COMFORT, SLUG_FISH, SLUG_LURE, SLUG_SPOT  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
 SITE = "https://lunkercast.com"
-VER = "26"
+VER = "29"
 # Flip to True at App Store launch: drops the noindex tag from every page. The sitemap is ready either way.
 INDEXABLE = False
 
@@ -38,8 +39,8 @@ U = {
         "home": "Home", "bite": "Today’s bite", "lures": "Lures", "fish": "Fish", "waters": "Waters", "help": "Help",
         "nav": [("bite", "Bite"), ("lures", "Lures"), ("fish", "Fish"), ("waters", "Waters"), ("help", "Help")],
         "more": "More", "allLures": "All lures", "allFish": "All fish", "allWaters": "All waters", "fullBite": "Full forecast →",
-        "explore": "Explore", "exploreLures": "Nine lures and how each one swims.", "exploreFish": "Thirteen species, their sizes and habits.",
-        "exploreWaters": "Six waters, from a dawn reservoir to an inlet jetty.",
+        "explore": "Explore", "exploreLures": "Nine lures and how each one swims.", "exploreFish": "Fifty-two species, their sizes and habits.",
+        "exploreWaters": "Fifty waters, from a lotus pond in China to the open ocean.",
         "lureHow": "How to fish it", "lureEats": "Fish that go for it", "lureSpecs": "Specs", "unlockAt": "Unlocks at level",
         "fishAbout": "About this fish", "fishSizes": "Medal weights", "fishLures": "Best lures", "fishWhere": "Where to find it",
         "fishTemp": "Likes water at", "sameWater": "Also in these waters",
@@ -49,13 +50,13 @@ U = {
             ("Feeding spells", "Fish feed in spells. Every six minutes each water turns slow, steady or hot, blending over ninety seconds; about a quarter of spells are hot. The bars show the next hour."),
             ("Weather and fronts", "Weather moves in twenty-minute steps along a front: clear, cloudy, overcast, rain. Falling pressure ahead of rain gets fish feeding; rising pressure after it makes them sulk."),
             ("Season and water", "Water temperature follows the calendar. Each species has a comfort range; the one that stands out right now is shown with the lure it likes best."),
-            ("Tide at the jetty", "The inlet jetty follows a real twelve-hour-and-twenty-five-minute tide. Moving water fishes best, especially near spring tides."),
+            ("Tide on the coast", "Salt water follows a real twelve-hour-and-twenty-five-minute tide. Moving water fishes best, especially near spring tides."),
         ],
         "titleSuffix": " — Lunkercast",
         "biteTitle": "Today’s bite — live fishing forecast", "biteDesc": "Live bite forecast for every water in Lunkercast: feeding spells, weather, pressure, water temperature and tide, from the same clock as the game.",
         "luresTitle": "Lures — the tackle box", "luresDesc": "Nine lures in Lunkercast and how to fish each one: spinner, minnow, Texas rig, popper, frog, crankbait, glow spoon, football jig and drop shot.",
-        "fishTitle": "Fish — field guide", "fishDesc": "Thirteen species in Lunkercast, from largemouth bass to red drum: medal weights, best lures and where to find them.",
-        "watersTitle": "Waters — six fishing spots", "watersDesc": "Six waters in Lunkercast: a dawn reservoir, a mountain stream, a lotus pond, a river bend, a night dock and an inlet jetty.",
+        "fishTitle": "Fish — field guide", "fishDesc": "Fifty-two species in Lunkercast, from largemouth bass to giant trevally: medal weights, best lures and where to find them.",
+        "watersTitle": "Waters — fifty fishing spots around the world", "watersDesc": "Fifty waters in Lunkercast, in ten parts of the world: lakes, trout streams, fjords, mangroves, jungle reservoirs, a coral atoll and the open sea.",
         "helpTitle": "Help and support", "helpDesc": "Backup and new phones, sound, battery, friend challenges and how to reach us.",
         "lureDesc": "How to fish the {name} in Lunkercast: {how}",
         "fishPageDesc": "{name} in Lunkercast: medal weights, best lures and where to find it. {about}",
@@ -65,8 +66,8 @@ U = {
         "home": "首页", "bite": "今日鱼情", "lures": "饵盒", "fish": "图鉴", "waters": "钓点", "help": "帮助",
         "nav": [("bite", "鱼情"), ("lures", "饵盒"), ("fish", "图鉴"), ("waters", "钓点"), ("help", "帮助")],
         "more": "更多", "allLures": "全部拟饵", "allFish": "全部鱼种", "allWaters": "全部钓点", "fullBite": "完整鱼情 →",
-        "explore": "逛一逛", "exploreLures": "9 种饵，各自在水里怎么走。", "exploreFish": "13 种鱼的个头和脾气。",
-        "exploreWaters": "6 个钓点，从清晨水库到入海口石堤。",
+        "explore": "逛一逛", "exploreLures": "9 种饵，各自在水里怎么走。", "exploreFish": "52 种鱼的个头和脾气。",
+        "exploreWaters": "50 个钓点，从江南水闸到珊瑚环礁。",
         "lureHow": "怎么用", "lureEats": "爱吃它的鱼", "lureSpecs": "参数", "unlockAt": "解锁等级",
         "fishAbout": "关于这种鱼", "fishSizes": "勋章重量", "fishLures": "最爱的饵", "fishWhere": "在哪钓",
         "fishTemp": "喜欢的水温", "sameWater": "同一片水里还有",
@@ -76,13 +77,13 @@ U = {
             ("鱼口时段", "鱼是一阵一阵开口的。每个钓点每 6 分钟换一段，沉寂、普通或爆口，交替时有 90 秒过渡；大约四分之一的时段是爆口。柱状图显示接下来一小时。"),
             ("天气和锋面", "天气每 20 分钟变一步，随锋面在晴、多云、阴、雨之间走。下雨前气压下降，鱼开口；雨后气压回升，鱼偏懒。"),
             ("季节和水温", "水温跟着日历走。每种鱼有自己喜欢的水温，当季最突出的鱼会和它最爱的饵一起显示。"),
-            ("石堤潮水", "入海口石堤按真实的潮汐走，一个周期 12 小时 25 分。流水时最好钓，大潮前后更明显。"),
+            ("海边潮水", "有潮水的钓点按真实的潮汐走，一个周期 12 小时 25 分。流水时最好钓，大潮前后更明显。"),
         ],
         "titleSuffix": " — 一竿巨物",
         "biteTitle": "今日鱼情 — 实时钓鱼预报", "biteDesc": "一竿巨物各钓点的实时鱼情：鱼口时段、天气、气压、水温和潮水，和游戏用的是同一个时钟。",
         "luresTitle": "饵盒 — 9 种拟饵和用法", "luresDesc": "一竿巨物里的 9 种拟饵和各自的用法：亮片、米诺、德州软虫、波爬、雷蛙、摇滚饵、夜光匙、铅头钩和倒吊。",
-        "fishTitle": "鱼种图鉴", "fishDesc": "一竿巨物里的 13 种鱼，从大口黑鲈到美国红鱼：勋章重量、最爱的饵和在哪钓。",
-        "watersTitle": "钓点 — 六大水域", "watersDesc": "一竿巨物的 6 个钓点：清晨水库湾、山溪、草塘荷塘、大石河湾、夜钓码头和入海口石堤。",
+        "fishTitle": "鱼种图鉴", "fishDesc": "一竿巨物里的 52 种鱼，从大口黑鲈到浪人鲹：勋章重量、最爱的饵和在哪钓。",
+        "watersTitle": "钓点 — 世界各地 50 个水域", "watersDesc": "一竿巨物的 50 个钓点，遍布世界 10 个地区：湖泊、鳟鱼溪、峡湾、红树林、雨林水库、珊瑚环礁和外海。",
         "helpTitle": "帮助和支持", "helpDesc": "进度备份和换手机、声音、发热、好友挑战，以及怎么联系我们。",
         "lureDesc": "一竿巨物里{name}的用法：{how}",
         "fishPageDesc": "一竿巨物里的{name}：勋章重量、最爱的饵和在哪钓。{about}",
@@ -380,7 +381,10 @@ def fish_card(k, sid, heading="h3"):
     s = SP[sid]
     spots = [sp[0] for sp in SPOTS if sid in sp[2]]
     lures = "".join(f'<li><a href="{lure_url(k, x)}">{lure_svg(x, "mini")}<span>{html.escape(lure_name(x, k, True))}</span></a></li>' for x in s[5])
-    where = joinlist([f'<a href="{water_url(k, x)}">{html.escape(spot_name(x, k))}</a>' for x in spots], k)
+    where = joinlist([f'<a href="{water_url(k, x)}">{html.escape(spot_name(x, k))}</a>' for x in spots[:3]], k)
+    if len(spots) > 3:
+        more = f"等\u00a0{len(spots)}\u00a0处" if k == "zh" else f"+{len(spots) - 3}\u00a0more"
+        where += f' <a href="{fish_url(k, sid)}#where">{more}</a>'
     return f'''
         <article class="fish">
           <a class="fish-media" href="{fish_url(k, sid)}" tabindex="-1" aria-hidden="true"><img src="/assets/fish/{sid}.jpg" width="520" height="303" loading="lazy" decoding="async" alt="" /></a>
@@ -492,7 +496,7 @@ def page_home(k):
       </div>
     </section>'''
     return layout(k, "", t["title"], t["desc"], body, home=True,
-                  scripts=("forecast.js", "app.js"), jsonld=app_ld)
+                  scripts=("game-data.js", "forecast.js", "app.js"), jsonld=app_ld)
 
 
 def page_bite(k):
@@ -511,7 +515,7 @@ def page_bite(k):
       </div>
     </section>'''
     return layout(k, "bite/", u["biteTitle"], u["biteDesc"], body, section="bite", crumbs=[(u["bite"], url(k, "bite/"))],
-                  scripts=("forecast.js", "app.js"))
+                  scripts=("game-data.js", "forecast.js", "app.js"))
 
 
 def page_lures(k):
@@ -594,7 +598,9 @@ def page_fish(k, sid):
     spots = [sp[0] for sp in SPOTS if sid in sp[2]]
     lures = "".join(f'<a class="lure-chip" href="{lure_url(k, x)}">{lure_svg(x, "mini")}<span>{html.escape(lure_name(x, k))}</span></a>' for x in s[5])
     where = "".join(spot_card(k, x) for x in spots)
-    mates = sorted({f for sp in spots for f in SPOT[sp][2] if f != sid}, key=lambda f: [x[0] for x in SPECIES].index(f))
+    # The fish met most often in the same waters, six at most.
+    shared = Counter(f for sp in spots for f in SPOT[sp][2] if f != sid)
+    mates = sorted(shared, key=lambda f: (-shared[f], list(SP).index(f)))[:6]
     mate_cards = "".join(fish_card(k, f) for f in mates)
     body = f'''    <section class="band band-alt page-first">
       <div class="wrap detail">
@@ -616,7 +622,7 @@ def page_fish(k, sid):
         <div class="chip-row">{lures}</div>
       </div>
     </section>
-    <section class="band band-base">
+    <section id="where" class="band band-base">
       <div class="wrap">
         {sec_head("", u["fishWhere"])}
         <div class="spot-grid small">{where}</div>
@@ -635,10 +641,17 @@ def page_fish(k, sid):
 
 def page_waters(k):
     t, u = T[k], U[k]
+    name = 2 if k == "zh" else 1
+    nav = "".join(f'<a href="#{r[0]}">{html.escape(r[name])}</a>' for r in REGIONS)
+    groups = "".join(f'''<section class="region" id="{r[0]}">
+          <h2>{html.escape(r[name])}</h2>
+          <div class="spot-grid">{"".join(spot_card(k, s) for s in r[3])}</div>
+        </section>''' for r in REGIONS)
     body = f'''    <section class="band band-alt spots-band page-first">
       <div class="wrap">
         {sec_head(t["spots_label"], t["spots_title"], t["spots_sub"], tag="h1")}
-        <div class="spot-grid">{"".join(spot_card(k, s[0]) for s in SPOTS)}</div>
+        <nav class="region-nav" aria-label="{u["waters"]}">{nav}</nav>
+        {groups}
       </div>
     </section>'''
     return layout(k, "waters/", u["watersTitle"], u["watersDesc"], body, section="waters", crumbs=[(u["waters"], url(k, "waters/"))])
@@ -649,7 +662,7 @@ def page_water(k, sid):
     zh = k == "zh"
     _, lvl, fish, en, zhn, note_en, note_zh = SPOT[sid]
     name = zhn if zh else en
-    note = note_zh if zh else note_en
+    note = SPOT_TEXT[sid][1 if zh else 0]
     lure_ids = []
     for f in fish:
         for x in SP[f][5]:
@@ -681,7 +694,7 @@ def page_water(k, sid):
     </section>'''
     desc = u["waterDesc"].format(name=name, note=note, fish=joinlist([sp_name(f, k) for f in fish], k))
     return layout(k, f"waters/{SLUG_SPOT[sid]}/", name, desc, body, section="waters", image=f"/assets/media/spot-{sid}.jpg",
-                  crumbs=[(u["waters"], url(k, "waters/")), (name, water_url(k, sid))], scripts=("forecast.js", "app.js"))
+                  crumbs=[(u["waters"], url(k, "waters/")), (name, water_url(k, sid))], scripts=("game-data.js", "forecast.js", "app.js"))
 
 
 def page_help(k):
@@ -734,8 +747,20 @@ def sitemap(rels):
             + "\n".join(rows) + "\n</urlset>\n")
 
 
+def game_data_js():
+    """What forecast.js and app.js need to know about each water and fish."""
+    spots = {s["id"]: {"region": s["region"], "name": s["short"], "shift": s["shiftMinutes"] * 60, "wind": s["wind"], "stream": s["stream"],
+                       "tidal": s["tidal"], "water": s["water"], "species": s["species"]} for s in GAME["spots"]}
+    fish = {f["id"]: {"name": f["name"], "comfort": f["comfort"], "cold": f["cold"], "bass": f["bass"]} for f in GAME["species"]}
+    data = json.dumps({"regions": GAME["regions"], "spots": spots, "species": fish}, ensure_ascii=False, separators=(",", ":"))
+    return ("// Written by build/build.py from build/game.json. Do not edit.\n"
+            f"(typeof window !== \"undefined\" ? window : globalThis).LunkerGame = {data};\n")
+
+
 def main():
     pages = all_pages()
+    with open(os.path.join(ROOT, "assets", "game-data.js"), "w", encoding="utf-8") as f:
+        f.write(game_data_js())
     for rel, fn in pages:
         for k in ("en", "zh"):
             write(url(k, rel).lstrip("/"), fn(k))

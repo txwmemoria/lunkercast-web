@@ -62,9 +62,7 @@
   // ---------- Weather (20-min spells on a front chain) ----------
   const W_EPOCH = 1767225600, W_SPELL = 1200, W_BASE_BLEND = 180;
   const T_SALT = 0x5745415448455201n, A_SALT = 0x5745415448455202n;
-  const SHIFT = { reservoirBay: 0, mountainStream: 180, weedPond: -120, riverBend: 300, nightDock: -240, rockyJetty: 420 };
-  const WIND = { reservoirBay: 0.6, nightDock: 0.3, rockyJetty: 0.9, weedPond: -0.2, riverBend: -0.1, mountainStream: -0.4 };
-  const STREAM = { mountainStream: true, riverBend: true };
+  const G = global.LunkerGame; // game-data.js: every water and fish, as the game has them
   function wrng(spell, salt) {
     let s = u64(bits(spell) * 0x9E3779B97F4A7C15n) ^ salt;
     s = u64((s ^ (s >> 30n)) * 0xBF58476D1CE4E5B9n);
@@ -108,12 +106,12 @@
     else if (sky === "overcast") { cloud = g.range(0.78, 0.96); rain = 0; wind = g.range(2.0, 6.5); }
     else { cloud = g.range(0.85, 1.0); rain = g.range(0.25, 0.90); wind = g.range(2.5, 7.0); }
     g.range(-Math.PI, Math.PI); // wind direction (unused here, keeps the sequence)
-    const spotWind = Math.max(0, Math.min(8, (wind + WIND[spot]) * (STREAM[spot] ? 0.8 : 1.0)));
+    const spotWind = Math.max(0, Math.min(8, (wind + G.spots[spot].wind) * (G.spots[spot].stream ? 0.8 : 1.0)));
     return { cloud, rain, wind: spotWind };
   }
   const smooth = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
   function weather(t, spot) {
-    const shifted = t - W_EPOCH - SHIFT[spot];
+    const shifted = t - W_EPOCH - G.spots[spot].shift;
     const idx = Math.floor(shifted / W_SPELL);
     const elapsed = shifted - idx * W_SPELL;
     const w = skyWindow(idx);
@@ -127,7 +125,7 @@
     if (w.next1 === "rain" || (w.curr === "rain" && frac < 0.5)) pressure = "falling";
     else if (w.curr !== "rain" && (w.prev1 === "rain" || w.prev2 === "rain")) pressure = "rising";
     const sky = rain > 0.15 ? "rain" : cloud >= 0.75 ? "overcast" : cloud >= 0.35 ? "partlyCloudy" : "clear";
-    return { sky, cloud, rain, wind, pressure, nextChange: W_EPOCH + SHIFT[spot] + (idx + 1) * W_SPELL };
+    return { sky, cloud, rain, wind, pressure, nextChange: W_EPOCH + G.spots[spot].shift + (idx + 1) * W_SPELL };
   }
 
   // ---------- Tide (M2 cycle, jetty only) ----------
@@ -151,22 +149,6 @@
   }
 
   // ---------- Season (water temperature and the fish it favours) ----------
-  const WATER = { reservoirBay: [15, 10], weedPond: [17, 11], nightDock: [14, 9], riverBend: [13, 9], mountainStream: [10, 6], rockyJetty: [17, 7] };
-  const COMFORT = {
-    largemouthBass: [18, 28], smallmouthBass: [15, 24], bluegill: [20, 29], snakehead: [20, 30], topmouthCulter: [16, 27],
-    channelCatfish: [20, 29], chineseHookSnout: [14, 24], bandedStreamBarb: [12, 22], rainbowTrout: [8, 17], walleye: [10, 20],
-    northernPike: [8, 19], redDrum: [18, 30], stripedBass: [11, 22],
-  };
-  const COLD = { rainbowTrout: 1, walleye: 1, northernPike: 1 };
-  const BASS = { largemouthBass: 1, smallmouthBass: 1 };
-  const ORDER = ["largemouthBass", "topmouthCulter", "chineseHookSnout", "bandedStreamBarb", "snakehead", "smallmouthBass",
-    "rainbowTrout", "bluegill", "walleye", "channelCatfish", "northernPike", "redDrum", "stripedBass"];
-  const NATIVE = {
-    largemouthBass: ["reservoirBay", "weedPond"], topmouthCulter: ["reservoirBay"], chineseHookSnout: ["mountainStream"],
-    bandedStreamBarb: ["mountainStream"], snakehead: ["weedPond"], smallmouthBass: ["riverBend"], rainbowTrout: ["riverBend"],
-    bluegill: ["reservoirBay"], walleye: ["nightDock"], channelCatfish: ["nightDock"], northernPike: ["reservoirBay"],
-    redDrum: ["rockyJetty"], stripedBass: ["rockyJetty"],
-  };
   const LURES = ["spinner", "minnow", "softPlasticTexas", "popper", "frog", "crankbait", "glowSpoon", "footballJig", "dropShot"];
   const SOUTH = ["AU", "NZ", "AR", "CL", "UY", "ZA", "BR", "PY", "BO", "PE"];
 
@@ -180,18 +162,18 @@
     const daysInYear = ((y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365)(d.getFullYear());
     const m = d.getMonth() + 1;
     const season = [12, 1, 2].includes(m) ? "winter" : m <= 4 ? "preSpawn" : m <= 6 ? "spawn" : m <= 8 ? "summer" : "fall";
-    const [mean, amp] = WATER[spot];
+    const [mean, amp] = G.spots[spot].water;
     const water = Math.min(31, Math.max(2, mean + amp * Math.cos(2 * Math.PI * (day - 210) / daysInYear)));
     return { season, water };
   }
   function seasonBite(species, lure, s) {
-    const [lo, hi] = COMFORT[species], temp = s.water;
+    const fish = G.species[species], [lo, hi] = fish.comfort, temp = s.water;
     let tf = temp < lo ? Math.max(0.78, 1 - 0.03 * (lo - temp)) : temp > hi ? Math.max(0.78, 1 - 0.03 * (temp - hi)) : 1;
-    let f = s.season === "preSpawn" && BASS[species] ? Math.max(1, tf) : tf;
-    if (COLD[species] && (s.season === "winter" || (s.season === "fall" && temp < 10))) f *= 1.12;
+    let f = s.season === "preSpawn" && fish.bass ? Math.max(1, tf) : tf;
+    if (fish.cold && (s.season === "winter" || (s.season === "fall" && temp < 10))) f *= 1.12;
     if (s.season === "summer" && lo >= 20) f *= 1.08;
     const moving = lure === "spinner" || lure === "crankbait" || lure === "minnow";
-    if (BASS[species]) {
+    if (fish.bass) {
       if (s.season === "preSpawn") f *= 1.12;
       else if (s.season === "spawn") { if (moving) f *= 0.94; else if (["softPlasticTexas", "footballJig", "dropShot"].includes(lure)) f *= 1.08; }
     }
@@ -207,8 +189,8 @@
   }
   function inSeason(spot, s) {
     let best = null;
-    for (const sp of ORDER) {
-      if (!NATIVE[sp].includes(spot)) continue;
+    for (const sp of Object.keys(G.species)) { // the game's own order settles a tie
+      if (!G.spots[spot].species.includes(sp)) continue;
       let top = -1, lure = null;
       for (const l of LURES) { const v = seasonBite(sp, l, s); if (v > top) { top = v; lure = l; } }
       if (!best || top > best.value) best = { species: sp, value: top, lure };
@@ -216,7 +198,7 @@
     return best && best.value >= 1.10 ? best : null;
   }
 
-  const SPOTS = ["reservoirBay", "mountainStream", "weedPond", "riverBend", "nightDock", "rockyJetty"];
+  const SPOTS = Object.keys(G.spots);
   function forecast(date) {
     const t = date.getTime() / 1000;
     return SPOTS.map((spot) => {
@@ -225,7 +207,7 @@
       const list = spells(t, spot, 11);
       const nextHot = list.slice(1).find((x) => x.level >= 1.3) || null;
       const out = { spot, activity: a, mood: mood(a), spells: list, nextHot, weather: weather(t, spot), season: s.season, water: s.water, inSeason: inSeason(spot, s) };
-      if (spot === "rockyJetty") { out.tide = tide(t); out.tideBite = tideBite(out.tide); }
+      if (G.spots[spot].tidal) { out.tide = tide(t); out.tideBite = tideBite(out.tide); }
       return out;
     });
   }
