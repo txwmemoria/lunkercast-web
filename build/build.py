@@ -12,22 +12,16 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import GAME, REGIONS, SPOT_TEXT, SPOTS, SPECIES, LURES, CATCHES, T, FISH_DESC, COMFORT, SLUG_FISH, SLUG_LURE, SLUG_SPOT  # noqa: E402
+from data import GAME, REGIONS, SPOT_TEXT, SPOTS, SPECIES, LURES, T, FISH_DESC, COMFORT, SLUG_FISH, SLUG_LURE, SLUG_SPOT  # noqa: E402
 from lures_svg import DRAW, PATH  # noqa: E402
+from art import ART, FISH as FISH_ART  # noqa: E402
+import home  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "public")
 SITE = "https://lunkercast.com"
-VER = "29"
+VER = "35"
 # Flip to True at App Store launch: drops the noindex tag from every page. The sitemap is ready either way.
 INDEXABLE = False
-
-CATCH_META = {
-    "catch-legendCatch.jpg": (848, 900, "crop-legend"),
-    "catch-bass.jpg": (900, 1126, "crop-bass"),
-    "catch-pike.jpg": (900, 676, "crop-pike"),
-    "catch-catchGolden.jpg": (848, 900, "crop-golden"),
-    "catch-barbCatch.jpg": (848, 900, "crop-barb"),
-}
 
 SP = {s[0]: s for s in SPECIES}
 LU = {l[0]: l for l in LURES}
@@ -148,49 +142,54 @@ def kg_short(w):
 
 
 def lure_svg(lid, cls="lure-art"):
-    return f'<svg class="{cls}" viewBox="0 0 120 48" aria-hidden="true">{DRAW[lid]}</svg>'
+    w, h = ART["lures"][lid]
+    return f'<img class="{cls} l-{lid}" src="/assets/art/lures/{lid}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" />'
+
+
+def fish_img(sid, cls="", alt="", lazy=True):
+    a = FISH_ART[sid]
+    later = ' loading="lazy" decoding="async"' if lazy else ""
+    return f'<img class="cut {cls}" src="/assets/art/fish/{sid}.webp" width="{a["w"]}" height="{a["h"]}" alt="{html.escape(alt)}"{later} />'
 
 
 def retrieve_svg(lid, k):
+    """A cut through the water: the lure's own model runs along the path it takes in the game."""
     d, dur = PATH[lid]
-    surface_items = ""
+    zh = k == "zh"
+    w, h = ART["lures"][lid]
+    wide = 44 if lid != "dropShot" else 32
+    tall = wide * h / w
+    # Models face left; the retrieve runs to the right, towards the rod. The line ties on at the nose.
+    pic = f'<image href="/assets/art/lures/{lid}.webp" width="{wide}" height="{tall:.1f}" transform="scale(-1 1) translate({-wide / 2} {-tall / 2 if lid != "dropShot" else -6:.1f})"/>'
+    # The fish that likes it best comes along behind and below, still a shadow.
+    fan = next((x[0] for x in SPECIES if lid in x[5][:1]), next((x[0] for x in SPECIES if lid in x[5]), None))
+    shadow = ""
+    if fan and lid != "dropShot":
+        long, drop = 82, 26 if lid in ("popper", "frog") else 3
+        deep = long * FISH_ART[fan]["h"] / FISH_ART[fan]["w"]
+        shadow = (f'<g class="runner chaser" opacity=".5"><image href="/assets/art/fish/{fan}.webp" width="{long}" height="{deep:.1f}" x="{-long - 26}" y="{drop - deep / 2:.1f}" style="filter:brightness(.42) saturate(.6)"/>'
+                  f'<animateMotion dur="{dur}s" repeatCount="indefinite" path="{d}"/></g>')
+    rays = "".join(f'<path d="M{x},24 l{w0},0 l{-46 - w0},96 l{-w0 * 2.4:.0f},0z" fill="url(#ray-{lid})"/>' for x, w0 in ((120, 10), (176, 22), (232, 8), (286, 26)))
+    things = ""
     if lid == "frog":
-        surface_items = "".join(f'<ellipse cx="{x}" cy="25" rx="16" ry="4" fill="#2f6b36" opacity=".9"/>' for x in (60, 120, 180, 240))
-    if lid == "dropShot":
-        extra = ('<path d="M160,24 V112" stroke="#9aa4a8" stroke-width="1" stroke-dasharray="3 3"/>'
-                 '<rect x="154" y="106" width="12" height="7" rx="2" fill="#6c7378"/>')
-    else:
-        extra = ""
-    rock = '<path d="M120,112 q12,-22 30,-14 q10,4 12,14z" fill="#3d4a46"/>' if lid == "crankbait" else ""
-    weeds = "".join(f'<path d="M{x},112 q-6,-18 2,-30 q4,10 -2,30" fill="#2f5a3a" opacity=".8"/>' for x in (70, 210)) if lid == "softPlasticTexas" else ""
-    label_surface = "surface" if k == "en" else "水面"
-    label_bottom = "bottom" if k == "en" else "水底"
+        things = "".join(f'<ellipse cx="{x}" cy="25" rx="15" ry="2.6" fill="#4d7a35"/>' for x in (62, 118, 176, 236))
+    if lid == "crankbait":
+        things = '<path d="M112,114 q8,-15 24,-13 q18,2 22,13z" fill="#4c5a50"/>'
+    if lid == "softPlasticTexas":
+        things = "".join(f'<path d="M{x},113 q-7,-20 1,-34 M{x + 4},113 q6,-16 0,-28 M{x - 4},113 q-2,-12 -7,-20" fill="none" stroke="#2f6a45" stroke-width="2" stroke-linecap="round"/>' for x in (86, 172, 246))
+    label = "水面" if zh else "surface"
+    bottom = "水底" if zh else "bottom"
     return f'''<svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="{html.escape(lure_name(lid, k))}">
-  <defs>
-    <linearGradient id="water-{lid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#194947"/>
-      <stop offset="0.55" stop-color="#0f2c2d"/>
-      <stop offset="1" stop-color="#091a1c"/>
-    </linearGradient>
-    <radialGradient id="dotglow-{lid}">
-      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="320" height="24" fill="#0b1817"/>
-  <rect x="0" y="24" width="320" height="106" fill="url(#water-{lid})"/>
-  <path d="M0,54 H320 M0,84 H320" stroke="#5cc8b0" stroke-width="0.6" stroke-dasharray="2 6" opacity=".2"/>
-  <path d="M0,112 Q80,104 160,112 T320,110 V130 H0Z" fill="#231f1a"/>
-  {rock}{weeds}{surface_items}{extra}
-  <path d="M0,24 H320" stroke="#7fc8c0" stroke-width="1.3" opacity=".8"/>
-  <text x="8" y="16" class="axis">{label_surface}</text><text x="8" y="125" class="axis">{label_bottom}</text>
-  <path d="{d}" fill="none" stroke="#ff9d4d" stroke-width="1.8" stroke-dasharray="4 5" opacity=".82"/>
-  <g>
-    <circle r="11" fill="url(#dotglow-{lid})"/>
-    <circle r="5" fill="#ffd27a" stroke="#ff9d4d" stroke-width="2"/>
-    <animateMotion dur="{dur}s" repeatCount="indefinite" path="{d}"/>
-  </g>
-  <path d="M296,24 L318,4" stroke="#c9d1d4" stroke-width="2" stroke-linecap="round"/>
+  <defs><linearGradient id="water-{lid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-{lid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-{lid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-{lid})"/>{rays}
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-{lid})"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>{things}
+  <path class="track" d="{d}" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">{label}</text><text x="6" y="125" class="low">{bottom}</text>
+  {shadow}
+  <g class="runner">{pic}<animateMotion dur="{dur}s" repeatCount="indefinite" path="{d}"/></g>
 </svg>'''
 
 
@@ -203,13 +202,9 @@ def phr(text, force=False):
 
 
 def sec_head(label, title, sub=None, tag="h2", link=None):
-    label = re.sub(r"^\d+\s*·\s*", "", label or "")
-    intro = f'<p class="sec-intro">{phr(sub)}</p>' if sub else ""
-    more = f'<a class="sec-more" href="{link[0]}">{link[1]}</a>' if link else ""
-    return f'''<div class="sec-head">
-          <p class="sec-eyebrow">{label}</p>
-          <div class="sec-title-row"><{tag}>{title}</{tag}>{intro}{more}</div>
-        </div>'''
+    intro = f'<p>{phr(sub, True)}</p>' if sub else ""
+    more = f'<a class="more" href="{link[0]}">{link[1].replace(" →", "")}</a>' if link else ""
+    return f'''<div class="head"><{tag}>{phr(title)}</{tag}>{intro}{more}</div>'''
 
 
 def tier_row(sizes, t):
@@ -219,7 +214,7 @@ def tier_row(sizes, t):
 
 # ---------------------------------------------------------------- shared page frame
 
-def layout(k, rel, title, desc, body, section=None, crumbs=None, image="/assets/media/catch-bass.jpg",
+def layout(k, rel, title, desc, body, section=None, crumbs=None, image="/assets/art/share.jpg",
            home=False, scripts=(), jsonld=None):
     t, u = T[k], U[k]
     zh = k == "zh"
@@ -256,7 +251,7 @@ def layout(k, rel, title, desc, body, section=None, crumbs=None, image="/assets/
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(desc)}" />
   {robots}
-  <meta name="theme-color" content="#0b1614" />
+  <meta name="theme-color" content="#0a4a50" />
   <link rel="canonical" href="{SITE}{here}" />
   <link rel="alternate" hreflang="en" href="{SITE}{url('en', rel)}" />
   <link rel="alternate" hreflang="zh-Hans" href="{SITE}{url('zh', rel)}" />
@@ -271,6 +266,7 @@ def layout(k, rel, title, desc, body, section=None, crumbs=None, image="/assets/
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {lang_script}
+  <link rel="stylesheet" href="/assets/font.css" />
   <link rel="stylesheet" href="/assets/site.css?v={VER}" />
   {ld_html}
 </head>
@@ -316,37 +312,6 @@ def forecast_block(k, spot=None):
         </div>'''
 
 
-def catch_cards(k):
-    t = T[k]
-    zh = k == "zh"
-    out = []
-    for idx, (img, sid, w, cm, lid, spot, tier, badge) in enumerate(CATCHES):
-        name = t["legendName"] if sid == "legend" else sp_name(sid, k)
-        sub = sp_name("smallmouthBass", k) if sid == "legend" else ""
-        fid = "smallmouthBass" if sid == "legend" else sid
-        badges = f'<span class="tag tier-{tier}">{t["tier_key"][tier]}</span>'
-        if badge == "legend":
-            badges = f'<span class="tag legend">♛ {t["legend"]}</span>' + badges
-        if badge == "golden":
-            badges = f'<span class="tag golden">✦ {t["golden"]}</span>' + badges
-        cm_txt = f"{cm}\u00a0cm" if zh else f"{cm}\u00a0cm ({cm / 2.54:.1f}\u00a0in)"
-        cw, ch, crop = CATCH_META.get(img, (900, 955, ""))
-        feat = " catch-feature" if idx == 0 else ""
-        out.append(f'''
-        <figure class="catch{feat} {crop}">
-          <div class="catch-media">
-            <img src="/assets/media/{img}" width="{cw}" height="{ch}" loading="lazy" decoding="async" alt="{html.escape(name)}" />
-            <div class="badges">{badges}</div>
-          </div>
-          <figcaption>
-            <h3><a href="{fish_url(k, fid)}">{html.escape(name)}</a>{f' <small>{html.escape(sub)}</small>' if sub else ''}</h3>
-            <p class="num"><span>{kg(w, k)}</span> <span class="sep" aria-hidden="true">·</span> <span>{cm_txt}</span></p>
-            <p class="meta"><a href="{lure_url(k, lid)}">{html.escape(lure_name(lid, k))}</a> · <a href="{water_url(k, spot)}">{html.escape(spot_name(spot, k))}</a></p>
-          </figcaption>
-        </figure>''')
-    return "".join(out)
-
-
 def lure_box(k):
     t, u = T[k], U[k]
     zh = k == "zh"
@@ -354,25 +319,21 @@ def lure_box(k):
     for i, l in enumerate(LURES):
         lid = l[0]
         eaters = [s for s in SPECIES if lid in s[5]]
-        eat_html = joinlist([f'<a href="{fish_url(k, s[0])}">{html.escape(sp_name(s[0], k))}</a>' for s in eaters], k)
         depth = (t["surface"] if l[3] == "surface" else f"{l[3]} m")
         btns.append(f'<button type="button" class="lure-btn" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="lp-{lid}" id="lb-{lid}" data-lure="{lid}">{lure_svg(lid)}<span>{html.escape(lure_name(lid, k, True))}</span></button>')
+        eat_html = "".join(f'<li><a href="{fish_url(k, x[0])}">{fish_img(x[0])}<span>{html.escape(sp_name(x[0], k))}</span></a></li>' for x in eaters[:6])
         panels.append(f'''
         <div class="lure-panel" role="tabpanel" id="lp-{lid}" aria-labelledby="lb-{lid}"{'' if i == 0 else ' hidden'}>
-          <div class="lure-head">
-            <div class="lure-title">{lure_svg(lid, "lure-big")}<div><h3><a href="{lure_url(k, lid)}">{html.escape(lure_name(lid, k))}</a></h3></div></div>
-            <ul class="specs"><li><b>{t["weight"]}</b><span>{l[2]:g} g</span></li><li><b>{t["depth"]}</b><span>{depth}</span></li><li><b>{t["unlock"]}</b><span>{l[1]}</span></li></ul>
-          </div>
-          <div class="retrieve-wrap">{retrieve_svg(lid, k)}</div>
+          {retrieve_svg(lid, k)}
           <div class="lure-notes">
-            <p class="how">{phr(html.escape(l[7] if zh else l[6]))}</p>
-            {f'<p class="eats"><b>{t["eats"]}</b> {eat_html}</p>' if eaters else ''}
-            <p class="more-link"><a href="{lure_url(k, lid)}">{html.escape(lure_name(lid, k))} →</a></p>
+            <div><h3><a href="{lure_url(k, lid)}">{html.escape(lure_name(lid, k))}</a></h3><p class="how">{phr(html.escape(l[7] if zh else l[6]), True)}</p>
+            <p class="facts">{t["weight"]} {l[2]:g}&nbsp;g{"，" if zh else ", "}{t["depth"].lower()} {depth}</p></div>
+            {f'<div class="eats"><h4>{t["eats"]}</h4><ul>{eat_html}</ul></div>' if eaters else ''}
           </div>
         </div>''')
     return f'''<div class="tacklebox">
           <div class="lure-grid" role="tablist" aria-label="{t["lure_title"]}">{"".join(btns)}</div>
-          <div class="lure-stage">{"".join(panels)}</div>
+          {"".join(panels)}
         </div>'''
 
 
@@ -387,7 +348,7 @@ def fish_card(k, sid, heading="h3"):
         where += f' <a href="{fish_url(k, sid)}#where">{more}</a>'
     return f'''
         <article class="fish">
-          <a class="fish-media" href="{fish_url(k, sid)}" tabindex="-1" aria-hidden="true"><img src="/assets/fish/{sid}.jpg" width="520" height="303" loading="lazy" decoding="async" alt="" /></a>
+          <a class="fish-media" href="{fish_url(k, sid)}" tabindex="-1" aria-hidden="true">{fish_img(sid)}</a>
           <div class="fish-body">
             <div class="fish-head">
               <{heading}><a href="{fish_url(k, sid)}">{html.escape(sp_name(sid, k))}</a></{heading}>
@@ -408,7 +369,7 @@ def spot_card(k, sid):
     names = joinlist([sp_name(f, k) for f in fish], k)
     return f'''
         <a class="spot" href="{water_url(k, sid)}">
-          <img src="/assets/media/spot-{sid}.jpg" width="611" height="760" loading="lazy" decoding="async" alt="{html.escape(zhn if zh else en)}" />
+          <img src="/assets/art/water/{sid}.webp" width="1300" height="800" loading="lazy" decoding="async" alt="{html.escape(zhn if zh else en)}" />
           <span class="lv">Lv {lvl}</span>
           <div class="spot-body">
             <h3>{html.escape(zhn if zh else en)}</h3>
@@ -420,83 +381,23 @@ def spot_card(k, sid):
 
 def play_block(k):
     t = T[k]
-    play = "".join(f'<li><span class="step">{i + 1:02d}</span><h3>{a}</h3><p>{phr(b)}</p></li>' for i, (a, b) in enumerate(t["play"]))
-    return f'''<div class="play-layout">
-          <div class="play-main">
-            <ol class="play">{play}</ol>
-            <div class="challenge-promo">
-              <h3>{t["ch_title"]}</h3>
-              <p>{phr(t["ch_text"])}</p>
-            </div>
-          </div>
-          <div class="play-media">
-            <img class="fight-video" src="/assets/media/fight-poster.jpg" width="720" height="900" loading="lazy" alt="" />
-          </div>
-        </div>'''
+    play = "".join(f'<li><h3>{a}</h3><p>{phr(b, True)}</p></li>' for a, b in t["play"])
+    return f'''<ol class="play-list">{play}</ol>
+        <div class="promo"><h3>{t["ch_title"]}</h3><p>{phr(t["ch_text"], True)}</p></div>'''
 
 
 # ---------------------------------------------------------------- pages
 
 def page_home(k):
-    t, u = T[k], U[k]
+    t = T[k]
     zh = k == "zh"
-    badges = "".join(f"<li>{b}</li>" for b in t["badges"])
-    explore = "".join(f'''
-          <a class="explore-card" href="{url(k, rel)}">
-            <img src="{img}" alt="" loading="lazy" decoding="async" />
-            <div><h3>{title}</h3><p>{phr(text)}</p></div>
-          </a>''' for rel, img, title, text in (
-        ("lures/", "/assets/media/catch-bass.jpg", u["lures"], u["exploreLures"]),
-        ("fish/", "/assets/media/catch-legendCatch.jpg", u["fish"], u["exploreFish"]),
-        ("waters/", "/assets/media/spot-rockyJetty.jpg", u["waters"], u["exploreWaters"])))
     app_ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": t["brand"], "alternateName": "Lunkercast" if zh else "一竿巨物",
               "description": t["desc"], "url": SITE + url(k), "image": SITE + "/assets/img/icon.jpg", "inLanguage": t["lang"],
               "gamePlatform": "iOS", "applicationCategory": "GameApplication", "operatingSystem": "iOS 18",
               "genre": ["Simulation", "Sports", "Fishing"]}
-    body = f'''    <section class="hero">
-      <div class="hero-media" aria-hidden="true"></div>
-      <script src="/assets/hero-gl.js?v={VER}" defer></script>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="kicker">{t["kicker"]}</p>
-          <h1>{t["h1"]}</h1>
-          <p class="lede">{phr(t["lede"], True)}</p>
-          <ul class="chips">{badges}</ul>
-          <div class="cta"><a class="btn" aria-disabled="true">{t["cta"]}</a><a class="btn ghost" href="#forecast">{t["cta2"]}</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="forecast" class="band band-alt forecast">
-      <div class="wrap">
-        {sec_head(t["f_label"], t["f_title"], t["f_sub"], link=(url(k, "bite/"), u["fullBite"]))}
-        {forecast_block(k)}
-      </div>
-    </section>
-
-    <section id="wall" class="band band-base wall">
-      <div class="wrap">
-        {sec_head(t["wall_label"], t["wall_title"], t["wall_sub"])}
-        <div class="catch-grid">{catch_cards(k)}</div>
-      </div>
-    </section>
-
-    <section class="band band-alt explore-band">
-      <div class="wrap">
-        {sec_head(u["more"], u["explore"])}
-        <div class="explore-grid">{explore}</div>
-      </div>
-    </section>
-
-    <section id="play" class="band band-base play-band">
-      <div class="wrap">
-        {sec_head(t["play_label"], t["play_title"], t["play_sub"])}
-        {play_block(k)}
-      </div>
-    </section>'''
+    body = home.sections(k, sys.modules[__name__])
     return layout(k, "", t["title"], t["desc"], body, home=True,
-                  scripts=("game-data.js", "forecast.js", "app.js"), jsonld=app_ld)
+                  scripts=("hero.js", "game-data.js", "forecast.js", "app.js"), jsonld=app_ld)
 
 
 def page_bite(k):
@@ -554,7 +455,6 @@ def page_lure(k, lid):
         <div class="detail-head">
           {lure_svg(lid, "lure-hero")}
           <div>
-            <p class="sec-eyebrow">{u["lures"]}</p>
             <h1>{html.escape(name)}</h1>
             <ul class="specs big"><li><b>{t["weight"]}</b><span>{l[2]:g} g</span></li><li><b>{t["depth"]}</b><span>{depth}</span></li><li><b>{u["unlockAt"]}</b><span>{l[1]}</span></li></ul>
           </div>
@@ -605,9 +505,8 @@ def page_fish(k, sid):
     body = f'''    <section class="band band-alt page-first">
       <div class="wrap detail">
         <div class="detail-head fish-detail-head">
-          <img class="fish-hero" src="/assets/fish/{sid}.jpg" width="520" height="303" alt="{html.escape(name)}" />
+          {fish_img(sid, "fish-hero", name, lazy=False)}
           <div>
-            <p class="sec-eyebrow">{u["fish"]}</p>
             <h1>{html.escape(name)}</h1>
             <p class="sci">{s[3]}</p>
           </div>
@@ -670,12 +569,11 @@ def page_water(k, sid):
                 lure_ids.append(x)
     lures = "".join(f'<a class="lure-chip" href="{lure_url(k, x)}">{lure_svg(x, "mini")}<span>{html.escape(lure_name(x, k))}</span></a>' for x in lure_ids)
     body = f'''    <section class="water-hero page-first">
-      <img src="/assets/media/spot-{sid}.jpg" width="611" height="760" alt="" />
-      <div class="water-hero-shade"></div>
+      <img src="/assets/art/water/{sid}.webp" width="1300" height="800" alt="" />
       <div class="wrap">
-        <p class="sec-eyebrow">{u["waters"]} · Lv {lvl}</p>
         <h1>{html.escape(name)}</h1>
         <p class="lead-text">{phr(html.escape(note))}</p>
+        <p class="facts">{home.H[k]["lv"]} {lvl}</p>
       </div>
     </section>
     <section class="band band-alt forecast">
@@ -688,7 +586,7 @@ def page_water(k, sid):
       <div class="wrap">
         {sec_head("", u["waterFish"])}
         <div class="fish-grid">{"".join(fish_card(k, f) for f in fish)}</div>
-        <h2 class="sub-h">{u["waterLures"]}</h2>
+        <h2>{u["waterLures"]}</h2>
         <div class="chip-row">{lures}</div>
       </div>
     </section>'''

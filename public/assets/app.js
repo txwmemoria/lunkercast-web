@@ -2,41 +2,113 @@
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- Reduced motion: no autoplaying video, no lure animations ----------
-  if (reduce) {
-    document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
-    document.querySelectorAll("animateMotion").forEach(function (a) { a.parentNode.removeChild(a); });
-  } else {
-    var fight = document.querySelector(".fight-video");
-    if (fight && fight.dataset.src) {
-      var startFight = function () {
-        if (fight.src) return;
-        fight.src = fight.dataset.src;
-        fight.autoplay = true;
-        var p = fight.play();
-        if (p && p.catch) p.catch(function () {});
-      };
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { startFight(); io.disconnect(); }
-          });
-        }, { rootMargin: "200px 0px" });
-        io.observe(fight);
-      } else {
-        startFight();
-      }
-    }
-  }
+  // ---------- Reduced motion: each lure rests halfway along its path ----------
+  if (reduce) document.querySelectorAll(".runner").forEach(function (g) {
+    var track = g.parentNode.querySelector(".track"), m = g.querySelector("animateMotion");
+    if (m) g.removeChild(m);
+    var p = track.getPointAtLength(track.getTotalLength() / 2);
+    g.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
+  });
 
   // ---------- Lure box tabs ----------
   var btns = document.querySelectorAll(".lure-btn");
-  btns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      btns.forEach(function (o) { o.setAttribute("aria-selected", o === b ? "true" : "false"); });
-      document.querySelectorAll(".lure-panel").forEach(function (p) { p.hidden = p.id !== "lp-" + b.dataset.lure; });
+  function choose(b, focus) {
+    btns.forEach(function (o) { o.setAttribute("aria-selected", o === b ? "true" : "false"); o.tabIndex = o === b ? 0 : -1; });
+    document.querySelectorAll(".lure-panel").forEach(function (p) { p.hidden = p.id !== "lp-" + b.dataset.lure; });
+    var svg = document.querySelector("#lp-" + b.dataset.lure + " svg");
+    if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
+    if (focus) b.focus();
+  }
+  btns.forEach(function (b, i) {
+    if (i) b.tabIndex = -1;
+    b.addEventListener("click", function () { choose(b); });
+    b.addEventListener("keydown", function (e) {
+      var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (by) { e.preventDefault(); choose(btns[(i + by + btns.length) % btns.length], true); }
     });
   });
+
+  // ---------- One fish, start to finish ----------
+  document.querySelectorAll(".moves button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".moves button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      document.querySelectorAll(".phone img").forEach(function (i) { i.hidden = i.dataset.shot !== b.dataset.shot; });
+    });
+  });
+
+  // ---------- Same rocks, five skies: neighbours fade into each other ----------
+  var dial = document.querySelector(".dial input");
+  if (dial) {
+    var skies = document.querySelectorAll(".skies img"), marks = document.querySelectorAll(".marks button"), names = dial.dataset.names.split("|"), going = 0;
+    var show = function () {
+      var v = +dial.value, near = Math.round(v);
+      skies.forEach(function (im, i) { im.style.opacity = i <= v ? 1 : Math.max(0, 1 - (i - v)); });
+      marks.forEach(function (m, i) { m.setAttribute("aria-pressed", i === near ? "true" : "false"); });
+      dial.setAttribute("aria-valuetext", names[near]);
+      dial.closest(".day").dataset.sky = near;
+    };
+    var glide = function (to) {
+      cancelAnimationFrame(going);
+      if (reduce) { dial.value = to; show(); return; }
+      var from = +dial.value, t0 = performance.now(), len = 350 + 250 * Math.abs(to - from);
+      (function run(t) {
+        var x = Math.min(1, Math.max(0, (t - t0) / len)); x = x * x * (3 - 2 * x);
+        dial.value = from + (to - from) * x; show();
+        if (x < 1) going = requestAnimationFrame(run);
+      })(t0);
+    };
+    dial.addEventListener("input", function () { cancelAnimationFrame(going); show(); });
+    dial.addEventListener("keydown", function (e) {
+      var by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (by) { e.preventDefault(); glide(Math.max(0, Math.min(4, Math.round(+dial.value) + by))); }
+    });
+    marks.forEach(function (m) { m.addEventListener("click", function () { glide(+m.dataset.at); }); });
+    show();
+  }
+
+  // ---------- The fish by size ----------
+  var strip = document.querySelector(".strip-box");
+  if (strip) {
+    var turns = document.querySelectorAll("[data-turn]");
+    var ends = function () {
+      turns[0].disabled = strip.scrollLeft < 8;
+      turns[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+    };
+    turns.forEach(function (b) {
+      b.addEventListener("click", function () { strip.scrollBy({ left: b.dataset.turn * strip.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" }); });
+    });
+    strip.addEventListener("scroll", ends, { passive: true });
+    ends();
+  }
+
+  // ---------- Fifty waters ----------
+  var pic = document.querySelector(".water-pic");
+  if (pic) {
+    var card = document.querySelector(".water-card"), chosen;
+    document.querySelectorAll(".names button").forEach(function (b) {
+      var src = "/assets/art/water/" + b.dataset.water + ".webp";
+      b.addEventListener("pointerenter", function () { new Image().src = src; });
+      b.addEventListener("click", function () {
+        chosen = b;
+        document.querySelectorAll(".names button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        card.querySelector("h3").textContent = b.dataset.name;
+        card.querySelector(".w-note").textContent = b.dataset.note;
+        card.querySelector(".w-fish span").textContent = b.dataset.fish;
+        card.querySelector("a").href = b.dataset.href;
+        var im = new Image();
+        im.onload = function () {
+          if (chosen !== b) return;
+          if (!reduce && pic.animate && innerWidth > 760) {
+            var old = pic.cloneNode(); old.className = "water-pic leaving"; old.alt = ""; old.removeAttribute("loading");
+            pic.after(old);
+            old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease" }).onfinish = function () { old.remove(); };
+          }
+          pic.src = src; pic.alt = b.dataset.name;
+        };
+        im.src = src;
+      });
+    });
+  }
 
   // ---------- Live bite forecast ----------
   var root = document.getElementById("fc");
@@ -114,7 +186,7 @@
   root.insertBefore(bar, spotsEl);
   // On a phone both rows scroll sideways: bring what is chosen into view (sideways only, never the page).
   function reveal(row, el) {
-    if (el) row.scrollLeft += el.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+    if (el) row.scrollLeft += el.getBoundingClientRect().left - row.getBoundingClientRect().left - parseFloat(getComputedStyle(row).paddingLeft);
   }
   function revealChosen() {
     reveal(bar, bar.querySelector('[aria-pressed="true"]'));
@@ -138,7 +210,7 @@
       b.type = "button"; b.className = "fc-chip mood-" + d.mood; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", d.spot === current ? "true" : "false");
       b.innerHTML =
-        '<img src="/assets/media/spot-' + d.spot + '.jpg" width="44" height="44" alt="" loading="lazy">' +
+        '<img src="/assets/art/water/' + d.spot + '.webp" width="104" height="64" alt="" loading="lazy">' +
         '<span class="fc-chip-text"><span class="n"></span><span class="m"><i></i><b></b></span></span>' +
         '<span class="act">×' + d.activity.toFixed(2) + '</span>';
       b.querySelector(".n").textContent = spotName(d.spot);
@@ -173,7 +245,7 @@
       '<div class="tile"><span class="k">' + N.weather + '</span><span class="ico">' + ICON[w.sky] + '</span><b>' + N.sky[w.sky] + '</b><small>' + N.wind(w.wind) + '</small></div>',
       '<div class="tile p-' + w.pressure + '"><span class="k">' + N.press + '</span><span class="big">' + ARROW[w.pressure] + '</span><b>' + N.pressure[w.pressure] + '</b><small>' + N.pressureNote[w.pressure] + '</small></div>',
       '<div class="tile"><span class="k">' + N.water + '</span><span class="big">' + temp(d.water).split(" ")[0] + '</span><b>' + N.seasonName[d.season] + '</b><small>' + (zh ? "" : temp(d.water).split(" ")[1] || "") + '</small></div>',
-      '<div class="tile"><span class="k">' + N.season + '</span>' + (hot ? '<img class="tfish" src="/assets/fish/' + hot.species + '.jpg" alt=""><b>' + G.species[hot.species].name[L] + '</b><small>' + N.use + (zh ? "" : " ") + N.lures[hot.lure] + '</small>' : '<b>' + N.none + '</b>') + '</div>',
+      '<div class="tile"><span class="k">' + N.season + '</span>' + (hot ? '<img class="tfish" src="/assets/art/fish/' + hot.species + '.webp" alt=""><b>' + G.species[hot.species].name[L] + '</b><small>' + N.use + (zh ? "" : " ") + N.lures[hot.lure] + '</small>' : '<b>' + N.none + '</b>') + '</div>',
     ];
     if (d.tide) {
       var td = d.tide, speed = Math.min(0.55, Math.max(0.05, 0.05 + 0.5 * Math.abs(td.flow) * td.spring));

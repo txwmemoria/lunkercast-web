@@ -6,14 +6,14 @@
   <title>Lunkercast — Bass lure fishing for iPhone</title>
   <meta name="description" content="A lure fishing game for iPhone. Every lure has its own retrieve, the weather and tide follow the real clock, and you land every fish yourself." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0b1614" />
+  <meta name="theme-color" content="#0a4a50" />
   <link rel="canonical" href="https://lunkercast.com/" />
   <link rel="alternate" hreflang="en" href="https://lunkercast.com/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://lunkercast.com/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://lunkercast.com/" />
   <meta property="og:title" content="Lunkercast — Bass lure fishing for iPhone" />
   <meta property="og:description" content="A lure fishing game for iPhone. Every lure has its own retrieve, the weather and tide follow the real clock, and you land every fish yourself." />
-  <meta property="og:image" content="https://lunkercast.com/assets/media/catch-bass.jpg" />
+  <meta property="og:image" content="https://lunkercast.com/assets/art/share.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lunkercast.com/" />
   <meta property="og:locale" content="en_US" />
@@ -25,7 +25,8 @@
       if (!pick && /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "")) location.replace("/zh/" + location.hash);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=29" />
+  <link rel="stylesheet" href="/assets/font.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=35" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Lunkercast", "alternateName": "一竿巨物", "description": "A lure fishing game for iPhone. Every lure has its own retrieve, the weather and tide follow the real clock, and you land every fish yourself.", "url": "https://lunkercast.com/", "image": "https://lunkercast.com/assets/img/icon.jpg", "inLanguage": "en", "gamePlatform": "iOS", "applicationCategory": "GameApplication", "operatingSystem": "iOS 18", "genre": ["Simulation", "Sports", "Fishing"]}</script>
 </head>
 <body class="home">
@@ -40,138 +41,326 @@
   <main>
     
     <section class="hero">
-      <div class="hero-media" aria-hidden="true"></div>
-      <script src="/assets/hero-gl.js?v=29" defer></script>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="kicker">Bass lure fishing for iPhone</p>
-          <h1>Pick the lure.<br>Read the water.<br>Land it yourself.</h1>
-          <p class="lede">Every lure is fished its own way, the weather, season and tide run on the real clock, and when a fish hits, the fight is in your hands.</p>
-          <ul class="chips"><li>Coming to the App Store</li><li>Plays offline</li><li>No ads</li><li>iOS 18+</li></ul>
-          <div class="cta"><a class="btn" aria-disabled="true">Not on the App Store yet</a><a class="btn ghost" href="#forecast">Today’s bite ↓</a></div>
+      <picture><source media="(max-width: 760px)" srcset="/assets/art/hero-tall.webp" /><img class="hero-still" src="/assets/art/hero-wide.webp" width="1600" height="1000" alt="Under water: a large tarpon follows a small blue lure." fetchpriority="high" /></picture>
+      <canvas data-fish="/assets/art/fish/tarpon.webp" data-lure="/assets/art/lures/minnow.webp" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <h1>Something big is behind your lure.</h1>
+        <p class="lede">Lunkercast is a lure fishing game for iPhone. Work the lure, set the hook, and land the fish yourself.</p>
+        <p class="acts"><a class="btn" href="#play">See how it plays</a><span class="soon">Coming to the App Store</span></p>
+      </div>
+      <p class="hero-note" aria-hidden="true" data-hint="Move the lure, then hold it still." data-bite="It took the lure." data-off="It got away. Here comes another cast.">Move the lure, then hold it still.</p>
+    </section>
+    <section id="play" class="play">
+      <div class="wrap play-in">
+        <div class="play-say">
+          <h2>One fish, start to finish</h2>
+          <ol class="moves">
+            <li><button type="button" data-shot="night" aria-pressed="true"><b>Cast</b><span>Put the yellow ring where you think the fish is, then flick up.</span></button></li>
+            <li><button type="button" data-shot="work" aria-pressed="false"><b>Work the lure</b><span>Turn the reel by hand. The sonar at the top right shows what is down there.</span></button></li>
+            <li><button type="button" data-shot="fight" aria-pressed="false"><b>Fight</b><span>Give line when it runs, wind when it goes slack. Keep the ring green.</span></button></li>
+            <li><button type="button" data-shot="catch" aria-pressed="false"><b>Weigh it, let it go</b><span>Weight, length, a photo if you like. Then it swims off.</span></button></li>
+          </ol>
+        </div>
+        <div class="phone"><img src="/assets/art/phone/night-en.webp" width="760" height="1543" alt="Casting at night toward the lamps on the dock" data-shot="night" loading="lazy" decoding="async" /><img src="/assets/art/phone/work-en.webp" width="760" height="1543" alt="Turning the reel beside a clear reservoir" data-shot="work" hidden loading="lazy" decoding="async" /><img src="/assets/art/phone/fight-en.webp" width="760" height="1543" alt="The rod bends with a fish on in a river" data-shot="fight" hidden loading="lazy" decoding="async" /><img src="/assets/art/phone/catch-en.webp" width="760" height="1543" alt="A largemouth bass on the scale with its catch card" data-shot="catch" hidden loading="lazy" decoding="async" /></div>
+      </div>
+    </section>
+    <section class="lures">
+      <div class="wrap">
+        <div class="head"><h2>Nine lures, nine ways through the water</h2><p>Pick one and watch its path.</p></div>
+        <div class="tacklebox">
+          <div class="lure-grid" role="tablist" aria-label="The tackle box"><button type="button" class="lure-btn" role="tab" aria-selected="true" aria-controls="lp-spinner" id="lb-spinner" data-lure="spinner"><img class="lure-art l-spinner" src="/assets/art/lures/spinner.webp" width="352" height="111" alt="" loading="lazy" decoding="async" /><span>Spinner</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-minnow" id="lb-minnow" data-lure="minnow"><img class="lure-art l-minnow" src="/assets/art/lures/minnow.webp" width="361" height="118" alt="" loading="lazy" decoding="async" /><span>Minnow</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-softPlasticTexas" id="lb-softPlasticTexas" data-lure="softPlasticTexas"><img class="lure-art l-softPlasticTexas" src="/assets/art/lures/softPlasticTexas.webp" width="396" height="37" alt="" loading="lazy" decoding="async" /><span>Soft plastic</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-popper" id="lb-popper" data-lure="popper"><img class="lure-art l-popper" src="/assets/art/lures/popper.webp" width="294" height="109" alt="" loading="lazy" decoding="async" /><span>Popper</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-frog" id="lb-frog" data-lure="frog"><img class="lure-art l-frog" src="/assets/art/lures/frog.webp" width="275" height="78" alt="" loading="lazy" decoding="async" /><span>Frog</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-crankbait" id="lb-crankbait" data-lure="crankbait"><img class="lure-art l-crankbait" src="/assets/art/lures/crankbait.webp" width="210" height="133" alt="" loading="lazy" decoding="async" /><span>Crankbait</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-glowSpoon" id="lb-glowSpoon" data-lure="glowSpoon"><img class="lure-art l-glowSpoon" src="/assets/art/lures/glowSpoon.webp" width="248" height="34" alt="" loading="lazy" decoding="async" /><span>Glow spoon</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-footballJig" id="lb-footballJig" data-lure="footballJig"><img class="lure-art l-footballJig" src="/assets/art/lures/footballJig.webp" width="261" height="90" alt="" loading="lazy" decoding="async" /><span>Football jig</span></button><button type="button" class="lure-btn" role="tab" aria-selected="false" aria-controls="lp-dropShot" id="lb-dropShot" data-lure="dropShot"><img class="lure-art l-dropShot" src="/assets/art/lures/dropShot.webp" width="261" height="502" alt="" loading="lazy" decoding="async" /><span>Drop shot</span></button></div>
+          
+        <div class="lure-panel" role="tabpanel" id="lp-spinner" aria-labelledby="lb-spinner">
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Inline Spinner #3">
+  <defs><linearGradient id="water-spinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-spinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-spinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-spinner)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-spinner)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-spinner)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-spinner)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-spinner)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-spinner)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M24,24 C34,44 46,58 70,60 L296,60" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/chineseHookSnout.webp" width="82" height="41.3" x="-108" y="-17.7" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="6s" repeatCount="indefinite" path="M24,24 C34,44 46,58 70,60 L296,60"/></g>
+  <g class="runner"><image href="/assets/art/lures/spinner.webp" width="44" height="13.9" transform="scale(-1 1) translate(-22.0 -6.9)"/><animateMotion dur="6s" repeatCount="indefinite" path="M24,24 C34,44 46,58 70,60 L296,60"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/spinner/">Inline Spinner #3</a></h3><p class="how">Count down, then a steady retrieve to hold the depth.</p>
+            <p class="facts">Weight 10.5&nbsp;g, depth 0.2–2.8 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/hooksnout-carp/"><img class="cut " src="/assets/art/fish/chineseHookSnout.webp" width="520" height="262" alt="" loading="lazy" decoding="async" /><span>Chinese Hooksnout Carp</span></a></li><li><a href="/fish/banded-stream-barb/"><img class="cut " src="/assets/art/fish/bandedStreamBarb.webp" width="520" height="257" alt="" loading="lazy" decoding="async" /><span>Banded Stream Barb</span></a></li><li><a href="/fish/rainbow-trout/"><img class="cut " src="/assets/art/fish/rainbowTrout.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span>Rainbow Trout</span></a></li><li><a href="/fish/northern-pike/"><img class="cut " src="/assets/art/fish/northernPike.webp" width="840" height="170" alt="" loading="lazy" decoding="async" /><span>Northern Pike</span></a></li><li><a href="/fish/red-drum/"><img class="cut " src="/assets/art/fish/redDrum.webp" width="875" height="331" alt="" loading="lazy" decoding="async" /><span>Red Drum</span></a></li><li><a href="/fish/yellowcheek/"><img class="cut " src="/assets/art/fish/yellowcheek.webp" width="889" height="212" alt="" loading="lazy" decoding="async" /><span>Yellowcheek</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-minnow" aria-labelledby="lb-minnow" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Suspending Minnow">
+  <defs><linearGradient id="water-minnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-minnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-minnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-minnow)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-minnow)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-minnow)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-minnow)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-minnow)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-minnow)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/topmouthCulter.webp" width="82" height="24.3" x="-108" y="-9.2" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56"/></g>
+  <g class="runner"><image href="/assets/art/lures/minnow.webp" width="44" height="14.4" transform="scale(-1 1) translate(-22.0 -7.2)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 Q48,58 80,58 l14,-8 l12,10 l30,0 l14,-8 l12,10 l30,0 l14,-8 l12,10 L296,56"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/minnow/">Suspending Minnow</a></h3><p class="how">Crank down to 1.2 m, twitch twice, pause for the strike.</p>
+            <p class="facts">Weight 9&nbsp;g, depth 0.4–1.4 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/largemouth-bass/"><img class="cut " src="/assets/art/fish/largemouthBass.webp" width="520" height="234" alt="" loading="lazy" decoding="async" /><span>Largemouth Bass</span></a></li><li><a href="/fish/topmouth-culter/"><img class="cut " src="/assets/art/fish/topmouthCulter.webp" width="644" height="191" alt="" loading="lazy" decoding="async" /><span>Topmouth Culter</span></a></li><li><a href="/fish/hooksnout-carp/"><img class="cut " src="/assets/art/fish/chineseHookSnout.webp" width="520" height="262" alt="" loading="lazy" decoding="async" /><span>Chinese Hooksnout Carp</span></a></li><li><a href="/fish/banded-stream-barb/"><img class="cut " src="/assets/art/fish/bandedStreamBarb.webp" width="520" height="257" alt="" loading="lazy" decoding="async" /><span>Banded Stream Barb</span></a></li><li><a href="/fish/rainbow-trout/"><img class="cut " src="/assets/art/fish/rainbowTrout.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span>Rainbow Trout</span></a></li><li><a href="/fish/walleye/"><img class="cut " src="/assets/art/fish/walleye.webp" width="572" height="288" alt="" loading="lazy" decoding="async" /><span>Walleye</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-softPlasticTexas" aria-labelledby="lb-softPlasticTexas" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Texas-Rig Soft Plastic">
+  <defs><linearGradient id="water-softPlasticTexas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-softPlasticTexas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-softPlasticTexas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-softPlasticTexas)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-softPlasticTexas)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-softPlasticTexas)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-softPlasticTexas)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-softPlasticTexas)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-softPlasticTexas)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/><path d="M86,113 q-7,-20 1,-34 M90,113 q6,-16 0,-28 M82,113 q-2,-12 -7,-20" fill="none" stroke="#2f6a45" stroke-width="2" stroke-linecap="round"/><path d="M172,113 q-7,-20 1,-34 M176,113 q6,-16 0,-28 M168,113 q-2,-12 -7,-20" fill="none" stroke="#2f6a45" stroke-width="2" stroke-linecap="round"/><path d="M246,113 q-7,-20 1,-34 M250,113 q6,-16 0,-28 M242,113 q-2,-12 -7,-20" fill="none" stroke="#2f6a45" stroke-width="2" stroke-linecap="round"/>
+  <path class="track" d="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/largemouthBass.webp" width="82" height="36.9" x="-108" y="-15.4" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108"/></g>
+  <g class="runner"><image href="/assets/art/lures/softPlasticTexas.webp" width="44" height="4.1" transform="scale(-1 1) translate(-22.0 -2.1)"/><animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L44,108 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 q14,-34 28,0 L296,108"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/texas-rig/">Texas-Rig Soft Plastic</a></h3><p class="how">Let it hit bottom, then hop it slowly over cover.</p>
+            <p class="facts">Weight 12&nbsp;g, depth 0.8–3.9 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/largemouth-bass/"><img class="cut " src="/assets/art/fish/largemouthBass.webp" width="520" height="234" alt="" loading="lazy" decoding="async" /><span>Largemouth Bass</span></a></li><li><a href="/fish/banded-stream-barb/"><img class="cut " src="/assets/art/fish/bandedStreamBarb.webp" width="520" height="257" alt="" loading="lazy" decoding="async" /><span>Banded Stream Barb</span></a></li><li><a href="/fish/snakehead/"><img class="cut " src="/assets/art/fish/snakehead.webp" width="669" height="165" alt="" loading="lazy" decoding="async" /><span>Northern Snakehead</span></a></li><li><a href="/fish/bluegill/"><img class="cut " src="/assets/art/fish/bluegill.webp" width="520" height="362" alt="" loading="lazy" decoding="async" /><span>Bluegill</span></a></li><li><a href="/fish/channel-catfish/"><img class="cut " src="/assets/art/fish/channelCatfish.webp" width="688" height="204" alt="" loading="lazy" decoding="async" /><span>Channel Catfish</span></a></li><li><a href="/fish/red-drum/"><img class="cut " src="/assets/art/fish/redDrum.webp" width="875" height="331" alt="" loading="lazy" decoding="async" /><span>Red Drum</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-popper" aria-labelledby="lb-popper" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Popper">
+  <defs><linearGradient id="water-popper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-popper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-popper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-popper)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-popper)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-popper)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-popper)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-popper)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-popper)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/spottedSeatrout.webp" width="82" height="27.3" x="-108" y="12.3" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24"/></g>
+  <g class="runner"><image href="/assets/art/lures/popper.webp" width="44" height="16.3" transform="scale(-1 1) translate(-22.0 -8.2)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 L60,24 L66,24 L110,24 L116,24 L160,24 L166,24 L210,24 L216,24 L296,24"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/popper/">Popper</a></h3><p class="how">Pop it on open water, wait for the rings to fade. Best at dawn and dusk.</p>
+            <p class="facts">Weight 11&nbsp;g, depth surface</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/topmouth-culter/"><img class="cut " src="/assets/art/fish/topmouthCulter.webp" width="644" height="191" alt="" loading="lazy" decoding="async" /><span>Topmouth Culter</span></a></li><li><a href="/fish/snakehead/"><img class="cut " src="/assets/art/fish/snakehead.webp" width="669" height="165" alt="" loading="lazy" decoding="async" /><span>Northern Snakehead</span></a></li><li><a href="/fish/bluegill/"><img class="cut " src="/assets/art/fish/bluegill.webp" width="520" height="362" alt="" loading="lazy" decoding="async" /><span>Bluegill</span></a></li><li><a href="/fish/striped-bass/"><img class="cut " src="/assets/art/fish/stripedBass.webp" width="815" height="292" alt="" loading="lazy" decoding="async" /><span>Striped Bass</span></a></li><li><a href="/fish/spotted-seatrout/"><img class="cut " src="/assets/art/fish/spottedSeatrout.webp" width="624" height="208" alt="" loading="lazy" decoding="async" /><span>Spotted Seatrout</span></a></li><li><a href="/fish/common-snook/"><img class="cut " src="/assets/art/fish/snook.webp" width="834" height="293" alt="" loading="lazy" decoding="async" /><span>Common Snook</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-frog" aria-labelledby="lb-frog" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Hollow-Body Frog">
+  <defs><linearGradient id="water-frog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-frog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-frog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-frog)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-frog)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-frog)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-frog)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-frog)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-frog)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/><ellipse cx="62" cy="25" rx="15" ry="2.6" fill="#4d7a35"/><ellipse cx="118" cy="25" rx="15" ry="2.6" fill="#4d7a35"/><ellipse cx="176" cy="25" rx="15" ry="2.6" fill="#4d7a35"/><ellipse cx="236" cy="25" rx="15" ry="2.6" fill="#4d7a35"/>
+  <path class="track" d="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/snakehead.webp" width="82" height="20.2" x="-108" y="15.9" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24"/></g>
+  <g class="runner"><image href="/assets/art/lures/frog.webp" width="44" height="12.5" transform="scale(-1 1) translate(-22.0 -6.2)"/><animateMotion dur="8s" repeatCount="indefinite" path="M24,24 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 q12,-10 24,0 L296,24"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/frog/">Hollow-Body Frog</a></h3><p class="how">Hop it across the pads; wait a beat after the blow-up.</p>
+            <p class="facts">Weight 14&nbsp;g, depth surface</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/snakehead/"><img class="cut " src="/assets/art/fish/snakehead.webp" width="669" height="165" alt="" loading="lazy" decoding="async" /><span>Northern Snakehead</span></a></li><li><a href="/fish/bowfin/"><img class="cut " src="/assets/art/fish/bowfin.webp" width="754" height="185" alt="" loading="lazy" decoding="async" /><span>Bowfin</span></a></li><li><a href="/fish/giant-snakehead/"><img class="cut " src="/assets/art/fish/giantSnakehead.webp" width="896" height="221" alt="" loading="lazy" decoding="async" /><span>Giant Snakehead</span></a></li><li><a href="/fish/striped-snakehead/"><img class="cut " src="/assets/art/fish/stripedSnakehead.webp" width="563" height="139" alt="" loading="lazy" decoding="async" /><span>Striped Snakehead</span></a></li><li><a href="/fish/saratoga/"><img class="cut " src="/assets/art/fish/saratoga.webp" width="660" height="205" alt="" loading="lazy" decoding="async" /><span>Saratoga</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-crankbait" aria-labelledby="lb-crankbait" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Square-Bill Crankbait">
+  <defs><linearGradient id="water-crankbait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-crankbait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-crankbait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-crankbait)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-crankbait)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-crankbait)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-crankbait)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-crankbait)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-crankbait)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/><path d="M112,114 q8,-15 24,-13 q18,2 22,13z" fill="#4c5a50"/>
+  <path class="track" d="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/smallmouthBass.webp" width="82" height="35.0" x="-108" y="-14.5" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="7s" repeatCount="indefinite" path="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40"/></g>
+  <g class="runner"><image href="/assets/art/lures/crankbait.webp" width="44" height="27.9" transform="scale(-1 1) translate(-22.0 -13.9)"/><animateMotion dur="7s" repeatCount="indefinite" path="M24,24 Q70,96 130,100 l12,-12 l8,10 Q220,96 296,40"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/crankbait/">Square-Bill Crankbait</a></h3><p class="how">Wind steadily to dive it. Bump it off rocks; if it hangs, stop and let it float free.</p>
+            <p class="facts">Weight 12&nbsp;g, depth 0.4–2.4 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/smallmouth-bass/"><img class="cut " src="/assets/art/fish/smallmouthBass.webp" width="520" height="222" alt="" loading="lazy" decoding="async" /><span>Smallmouth Bass</span></a></li><li><a href="/fish/northern-pike/"><img class="cut " src="/assets/art/fish/northernPike.webp" width="840" height="170" alt="" loading="lazy" decoding="async" /><span>Northern Pike</span></a></li><li><a href="/fish/spotted-bass/"><img class="cut " src="/assets/art/fish/spottedBass.webp" width="520" height="215" alt="" loading="lazy" decoding="async" /><span>Spotted Bass</span></a></li><li><a href="/fish/atlantic-tarpon/"><img class="cut " src="/assets/art/fish/tarpon.webp" width="1400" height="468" alt="" loading="lazy" decoding="async" /><span>Atlantic Tarpon</span></a></li><li><a href="/fish/bluefish/"><img class="cut " src="/assets/art/fish/bluefish.webp" width="736" height="214" alt="" loading="lazy" decoding="async" /><span>Bluefish</span></a></li><li><a href="/fish/japanese-sea-bass/"><img class="cut " src="/assets/art/fish/seaBass.webp" width="590" height="203" alt="" loading="lazy" decoding="async" /><span>Japanese Sea Bass</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-glowSpoon" aria-labelledby="lb-glowSpoon" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Glow Casting Spoon">
+  <defs><linearGradient id="water-glowSpoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-glowSpoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-glowSpoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-glowSpoon)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-glowSpoon)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-glowSpoon)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-glowSpoon)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-glowSpoon)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-glowSpoon)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/walleye.webp" width="82" height="41.3" x="-108" y="-17.6" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70"/></g>
+  <g class="runner"><image href="/assets/art/lures/glowSpoon.webp" width="44" height="6.0" transform="scale(-1 1) translate(-22.0 -3.0)"/><animateMotion dur="9s" repeatCount="indefinite" path="M24,24 L42,104 L70,62 Q84,74 98,104 L126,62 Q140,74 154,104 L182,62 Q196,74 210,104 L238,62 Q252,74 266,104 L296,70"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/glow-spoon/">Glow Casting Spoon</a></h3><p class="how">Let it sink, lift the rod, let it flutter down. Fish take it on the fall.</p>
+            <p class="facts">Weight 14&nbsp;g, depth 0.5–5.0 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/topmouth-culter/"><img class="cut " src="/assets/art/fish/topmouthCulter.webp" width="644" height="191" alt="" loading="lazy" decoding="async" /><span>Topmouth Culter</span></a></li><li><a href="/fish/hooksnout-carp/"><img class="cut " src="/assets/art/fish/chineseHookSnout.webp" width="520" height="262" alt="" loading="lazy" decoding="async" /><span>Chinese Hooksnout Carp</span></a></li><li><a href="/fish/walleye/"><img class="cut " src="/assets/art/fish/walleye.webp" width="572" height="288" alt="" loading="lazy" decoding="async" /><span>Walleye</span></a></li><li><a href="/fish/channel-catfish/"><img class="cut " src="/assets/art/fish/channelCatfish.webp" width="688" height="204" alt="" loading="lazy" decoding="async" /><span>Channel Catfish</span></a></li><li><a href="/fish/yellowcheek/"><img class="cut " src="/assets/art/fish/yellowcheek.webp" width="889" height="212" alt="" loading="lazy" decoding="async" /><span>Yellowcheek</span></a></li><li><a href="/fish/atlantic-tarpon/"><img class="cut " src="/assets/art/fish/tarpon.webp" width="1400" height="468" alt="" loading="lazy" decoding="async" /><span>Atlantic Tarpon</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-footballJig" aria-labelledby="lb-footballJig" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Football Jig">
+  <defs><linearGradient id="water-footballJig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-footballJig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-footballJig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-footballJig)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-footballJig)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-footballJig)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-footballJig)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-footballJig)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-footballJig)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  <g class="runner chaser" opacity=".5"><image href="/assets/art/fish/spottedBass.webp" width="82" height="33.9" x="-108" y="-14.0" style="filter:brightness(.42) saturate(.6)"/><animateMotion dur="10s" repeatCount="indefinite" path="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108"/></g>
+  <g class="runner"><image href="/assets/art/lures/footballJig.webp" width="44" height="15.2" transform="scale(-1 1) translate(-22.0 -7.6)"/><animateMotion dur="10s" repeatCount="indefinite" path="M24,24 L40,108 L90,108 q10,-20 20,0 L170,108 q10,-20 20,0 L250,108 q10,-20 20,0 L296,108"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/football-jig/">Football Jig</a></h3><p class="how">Drag it slowly, hop it; bites come on the fall.</p>
+            <p class="facts">Weight 14&nbsp;g, depth 0.9–5.0 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/largemouth-bass/"><img class="cut " src="/assets/art/fish/largemouthBass.webp" width="520" height="234" alt="" loading="lazy" decoding="async" /><span>Largemouth Bass</span></a></li><li><a href="/fish/smallmouth-bass/"><img class="cut " src="/assets/art/fish/smallmouthBass.webp" width="520" height="222" alt="" loading="lazy" decoding="async" /><span>Smallmouth Bass</span></a></li><li><a href="/fish/channel-catfish/"><img class="cut " src="/assets/art/fish/channelCatfish.webp" width="688" height="204" alt="" loading="lazy" decoding="async" /><span>Channel Catfish</span></a></li><li><a href="/fish/red-drum/"><img class="cut " src="/assets/art/fish/redDrum.webp" width="875" height="331" alt="" loading="lazy" decoding="async" /><span>Red Drum</span></a></li><li><a href="/fish/crappie/"><img class="cut " src="/assets/art/fish/whiteCrappie.webp" width="520" height="425" alt="" loading="lazy" decoding="async" /><span>Crappie</span></a></li><li><a href="/fish/spotted-bass/"><img class="cut " src="/assets/art/fish/spottedBass.webp" width="520" height="215" alt="" loading="lazy" decoding="async" /><span>Spotted Bass</span></a></li></ul></div>
+          </div>
+        </div>
+        <div class="lure-panel" role="tabpanel" id="lp-dropShot" aria-labelledby="lb-dropShot" hidden>
+          <svg class="retrieve" viewBox="0 0 320 130" role="img" aria-label="Drop Shot">
+  <defs><linearGradient id="water-dropShot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8b0"/><stop offset=".4" stop-color="#1f7478"/><stop offset="1" stop-color="#083f46"/></linearGradient>
+    <linearGradient id="ray-dropShot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7fff1" stop-opacity=".34"/><stop offset="1" stop-color="#d7fff1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bed-dropShot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a6c"/><stop offset="1" stop-color="#23524f"/></linearGradient></defs>
+  <rect width="320" height="25" fill="#dbe9e6"/><rect y="24" width="320" height="106" fill="url(#water-dropShot)"/><path d="M120,24 l10,0 l-56,96 l-24,0z" fill="url(#ray-dropShot)"/><path d="M176,24 l22,0 l-68,96 l-53,0z" fill="url(#ray-dropShot)"/><path d="M232,24 l8,0 l-54,96 l-19,0z" fill="url(#ray-dropShot)"/><path d="M286,24 l26,0 l-72,96 l-62,0z" fill="url(#ray-dropShot)"/>
+  <path d="M0,113 Q80,107 160,113 T320,112 V130 H0Z" fill="url(#bed-dropShot)"/>
+  <path d="M0,24 H320" stroke="#f4fbf9" stroke-width="1"/>
+  <path class="track" d="M160,92 l0,-5 l0,5 l0,-5 l0,5" fill="none" stroke="#eafaf4" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".75"/>
+  <text x="314" y="10" text-anchor="end">surface</text><text x="6" y="125" class="low">bottom</text>
+  
+  <g class="runner"><image href="/assets/art/lures/dropShot.webp" width="32" height="61.5" transform="scale(-1 1) translate(-16.0 -6.0)"/><animateMotion dur="2.4s" repeatCount="indefinite" path="M160,92 l0,-5 l0,5 l0,-5 l0,5"/></g>
+</svg>
+          <div class="lure-notes">
+            <div><h3><a href="/lures/drop-shot/">Drop Shot</a></h3><p class="how">Keep it still on the bottom and shake the tip. Sweep on a tick.</p>
+            <p class="facts">Weight 7&nbsp;g, depth 1.0–5.5 m</p></div>
+            <div class="eats"><h4>Fish that love it</h4><ul><li><a href="/fish/smallmouth-bass/"><img class="cut " src="/assets/art/fish/smallmouthBass.webp" width="520" height="222" alt="" loading="lazy" decoding="async" /><span>Smallmouth Bass</span></a></li><li><a href="/fish/rainbow-trout/"><img class="cut " src="/assets/art/fish/rainbowTrout.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span>Rainbow Trout</span></a></li><li><a href="/fish/bluegill/"><img class="cut " src="/assets/art/fish/bluegill.webp" width="520" height="362" alt="" loading="lazy" decoding="async" /><span>Bluegill</span></a></li><li><a href="/fish/walleye/"><img class="cut " src="/assets/art/fish/walleye.webp" width="572" height="288" alt="" loading="lazy" decoding="async" /><span>Walleye</span></a></li><li><a href="/fish/striped-bass/"><img class="cut " src="/assets/art/fish/stripedBass.webp" width="815" height="292" alt="" loading="lazy" decoding="async" /><span>Striped Bass</span></a></li><li><a href="/fish/crappie/"><img class="cut " src="/assets/art/fish/whiteCrappie.webp" width="520" height="425" alt="" loading="lazy" decoding="async" /><span>Crappie</span></a></li></ul></div>
+          </div>
+        </div>
         </div>
       </div>
     </section>
-
-    <section id="forecast" class="band band-alt forecast">
+    <section id="forecast" class="forecast">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-eyebrow">Live Telemetry</p>
-          <div class="sec-title-row"><h2>Today’s bite</h2><p class="sec-intro">Live, from the same clock the game uses: open the game right now and the fish behave exactly like this.</p><a class="sec-more" href="/bite/">Full forecast →</a></div>
-        </div>
+        <div class="head"><h2>What the fish are doing right now</h2><p>The game and this page read the same clock. Open the game now and the bite is just like this.</p><a class="more" href="/bite/">Full forecast</a></div>
         <div id="fc" class="fc" data-lang="en">
           <div class="fc-spots" role="tablist" aria-label="Today’s bite"></div>
           <div class="fc-main"><noscript>Turn on JavaScript to see the live bite.</noscript></div>
         </div>
       </div>
     </section>
-
-    <section id="wall" class="band band-base wall">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-eyebrow">Catch Log</p>
-          <div class="sec-title-row"><h2>Fresh off the water</h2><p class="sec-intro">Real catches from the game, weighed and measured.</p></div>
-        </div>
-        <div class="catch-grid">
-        <figure class="catch catch-feature crop-legend">
-          <div class="catch-media">
-            <img src="/assets/media/catch-legendCatch.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Bronze Back" />
-            <div class="badges"><span class="tag legend">♛ Legend</span><span class="tag tier-diamond">Diamond</span></div>
-          </div>
-          <figcaption>
-            <h3><a href="/fish/smallmouth-bass/">Bronze Back</a> <small>Smallmouth Bass</small></h3>
-            <p class="num"><span>4.10 kg (9.04 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>64 cm (25.2 in)</span></p>
-            <p class="meta"><a href="/lures/crankbait/">Square-Bill Crankbait</a> · <a href="/waters/river-bend/">Big Rock River Bend</a></p>
-          </figcaption>
-        </figure>
-        <figure class="catch crop-bass">
-          <div class="catch-media">
-            <img src="/assets/media/catch-bass.jpg" width="900" height="1126" loading="lazy" decoding="async" alt="Largemouth Bass" />
-            <div class="badges"><span class="tag tier-silver">Silver</span></div>
-          </div>
-          <figcaption>
-            <h3><a href="/fish/largemouth-bass/">Largemouth Bass</a></h3>
-            <p class="num"><span>2.45 kg (5.40 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>53 cm (20.9 in)</span></p>
-            <p class="meta"><a href="/lures/spinner/">Inline Spinner #3</a> · <a href="/waters/reservoir-bay/">Morning Reservoir Bay</a></p>
-          </figcaption>
-        </figure>
-        <figure class="catch crop-pike">
-          <div class="catch-media">
-            <img src="/assets/media/catch-pike.jpg" width="900" height="676" loading="lazy" decoding="async" alt="Northern Pike" />
-            <div class="badges"><span class="tag tier-silver">Silver</span></div>
-          </div>
-          <figcaption>
-            <h3><a href="/fish/northern-pike/">Northern Pike</a></h3>
-            <p class="num"><span>5.20 kg (11.46 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>87 cm (34.3 in)</span></p>
-            <p class="meta"><a href="/lures/spinner/">Inline Spinner #3</a> · <a href="/waters/reservoir-bay/">Morning Reservoir Bay</a></p>
-          </figcaption>
-        </figure>
-        <figure class="catch crop-golden">
-          <div class="catch-media">
-            <img src="/assets/media/catch-catchGolden.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Largemouth Bass" />
-            <div class="badges"><span class="tag golden">✦ Golden</span><span class="tag tier-gold">Gold</span></div>
-          </div>
-          <figcaption>
-            <h3><a href="/fish/largemouth-bass/">Largemouth Bass</a></h3>
-            <p class="num"><span>3.15 kg (6.94 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>61 cm (24.0 in)</span></p>
-            <p class="meta"><a href="/lures/spinner/">Inline Spinner #3</a> · <a href="/waters/reservoir-bay/">Morning Reservoir Bay</a></p>
-          </figcaption>
-        </figure>
-        <figure class="catch crop-barb">
-          <div class="catch-media">
-            <img src="/assets/media/catch-barbCatch.jpg" width="848" height="900" loading="lazy" decoding="async" alt="Banded Stream Barb" />
-            <div class="badges"><span class="tag tier-gold">Gold</span></div>
-          </div>
-          <figcaption>
-            <h3><a href="/fish/banded-stream-barb/">Banded Stream Barb</a></h3>
-            <p class="num"><span>235 g (0.52 lb)</span> <span class="sep" aria-hidden="true">·</span> <span>25 cm (9.8 in)</span></p>
-            <p class="meta"><a href="/lures/minnow/">Suspending Minnow</a> · <a href="/waters/mountain-stream/">Mountain Stream</a></p>
-          </figcaption>
-        </figure></div>
+    <section class="day">
+      <div class="skies"><img src="/assets/art/jetty/dawn.webp" width="1398" height="960" alt="" loading="lazy" decoding="async" class=on /><img src="/assets/art/jetty/noon.webp" width="1398" height="960" alt="" loading="lazy" decoding="async" /><img src="/assets/art/jetty/storm.webp" width="1398" height="960" alt="" loading="lazy" decoding="async" /><img src="/assets/art/jetty/dusk.webp" width="1398" height="960" alt="" loading="lazy" decoding="async" /><img src="/assets/art/jetty/night.webp" width="1398" height="960" alt="" loading="lazy" decoding="async" /></div>
+      <div class="wrap day-in">
+        <div><h2>Same rocks, another day</h2><p>Weather, season and tide run on the real clock. The fish notice, and so does the light.</p></div>
+        <div class="dial"><input type="range" min="0" max="4" step="0.01" value="0" aria-label="Time and weather" data-names="Dawn|Noon|Storm|Dusk|Night" /><div class="marks"><button type="button" data-at="0">Dawn</button><button type="button" data-at="1">Noon</button><button type="button" data-at="2">Storm</button><button type="button" data-at="3">Dusk</button><button type="button" data-at="4">Night</button></div></div>
       </div>
     </section>
-
-    <section class="band band-alt explore-band">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-eyebrow">More</p>
-          <div class="sec-title-row"><h2>Explore</h2></div>
-        </div>
-        <div class="explore-grid">
-          <a class="explore-card" href="/lures/">
-            <img src="/assets/media/catch-bass.jpg" alt="" loading="lazy" decoding="async" />
-            <div><h3>Lures</h3><p>Nine lures and how each one swims.</p></div>
-          </a>
-          <a class="explore-card" href="/fish/">
-            <img src="/assets/media/catch-legendCatch.jpg" alt="" loading="lazy" decoding="async" />
-            <div><h3>Fish</h3><p>Fifty-two species, their sizes and habits.</p></div>
-          </a>
-          <a class="explore-card" href="/waters/">
-            <img src="/assets/media/spot-rockyJetty.jpg" alt="" loading="lazy" decoding="async" />
-            <div><h3>Waters</h3><p>Fifty waters, from a lotus pond in China to the open ocean.</p></div>
-          </a></div>
+    <section class="size">
+      <div class="wrap size-head">
+        <div class="head"><h2>All 52 fish, drawn to one scale</h2><p>Each at the longest it grows in the game. The phone is to scale too.</p><a class="more" href="/fish/">All fish</a></div>
+      </div>
+      <div class="strip-box" tabindex="0" role="region" aria-label="Fish by size">
+        <ul class="shoal" style="--long:2981">
+          <li class="ruler" style="--x:0;--y:0;--w:8"><img src="/assets/art/phone/work-en.webp" width="760" height="1543" alt="" loading="lazy" /><span>iPhone, 6.3 in</span></li>
+          <li style="--x:0;--y:34;--w:200"><a href="/fish/wels-catfish/"><img src="/assets/art/fish/welsCatfish.webp" width="1004" height="218" alt="" loading="lazy" decoding="async" /><span><b>Wels Catfish</b> 79&nbsp;in</span></a></li>
+          <li style="--x:206;--y:0;--w:189"><a href="/fish/nile-perch/"><img src="/assets/art/fish/nilePerch.webp" width="1195" height="559" alt="" loading="lazy" decoding="async" /><span><b>Nile Perch</b> 74&nbsp;in</span></a></li>
+          <li style="--x:401;--y:0;--w:157"><a href="/fish/giant-trevally/"><img src="/assets/art/fish/giantTrevally.webp" width="1100" height="644" alt="" loading="lazy" decoding="async" /><span><b>Giant Trevally</b> 62&nbsp;in</span></a></li>
+          <li style="--x:564;--y:0;--w:157"><a href="/fish/mahi-mahi/"><img src="/assets/art/fish/mahiMahi.webp" width="1117" height="316" alt="" loading="lazy" decoding="async" /><span><b>Mahi-mahi</b> 62&nbsp;in</span></a></li>
+          <li style="--x:727;--y:0;--w:156"><a href="/fish/murray-cod/"><img src="/assets/art/fish/murrayCod.webp" width="1124" height="516" alt="" loading="lazy" decoding="async" /><span><b>Murray Cod</b> 61&nbsp;in</span></a></li>
+          <li style="--x:889;--y:0;--w:148"><a href="/fish/golden-mahseer/"><img src="/assets/art/fish/goldenMahseer.webp" width="1062" height="535" alt="" loading="lazy" decoding="async" /><span><b>Golden Mahseer</b> 58&nbsp;in</span></a></li>
+          <li style="--x:1043;--y:0;--w:139"><a href="/fish/barramundi/"><img src="/assets/art/fish/barramundi.webp" width="997" height="420" alt="" loading="lazy" decoding="async" /><span><b>Barramundi</b> 55&nbsp;in</span></a></li>
+          <li style="--x:564;--y:54.4;--w:134"><a href="/fish/lingcod/"><img src="/assets/art/fish/lingcod.webp" width="967" height="244" alt="" loading="lazy" decoding="async" /><span><b>Lingcod</b> 53&nbsp;in</span></a></li>
+          <li style="--x:1188;--y:0;--w:125"><a href="/fish/giant-snakehead/"><img src="/assets/art/fish/giantSnakehead.webp" width="896" height="221" alt="" loading="lazy" decoding="async" /><span><b>Giant Snakehead</b> 49&nbsp;in</span></a></li>
+          <li style="--x:1188;--y:40.8;--w:124"><a href="/fish/yellowcheek/"><img src="/assets/art/fish/yellowcheek.webp" width="889" height="212" alt="" loading="lazy" decoding="async" /><span><b>Yellowcheek</b> 49&nbsp;in</span></a></li>
+          <li style="--x:1318;--y:40.8;--w:123"><a href="/fish/atlantic-tarpon/"><img src="/assets/art/fish/tarpon.webp" width="1400" height="468" alt="" loading="lazy" decoding="async" /><span><b>Atlantic Tarpon</b> 48&nbsp;in</span></a></li>
+          <li style="--x:1447;--y:0;--w:122"><a href="/fish/red-drum/"><img src="/assets/art/fish/redDrum.webp" width="875" height="331" alt="" loading="lazy" decoding="async" /><span><b>Red Drum</b> 48&nbsp;in</span></a></li>
+          <li style="--x:28;--y:0;--w:117"><a href="/fish/northern-pike/"><img src="/assets/art/fish/northernPike.webp" width="840" height="170" alt="" loading="lazy" decoding="async" /><span><b>Northern Pike</b> 46&nbsp;in</span></a></li>
+          <li style="--x:1575;--y:0;--w:116"><a href="/fish/common-snook/"><img src="/assets/art/fish/snook.webp" width="834" height="293" alt="" loading="lazy" decoding="async" /><span><b>Common Snook</b> 46&nbsp;in</span></a></li>
+          <li style="--x:1697;--y:0;--w:114"><a href="/fish/atlantic-salmon/"><img src="/assets/art/fish/atlanticSalmon.webp" width="821" height="322" alt="" loading="lazy" decoding="async" /><span><b>Atlantic Salmon</b> 45&nbsp;in</span></a></li>
+          <li style="--x:1575;--y:50.8;--w:113"><a href="/fish/striped-bass/"><img src="/assets/art/fish/stripedBass.webp" width="815" height="292" alt="" loading="lazy" decoding="async" /><span><b>Striped Bass</b> 44&nbsp;in</span></a></li>
+          <li style="--x:1817;--y:0;--w:113"><a href="/fish/golden-dorado/"><img src="/assets/art/fish/goldenDorado.webp" width="812" height="318" alt="" loading="lazy" decoding="async" /><span><b>Golden Dorado</b> 44&nbsp;in</span></a></li>
+          <li style="--x:1936;--y:0;--w:112"><a href="/fish/atlantic-cod/"><img src="/assets/art/fish/atlanticCod.webp" width="809" height="291" alt="" loading="lazy" decoding="async" /><span><b>Atlantic Cod</b> 44&nbsp;in</span></a></li>
+          <li style="--x:1936;--y:50.3;--w:108"><a href="/fish/tigerfish/"><img src="/assets/art/fish/tigerfish.webp" width="774" height="303" alt="" loading="lazy" decoding="async" /><span><b>Tigerfish</b> 43&nbsp;in</span></a></li>
+          <li style="--x:1319;--y:0;--w:105"><a href="/fish/bowfin/"><img src="/assets/art/fish/bowfin.webp" width="754" height="185" alt="" loading="lazy" decoding="async" /><span><b>Bowfin</b> 41&nbsp;in</span></a></li>
+          <li style="--x:1447;--y:56.2;--w:104"><a href="/fish/japanese-yellowtail/"><img src="/assets/art/fish/yellowtail.webp" width="750" height="271" alt="" loading="lazy" decoding="async" /><span><b>Japanese Yellowtail</b> 41&nbsp;in</span></a></li>
+          <li style="--x:1694;--y:54.7;--w:102"><a href="/fish/bluefish/"><img src="/assets/art/fish/bluefish.webp" width="736" height="214" alt="" loading="lazy" decoding="async" /><span><b>Bluefish</b> 40&nbsp;in</span></a></li>
+          <li style="--x:1802;--y:54.7;--w:97"><a href="/fish/saithe/"><img src="/assets/art/fish/saithe.webp" width="700" height="237" alt="" loading="lazy" decoding="async" /><span><b>Saithe</b> 38&nbsp;in</span></a></li>
+          <li style="--x:2050;--y:50.3;--w:96"><a href="/fish/channel-catfish/"><img src="/assets/art/fish/channelCatfish.webp" width="688" height="204" alt="" loading="lazy" decoding="async" /><span><b>Channel Catfish</b> 38&nbsp;in</span></a></li>
+          <li style="--x:1043;--y:68.6;--w:93"><a href="/fish/snakehead/"><img src="/assets/art/fish/snakehead.webp" width="669" height="165" alt="" loading="lazy" decoding="async" /><span><b>Northern Snakehead</b> 37&nbsp;in</span></a></li>
+          <li style="--x:2152;--y:0;--w:93"><a href="/fish/zander/"><img src="/assets/art/fish/zander.webp" width="670" height="337" alt="" loading="lazy" decoding="async" /><span><b>Zander</b> 37&nbsp;in</span></a></li>
+          <li style="--x:2054;--y:0;--w:92"><a href="/fish/saratoga/"><img src="/assets/art/fish/saratoga.webp" width="660" height="205" alt="" loading="lazy" decoding="async" /><span><b>Saratoga</b> 36&nbsp;in</span></a></li>
+          <li style="--x:2152;--y:56.8;--w:90"><a href="/fish/topmouth-culter/"><img src="/assets/art/fish/topmouthCulter.webp" width="644" height="191" alt="" loading="lazy" decoding="async" /><span><b>Topmouth Culter</b> 35&nbsp;in</span></a></li>
+          <li style="--x:2248;--y:56.8;--w:90"><a href="/fish/arctic-char/"><img src="/assets/art/fish/arcticChar.webp" width="651" height="255" alt="" loading="lazy" decoding="async" /><span><b>Arctic Char</b> 35&nbsp;in</span></a></li>
+          <li style="--x:2251;--y:0;--w:87"><a href="/fish/spotted-seatrout/"><img src="/assets/art/fish/spottedSeatrout.webp" width="624" height="208" alt="" loading="lazy" decoding="async" /><span><b>Spotted Seatrout</b> 34&nbsp;in</span></a></li>
+          <li style="--x:2344;--y:0;--w:87"><a href="/fish/peacock-bass/"><img src="/assets/art/fish/peacockBass.webp" width="625" height="292" alt="" loading="lazy" decoding="async" /><span><b>Peacock Bass</b> 34&nbsp;in</span></a></li>
+          <li style="--x:2344;--y:50.6;--w:84"><a href="/fish/mangrove-jack/"><img src="/assets/art/fish/mangroveJack.webp" width="604" height="277" alt="" loading="lazy" decoding="async" /><span><b>Mangrove Jack</b> 33&nbsp;in</span></a></li>
+          <li style="--x:2434;--y:50.6;--w:82"><a href="/fish/japanese-sea-bass/"><img src="/assets/art/fish/seaBass.webp" width="590" height="203" alt="" loading="lazy" decoding="async" /><span><b>Japanese Sea Bass</b> 32&nbsp;in</span></a></li>
+          <li style="--x:2437;--y:0;--w:81"><a href="/fish/brown-trout/"><img src="/assets/art/fish/brownTrout.webp" width="580" height="227" alt="" loading="lazy" decoding="async" /><span><b>Brown Trout</b> 32&nbsp;in</span></a></li>
+          <li style="--x:2522;--y:41.7;--w:79"><a href="/fish/walleye/"><img src="/assets/art/fish/walleye.webp" width="572" height="288" alt="" loading="lazy" decoding="async" /><span><b>Walleye</b> 31&nbsp;in</span></a></li>
+          <li style="--x:2524;--y:0;--w:78"><a href="/fish/striped-snakehead/"><img src="/assets/art/fish/stripedSnakehead.webp" width="563" height="139" alt="" loading="lazy" decoding="async" /><span><b>Striped Snakehead</b> 31&nbsp;in</span></a></li>
+          <li style="--x:2607;--y:29.3;--w:69"><a href="/fish/rainbow-trout/"><img src="/assets/art/fish/rainbowTrout.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span><b>Rainbow Trout</b> 27&nbsp;in</span></a></li>
+          <li style="--x:2682;--y:0;--w:68"><a href="/fish/largemouth-bass/"><img src="/assets/art/fish/largemouthBass.webp" width="520" height="234" alt="" loading="lazy" decoding="async" /><span><b>Largemouth Bass</b> 27&nbsp;in</span></a></li>
+          <li style="--x:2682;--y:40.6;--w:63"><a href="/fish/mandarin-fish/"><img src="/assets/art/fish/mandarinFish.webp" width="520" height="276" alt="" loading="lazy" decoding="async" /><span><b>Mandarin Fish</b> 25&nbsp;in</span></a></li>
+          <li style="--x:2751;--y:40.6;--w:63"><a href="/fish/european-grayling/"><img src="/assets/art/fish/grayling.webp" width="520" height="237" alt="" loading="lazy" decoding="async" /><span><b>European Grayling</b> 25&nbsp;in</span></a></li>
+          <li style="--x:2607;--y:66.3;--w:60"><a href="/fish/smallmouth-bass/"><img src="/assets/art/fish/smallmouthBass.webp" width="520" height="222" alt="" loading="lazy" decoding="async" /><span><b>Smallmouth Bass</b> 24&nbsp;in</span></a></li>
+          <li style="--x:2756;--y:0;--w:59"><a href="/fish/iwana/"><img src="/assets/art/fish/iwana.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span><b>Iwana</b> 23&nbsp;in</span></a></li>
+          <li style="--x:2820;--y:33.1;--w:58"><a href="/fish/spotted-bass/"><img src="/assets/art/fish/spottedBass.webp" width="520" height="215" alt="" loading="lazy" decoding="async" /><span><b>Spotted Bass</b> 23&nbsp;in</span></a></li>
+          <li style="--x:2820;--y:67.1;--w:53"><a href="/fish/brook-trout/"><img src="/assets/art/fish/brookTrout.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span><b>Brook Trout</b> 21&nbsp;in</span></a></li>
+          <li style="--x:2884;--y:0;--w:51"><a href="/fish/black-seabream/"><img src="/assets/art/fish/blackSeabream.webp" width="520" height="315" alt="" loading="lazy" decoding="async" /><span><b>Black Seabream</b> 20&nbsp;in</span></a></li>
+          <li style="--x:2821;--y:0;--w:51"><a href="/fish/european-perch/"><img src="/assets/art/fish/europeanPerch.webp" width="520" height="230" alt="" loading="lazy" decoding="async" /><span><b>European Perch</b> 20&nbsp;in</span></a></li>
+          <li style="--x:2884;--y:40.9;--w:47"><a href="/fish/crappie/"><img src="/assets/art/fish/whiteCrappie.webp" width="520" height="425" alt="" loading="lazy" decoding="async" /><span><b>Crappie</b> 19&nbsp;in</span></a></li>
+          <li style="--x:151;--y:0;--w:45"><a href="/fish/yamame/"><img src="/assets/art/fish/yamame.webp" width="520" height="204" alt="" loading="lazy" decoding="async" /><span><b>Yamame</b> 18&nbsp;in</span></a></li>
+          <li style="--x:2608;--y:0;--w:39"><a href="/fish/japanese-jack-mackerel/"><img src="/assets/art/fish/jackMackerel.webp" width="520" height="209" alt="" loading="lazy" decoding="async" /><span><b>Japanese Jack Mackerel</b> 15&nbsp;in</span></a></li>
+          <li style="--x:2937;--y:40.9;--w:30"><a href="/fish/bluegill/"><img src="/assets/art/fish/bluegill.webp" width="520" height="362" alt="" loading="lazy" decoding="async" /><span><b>Bluegill</b> 12&nbsp;in</span></a></li>
+          <li style="--x:2751;--y:79.3;--w:28"><a href="/fish/hooksnout-carp/"><img src="/assets/art/fish/chineseHookSnout.webp" width="520" height="262" alt="" loading="lazy" decoding="async" /><span><b>Chinese Hooksnout Carp</b> 11&nbsp;in</span></a></li>
+          <li style="--x:1142;--y:80.4;--w:27"><a href="/fish/banded-stream-barb/"><img src="/assets/art/fish/bandedStreamBarb.webp" width="520" height="257" alt="" loading="lazy" decoding="async" /><span><b>Banded Stream Barb</b> 11&nbsp;in</span></a></li>
+        </ul>
+      </div>
+      <div class="wrap turn"><button type="button" data-turn="-1">Back</button><button type="button" data-turn="1">More fish</button></div>
+    </section>
+    <section class="water">
+      <figure>
+        <img class="water-pic" src="/assets/art/water/toriiLake.webp" width="1300" height="800" alt="Torii Lake" loading="lazy" decoding="async" />
+        <figcaption class="wrap" aria-live="polite">
+          <h2>Fifty places to stand</h2>
+          <div class="water-card"><h3>Torii Lake</h3><p class="w-note">An old crater full of clear water, with a volcano looking in over the rim.</p>
+            <p class="w-fish"><b>Fish here</b> <span>Largemouth Bass, Rainbow Trout</span></p>
+            <p><a href="/waters/torii-lake/">About this water</a></p></div>
+        </figcaption>
+      </figure>
+      <div class="wrap"><div class="names">
+          <div><h3>China</h3><p><button type="button" data-water="reservoirBay" aria-pressed="false" data-name="Morning Reservoir Bay" data-note="Quiet dawn cove with submerged weed beds, a sharp drop-off, and a sunken timber log." data-fish="Largemouth Bass, Topmouth Culter, Northern Pike, Bluegill" data-level="1" data-href="/waters/reservoir-bay/">Reservoir</button><button type="button" data-water="mountainStream" aria-pressed="false" data-name="Mountain Stream" data-note="Clear mountain creek with frothy riffles, an emerald deep pool, and boulder pockets." data-fish="Chinese Hooksnout Carp, Banded Stream Barb" data-level="3" data-href="/waters/mountain-stream/">Stream</button><button type="button" data-water="weedPond" aria-pressed="false" data-name="Lotus Weed Pond" data-note="Warm, shallow backwater matted with duckweed, lotus pads, and dark ambush pockets." data-fish="Northern Snakehead, Largemouth Bass" data-level="6" data-href="/waters/lotus-pond/">Weed Pond</button><button type="button" data-water="jiangnanSluice" aria-pressed="false" data-name="Jiangnan Sluice" data-note="White walls, black tiles, and an old sluice with one gate ajar." data-fish="Mandarin Fish, Topmouth Culter" data-level="5" data-href="/waters/jiangnan-sluice/">Sluice</button><button type="button" data-water="mountainReservoir" aria-pressed="false" data-name="Mountain Reservoir" data-note="A valley drowned behind a dam, ridge behind ridge going blue." data-fish="Yellowcheek, Mandarin Fish, Topmouth Culter" data-level="15" data-href="/waters/mountain-reservoir/">Big Water</button></p></div>
+          <div><h3>Northern America</h3><p><button type="button" data-water="riverBend" aria-pressed="false" data-name="Big Rock River Bend" data-note="Wide, clear northern river bend." data-fish="Smallmouth Bass, Rainbow Trout" data-level="7" data-href="/waters/river-bend/">River Bend</button><button type="button" data-water="nightDock" aria-pressed="false" data-name="Night Dock" data-note="An old wooden dock on a deep lake, its lamps lit after dark." data-fish="Walleye, Channel Catfish" data-level="9" data-href="/waters/night-dock/">Dock</button><button type="button" data-water="loonLake" aria-pressed="false" data-name="Loon Lake" data-note="A cold lake in bare granite, ringed with spruce, its water clear and brown as tea." data-fish="Northern Pike, Walleye, Smallmouth Bass" data-level="11" data-href="/waters/loon-lake/">Loon Lake</button><button type="button" data-water="whitecapShoal" aria-pressed="false" data-name="Whitecap Shoal" data-note="The open shore of a Great Lake: cobbles, turquoise shallows and swells rolling in from a horizon with no land." data-fish="Smallmouth Bass, Walleye, Rainbow Trout" data-level="13" data-href="/waters/whitecap-shoal/">Shoal</button><button type="button" data-water="rockyCreek" aria-pressed="false" data-name="Rocky Mountain Creek" data-note="Snowmelt running over round stones under granite peaks." data-fish="Brown Trout, Brook Trout, Rainbow Trout" data-level="2" data-href="/waters/rocky-mountain-creek/">Trout Creek</button></p></div>
+          <div><h3>American South</h3><p><button type="button" data-water="southernReservoir" aria-pressed="false" data-name="Southern Reservoir" data-note="A warm southern impoundment of flooded standing timber, red clay points, and a concrete highway bridge across the far channel." data-fish="Crappie, Spotted Bass, Largemouth Bass, Channel Catfish" data-level="12" data-href="/waters/southern-reservoir/">Southern</button><button type="button" data-water="redwallCanyon" aria-pressed="false" data-name="Redwall Canyon" data-note="A reservoir in the desert, deep and clear between walls of red sandstone." data-fish="Striped Bass, Smallmouth Bass, Channel Catfish" data-level="14" data-href="/waters/redwall-canyon/">Canyon</button><button type="button" data-water="cityPark" aria-pressed="false" data-name="City Park Pond" data-note="A pond in a park, ten minutes from the office, with the towers of downtown over the trees." data-fish="Bluegill, Largemouth Bass, Channel Catfish" data-level="4" data-href="/waters/city-park-pond/">City Park</button><button type="button" data-water="cypressSwamp" aria-pressed="false" data-name="Cypress Swamp" data-note="Black water among living cypress, moss hanging from every limb." data-fish="Largemouth Bass, Crappie, Channel Catfish" data-level="8" data-href="/waters/cypress-swamp/">Swamp</button><button type="button" data-water="sawgrassMarsh" aria-pressed="false" data-name="Sawgrass Marsh" data-note="A river of grass, eye-high and sharp as a saw, under the biggest sky in the south." data-fish="Bowfin, Largemouth Bass, Bluegill" data-level="16" data-href="/waters/sawgrass-marsh/">Marsh</button></p></div>
+          <div><h3>American Coasts</h3><p><button type="button" data-water="rockyJetty" aria-pressed="false" data-name="Inlet Jetty" data-note="A granite jetty where an inlet meets the sea." data-fish="Red Drum, Striped Bass" data-level="10" data-href="/waters/inlet-jetty/">Jetty</button><button type="button" data-water="saltMarsh" aria-pressed="false" data-name="Salt Marsh Creek" data-note="A creek that fills and empties twice a day, between mud banks and gold-green cordgrass." data-fish="Spotted Seatrout, Red Drum" data-level="17" data-href="/waters/salt-marsh-creek/">Tide Creek</button><button type="button" data-water="mangroveCreek" aria-pressed="false" data-name="Mangrove Creek" data-note="Green water winding between red mangroves, with a pass out to the bay." data-fish="Common Snook, Atlantic Tarpon, Red Drum" data-level="18" data-href="/waters/mangrove-creek/">Mangroves</button><button type="button" data-water="bayBridge" aria-pressed="false" data-name="Bay Bridge" data-note="A bridge that runs out of sight, and you are standing under its first piers." data-fish="Striped Bass, Bluefish, Spotted Seatrout" data-level="19" data-href="/waters/bay-bridge/">Bridge</button><button type="button" data-water="kelpCoast" aria-pressed="false" data-name="Kelp Coast" data-note="Granite, cold green water and a forest of kelp that lies down on the swell." data-fish="Lingcod, Striped Bass" data-level="20" data-href="/waters/kelp-coast/">Kelp</button></p></div>
+          <div><h3>Japan</h3><p><button type="button" data-water="toriiLake" aria-pressed="true" data-name="Torii Lake" data-note="An old crater full of clear water, with a volcano looking in over the rim." data-fish="Largemouth Bass, Rainbow Trout" data-level="10" data-href="/waters/torii-lake/">Torii</button><button type="button" data-water="cedarStream" aria-pressed="false" data-name="Cedar Stream" data-note="A side stream falls into a green pool between slopes of old cedar." data-fish="Yamame, Iwana" data-level="21" data-href="/waters/cedar-stream/">Cedar</button><button type="button" data-water="urbanCanal" aria-pressed="false" data-name="Lantern Canal" data-note="The last train has gone, and the canal is yours." data-fish="Japanese Sea Bass, Black Seabream" data-level="22" data-href="/waters/lantern-canal/">Canal</button><button type="button" data-water="fishingHarbour" aria-pressed="false" data-name="Squid Boat Harbour" data-note="The boats go out at dusk and come home with the sun." data-fish="Japanese Jack Mackerel, Black Seabream, Japanese Sea Bass" data-level="23" data-href="/waters/squid-boat-harbour/">Harbour</button><button type="button" data-water="basaltShore" aria-pressed="false" data-name="Basalt Ledge" data-note="Six-sided stone, white water, and nothing between you and the ocean." data-fish="Japanese Yellowtail, Black Seabream, Japanese Sea Bass" data-level="24" data-href="/waters/basalt-ledge/">Basalt</button></p></div>
+          <div><h3>Nordic Countries</h3><p><button type="button" data-water="fjord" aria-pressed="false" data-name="Red Cabin Fjord" data-note="Rock walls with snow on top, two falls that never stop talking, and red cabins on stilts." data-fish="Atlantic Cod, Saithe" data-level="25" data-href="/waters/red-cabin-fjord/">Fjord</button><button type="button" data-water="archipelago" aria-pressed="false" data-name="Reed Archipelago" data-note="Twenty thousand islands, and someone has built a red boathouse on nearly every one. The water is half sea, half lake." data-fish="European Perch, Northern Pike" data-level="26" data-href="/waters/reed-archipelago/">Archipelago</button><button type="button" data-water="forestLake" aria-pressed="false" data-name="Sauna Lake" data-note="Black water, white birches, and smoke going straight up from a log sauna. Nothing happens here until the light goes." data-fish="Zander, European Perch" data-level="27" data-href="/waters/sauna-lake/">Sauna Lake</button><button type="button" data-water="salmonRiver" aria-pressed="false" data-name="The Salmon River" data-note="A wide strong river between farms, with hay drying on wires. The salmon stopped eating when they left the sea." data-fish="Atlantic Salmon, Brown Trout" data-level="28" data-href="/waters/the-salmon-river/">Salmon River</button><button type="button" data-water="arcticRiver" aria-pressed="false" data-name="River Above the Trees" data-note="North of the last tree. A tent on the bank, reindeer on the hill, and water so clear the stones look dry." data-fish="European Grayling, Brown Trout" data-level="29" data-href="/waters/river-above-the-trees/">Arctic River</button></p></div>
+          <div><h3>Central &amp; Southern Europe</h3><p><button type="button" data-water="polderCanal" aria-pressed="false" data-name="Windmill Canal" data-note="The canal lies higher than the fields beside it; the mills pumped the land dry and nobody has told them to stop." data-fish="Zander, European Perch" data-level="30" data-href="/waters/windmill-canal/">Windmill Canal</button><button type="button" data-water="dehesa" aria-pressed="false" data-name="Drowned Church" data-note="They filled the valley in the fifties, and the village moved up the hill. The church stayed." data-fish="Largemouth Bass" data-level="31" data-href="/waters/drowned-church/">Drowned Church</button><button type="button" data-water="alpineLake" aria-pressed="false" data-name="Lake Under the Walls" data-note="Grey walls with snow in their folds, cowbells somewhere above, and a chapel standing in its own reflection." data-fish="Arctic Char, Brown Trout" data-level="32" data-href="/waters/lake-under-the-walls/">Alpine Lake</button><button type="button" data-water="chalkStream" aria-pressed="false" data-name="The Mill Stream" data-note="Rain that fell on the downs years ago, filtered through chalk and let out at ten degrees, summer and winter." data-fish="Brown Trout, European Grayling" data-level="33" data-href="/waters/the-mill-stream/">Chalk Stream</button><button type="button" data-water="danubeNight" aria-pressed="false" data-name="Castle Reach" data-note="The river is two hundred metres wide here and has been arguing with this rock since before the castle." data-fish="Wels Catfish, Zander" data-level="34" data-href="/waters/castle-reach/">Night River</button></p></div>
+          <div><h3>South &amp; Southeast Asia</h3><p><button type="button" data-water="rainforestReservoir" aria-pressed="false" data-name="The Drowned Valley" data-note="They closed the dam forty years ago and the forest stood where it was." data-fish="Giant Snakehead" data-level="35" data-href="/waters/the-drowned-valley/">Jungle Lake</button><button type="button" data-water="mangroveEstuary" aria-pressed="false" data-name="Water Village" data-note="Green river, brown tide, and the two of them quarrelling over the mud all day. The village stands on its own legs." data-fish="Barramundi, Mangrove Jack" data-level="36" data-href="/waters/water-village/">River Mouth</button><button type="button" data-water="fishingPond" aria-pressed="false" data-name="Neon Pond" data-note="A hole in the ground behind a car wash, stocked by a man who does not believe in small fish." data-fish="Barramundi, Giant Snakehead" data-level="37" data-href="/waters/neon-pond/">Pay Pond</button><button type="button" data-water="himalayaRiver" aria-pressed="false" data-name="Flags Over the River" data-note="The snow up there let go of this water about a week ago." data-fish="Golden Mahseer" data-level="38" data-href="/waters/flags-over-the-river/">Himalayan River</button><button type="button" data-water="paddyCanal" aria-pressed="false" data-name="Rice and Water" data-note="Out here the roads are water and the fields are too." data-fish="Striped Snakehead" data-level="39" data-href="/waters/rice-and-water/">Paddy Canal</button></p></div>
+          <div><h3>South America &amp; Africa</h3><p><button type="button" data-water="amazonLagoon" aria-pressed="false" data-name="The Drowned Forest" data-note="The river rises twelve metres here and the forest simply stands in it." data-fish="Peacock Bass" data-level="40" data-href="/waters/the-drowned-forest/">Amazon Lagoon</button><button type="button" data-water="patagoniaRiver" aria-pressed="false" data-name="The Last River South" data-note="The wind has crossed an ice field and has nothing left to stop it." data-fish="Rainbow Trout, Brown Trout" data-level="41" data-href="/waters/the-last-river-south/">Patagonian River</button><button type="button" data-water="greatWetland" aria-pressed="false" data-name="Where the Plain Drowns" data-note="For half the year this is a lake, for the other half a meadow, and nobody has told the cattle." data-fish="Golden Dorado" data-level="42" data-href="/waters/where-the-plain-drowns/">Great Wetland</button><button type="button" data-water="nileLake" aria-pressed="false" data-name="Where the Nile Begins" data-note="The far shore is another country." data-fish="Nile Perch" data-level="43" data-href="/waters/where-the-nile-begins/">Nile Lake</button><button type="button" data-water="zambeziRiver" aria-pressed="false" data-name="The Smoke That Thunders" data-note="That is not a bush fire at the end of the river. That is the river, going over the edge." data-fish="Tigerfish" data-level="44" data-href="/waters/the-smoke-that-thunders/">Zambezi</button></p></div>
+          <div><h3>Oceania &amp; Open Sea</h3><p><button type="button" data-water="southIslandRiver" aria-pressed="false" data-name="Under the White Mountain" data-note="You can see every stone, and every trout, and every trout can see you. There are not many." data-fish="Brown Trout" data-level="45" data-href="/waters/under-the-white-mountain/">South Island River</button><button type="button" data-water="billabong" aria-pressed="false" data-name="Read the Sign" data-note="The sign says what it says about crocodiles, and it is not there for decoration." data-fish="Saratoga, Barramundi" data-level="46" data-href="/waters/read-the-sign/">Billabong</button><button type="button" data-water="inlandRiver" aria-pressed="false" data-name="The Long Brown River" data-note="Two thousand kilometres of brown water, and no hurry in any of it." data-fish="Murray Cod" data-level="47" data-href="/waters/the-long-brown-river/">Inland River</button><button type="button" data-water="coralReef" aria-pressed="false" data-name="Where the Ocean Stops" data-note="A ring of coral in the middle of nothing." data-fish="Giant Trevally" data-level="48" data-href="/waters/where-the-ocean-stops/">Coral Reef</button><button type="button" data-water="blueWater" aria-pressed="false" data-name="Off the Edge of the Map" data-note="Four hours out, over a mountain that never made it to the surface." data-fish="Mahi-mahi" data-level="49" data-href="/waters/off-the-edge-of-the-map/">Blue Water</button></p></div>
+      </div></div>
+    </section>
+    <section class="medals">
+      <div class="wrap medals-in"><h2>341 medals</h2><p>For every species, water and lure, for rain and full moons, for all 24 Chinese solar terms, and for the legend that lives in each water.</p></div>
+      <div class="rack" role="img" aria-label="A wall of round, shield-shaped and hexagonal enamel medals from the game"><i style="--c:0;--r:0"></i><i style="--c:1;--r:0"></i><i style="--c:2;--r:0"></i><i style="--c:3;--r:0"></i><i style="--c:4;--r:0"></i><i style="--c:5;--r:0"></i><i style="--c:6;--r:0"></i><i style="--c:7;--r:0"></i><i style="--c:8;--r:0"></i><i style="--c:9;--r:0"></i><i style="--c:10;--r:0"></i><i style="--c:11;--r:0"></i><i style="--c:12;--r:0"></i><i style="--c:13;--r:0"></i><i style="--c:14;--r:0"></i><i style="--c:15;--r:0"></i><i style="--c:16;--r:0"></i><i style="--c:17;--r:0"></i><i style="--c:18;--r:0"></i><i style="--c:19;--r:0"></i><i style="--c:20;--r:0"></i><i style="--c:21;--r:0"></i><i style="--c:22;--r:0"></i><i style="--c:23;--r:0"></i><i style="--c:24;--r:0"></i><i style="--c:25;--r:0"></i><i style="--c:26;--r:0"></i><i style="--c:27;--r:0"></i><i style="--c:28;--r:0"></i><i style="--c:29;--r:0"></i><i style="--c:30;--r:0"></i><i style="--c:0;--r:1"></i><i style="--c:1;--r:1"></i><i style="--c:2;--r:1"></i><i style="--c:3;--r:1"></i><i style="--c:4;--r:1"></i><i style="--c:5;--r:1"></i><i style="--c:6;--r:1"></i><i style="--c:7;--r:1"></i><i style="--c:8;--r:1"></i><i style="--c:9;--r:1"></i><i style="--c:10;--r:1"></i><i style="--c:11;--r:1"></i><i style="--c:12;--r:1"></i><i style="--c:13;--r:1"></i><i style="--c:14;--r:1"></i><i style="--c:15;--r:1"></i><i style="--c:16;--r:1"></i><i style="--c:17;--r:1"></i><i style="--c:18;--r:1"></i><i style="--c:19;--r:1"></i><i style="--c:20;--r:1"></i><i style="--c:21;--r:1"></i><i style="--c:22;--r:1"></i><i style="--c:23;--r:1"></i><i style="--c:24;--r:1"></i><i style="--c:25;--r:1"></i><i style="--c:26;--r:1"></i><i style="--c:27;--r:1"></i><i style="--c:28;--r:1"></i><i style="--c:29;--r:1"></i><i style="--c:30;--r:1"></i><i style="--c:0;--r:2"></i><i style="--c:1;--r:2"></i><i style="--c:2;--r:2"></i><i style="--c:3;--r:2"></i><i style="--c:4;--r:2"></i><i style="--c:5;--r:2"></i><i style="--c:6;--r:2"></i><i style="--c:7;--r:2"></i><i style="--c:8;--r:2"></i><i style="--c:9;--r:2"></i><i style="--c:10;--r:2"></i><i style="--c:11;--r:2"></i><i style="--c:12;--r:2"></i><i style="--c:13;--r:2"></i><i style="--c:14;--r:2"></i><i style="--c:15;--r:2"></i><i style="--c:16;--r:2"></i><i style="--c:17;--r:2"></i><i style="--c:18;--r:2"></i><i style="--c:19;--r:2"></i><i style="--c:20;--r:2"></i><i style="--c:21;--r:2"></i><i style="--c:22;--r:2"></i><i style="--c:23;--r:2"></i><i style="--c:24;--r:2"></i><i style="--c:25;--r:2"></i><i style="--c:26;--r:2"></i><i style="--c:27;--r:2"></i><i style="--c:28;--r:2"></i><i style="--c:29;--r:2"></i><i style="--c:30;--r:2"></i><i style="--c:0;--r:3"></i><i style="--c:1;--r:3"></i><i style="--c:2;--r:3"></i><i style="--c:3;--r:3"></i><i style="--c:4;--r:3"></i><i style="--c:5;--r:3"></i><i style="--c:6;--r:3"></i><i style="--c:7;--r:3"></i><i style="--c:8;--r:3"></i><i style="--c:9;--r:3"></i><i style="--c:10;--r:3"></i><i style="--c:11;--r:3"></i><i style="--c:12;--r:3"></i><i style="--c:13;--r:3"></i><i style="--c:14;--r:3"></i><i style="--c:15;--r:3"></i><i style="--c:16;--r:3"></i><i style="--c:17;--r:3"></i><i style="--c:18;--r:3"></i><i style="--c:19;--r:3"></i><i style="--c:20;--r:3"></i><i style="--c:21;--r:3"></i><i style="--c:22;--r:3"></i><i style="--c:23;--r:3"></i><i style="--c:24;--r:3"></i><i style="--c:25;--r:3"></i><i style="--c:26;--r:3"></i><i style="--c:27;--r:3"></i><i style="--c:28;--r:3"></i><i style="--c:29;--r:3"></i><i style="--c:30;--r:3"></i><i style="--c:0;--r:4"></i><i style="--c:1;--r:4"></i><i style="--c:2;--r:4"></i><i style="--c:3;--r:4"></i><i style="--c:4;--r:4"></i><i style="--c:5;--r:4"></i><i style="--c:6;--r:4"></i><i style="--c:7;--r:4"></i><i style="--c:8;--r:4"></i><i style="--c:9;--r:4"></i><i style="--c:10;--r:4"></i><i style="--c:11;--r:4"></i><i style="--c:12;--r:4"></i><i style="--c:13;--r:4"></i><i style="--c:14;--r:4"></i><i style="--c:15;--r:4"></i><i style="--c:16;--r:4"></i><i style="--c:17;--r:4"></i><i style="--c:18;--r:4"></i><i style="--c:19;--r:4"></i><i style="--c:20;--r:4"></i><i style="--c:21;--r:4"></i><i style="--c:22;--r:4"></i><i style="--c:23;--r:4"></i><i style="--c:24;--r:4"></i><i style="--c:25;--r:4"></i><i style="--c:26;--r:4"></i><i style="--c:27;--r:4"></i><i style="--c:28;--r:4"></i><i style="--c:29;--r:4"></i><i style="--c:30;--r:4"></i><i style="--c:0;--r:5"></i><i style="--c:1;--r:5"></i><i style="--c:2;--r:5"></i><i style="--c:3;--r:5"></i><i style="--c:4;--r:5"></i><i style="--c:5;--r:5"></i><i style="--c:6;--r:5"></i><i style="--c:7;--r:5"></i><i style="--c:8;--r:5"></i><i style="--c:9;--r:5"></i><i style="--c:10;--r:5"></i><i style="--c:11;--r:5"></i><i style="--c:12;--r:5"></i><i style="--c:13;--r:5"></i><i style="--c:14;--r:5"></i><i style="--c:15;--r:5"></i><i style="--c:16;--r:5"></i><i style="--c:17;--r:5"></i><i style="--c:18;--r:5"></i><i style="--c:19;--r:5"></i><i style="--c:20;--r:5"></i><i style="--c:21;--r:5"></i><i style="--c:22;--r:5"></i><i style="--c:23;--r:5"></i><i style="--c:24;--r:5"></i><i style="--c:25;--r:5"></i><i style="--c:26;--r:5"></i><i style="--c:27;--r:5"></i><i style="--c:28;--r:5"></i><i style="--c:29;--r:5"></i><i style="--c:30;--r:5"></i><i style="--c:0;--r:6"></i><i style="--c:1;--r:6"></i><i style="--c:2;--r:6"></i><i style="--c:3;--r:6"></i><i style="--c:4;--r:6"></i><i style="--c:5;--r:6"></i><i style="--c:6;--r:6"></i><i style="--c:7;--r:6"></i><i style="--c:8;--r:6"></i><i style="--c:9;--r:6"></i><i style="--c:10;--r:6"></i><i style="--c:11;--r:6"></i><i style="--c:12;--r:6"></i><i style="--c:13;--r:6"></i><i style="--c:14;--r:6"></i><i style="--c:15;--r:6"></i><i style="--c:16;--r:6"></i><i style="--c:17;--r:6"></i><i style="--c:18;--r:6"></i><i style="--c:19;--r:6"></i><i style="--c:20;--r:6"></i><i style="--c:21;--r:6"></i><i style="--c:22;--r:6"></i><i style="--c:23;--r:6"></i><i style="--c:24;--r:6"></i><i style="--c:25;--r:6"></i><i style="--c:26;--r:6"></i><i style="--c:27;--r:6"></i><i style="--c:28;--r:6"></i><i style="--c:29;--r:6"></i><i style="--c:30;--r:6"></i><i style="--c:0;--r:7"></i><i style="--c:1;--r:7"></i><i style="--c:2;--r:7"></i><i style="--c:3;--r:7"></i><i style="--c:4;--r:7"></i><i style="--c:5;--r:7"></i><i style="--c:6;--r:7"></i><i style="--c:7;--r:7"></i><i style="--c:8;--r:7"></i><i style="--c:9;--r:7"></i><i style="--c:10;--r:7"></i><i style="--c:11;--r:7"></i><i style="--c:12;--r:7"></i><i style="--c:13;--r:7"></i><i style="--c:14;--r:7"></i><i style="--c:15;--r:7"></i><i style="--c:16;--r:7"></i><i style="--c:17;--r:7"></i><i style="--c:18;--r:7"></i><i style="--c:19;--r:7"></i><i style="--c:20;--r:7"></i><i style="--c:21;--r:7"></i><i style="--c:22;--r:7"></i><i style="--c:23;--r:7"></i><i style="--c:24;--r:7"></i><i style="--c:25;--r:7"></i><i style="--c:26;--r:7"></i><i style="--c:27;--r:7"></i><i style="--c:28;--r:7"></i><i style="--c:29;--r:7"></i><i style="--c:30;--r:7"></i><i style="--c:0;--r:8"></i><i style="--c:1;--r:8"></i><i style="--c:2;--r:8"></i><i style="--c:3;--r:8"></i><i style="--c:4;--r:8"></i><i style="--c:5;--r:8"></i><i style="--c:6;--r:8"></i><i style="--c:7;--r:8"></i><i style="--c:8;--r:8"></i><i style="--c:9;--r:8"></i><i style="--c:10;--r:8"></i><i style="--c:11;--r:8"></i><i style="--c:12;--r:8"></i><i style="--c:13;--r:8"></i><i style="--c:14;--r:8"></i><i style="--c:15;--r:8"></i><i style="--c:16;--r:8"></i><i style="--c:17;--r:8"></i><i style="--c:18;--r:8"></i><i style="--c:19;--r:8"></i><i style="--c:20;--r:8"></i><i style="--c:21;--r:8"></i><i style="--c:22;--r:8"></i><i style="--c:23;--r:8"></i><i style="--c:24;--r:8"></i><i style="--c:25;--r:8"></i><i style="--c:26;--r:8"></i><i style="--c:27;--r:8"></i><i style="--c:28;--r:8"></i><i style="--c:29;--r:8"></i><i style="--c:30;--r:8"></i><i style="--c:0;--r:9"></i><i style="--c:1;--r:9"></i><i style="--c:2;--r:9"></i><i style="--c:3;--r:9"></i><i style="--c:4;--r:9"></i><i style="--c:5;--r:9"></i><i style="--c:6;--r:9"></i><i style="--c:7;--r:9"></i><i style="--c:8;--r:9"></i><i style="--c:9;--r:9"></i><i style="--c:10;--r:9"></i><i style="--c:11;--r:9"></i><i style="--c:12;--r:9"></i><i style="--c:13;--r:9"></i><i style="--c:14;--r:9"></i><i style="--c:15;--r:9"></i><i style="--c:16;--r:9"></i><i style="--c:17;--r:9"></i><i style="--c:18;--r:9"></i><i style="--c:19;--r:9"></i><i style="--c:20;--r:9"></i><i style="--c:21;--r:9"></i><i style="--c:22;--r:9"></i><i style="--c:23;--r:9"></i><i style="--c:24;--r:9"></i><i style="--c:25;--r:9"></i><i style="--c:26;--r:9"></i><i style="--c:27;--r:9"></i><i style="--c:28;--r:9"></i><i style="--c:29;--r:9"></i><i style="--c:30;--r:9"></i><i style="--c:0;--r:10"></i><i style="--c:1;--r:10"></i><i style="--c:2;--r:10"></i><i style="--c:3;--r:10"></i><i style="--c:4;--r:10"></i><i style="--c:5;--r:10"></i><i style="--c:6;--r:10"></i><i style="--c:7;--r:10"></i><i style="--c:8;--r:10"></i><i style="--c:9;--r:10"></i><i style="--c:10;--r:10"></i><i style="--c:11;--r:10"></i><i style="--c:12;--r:10"></i><i style="--c:13;--r:10"></i><i style="--c:14;--r:10"></i><i style="--c:15;--r:10"></i><i style="--c:16;--r:10"></i><i style="--c:17;--r:10"></i><i style="--c:18;--r:10"></i><i style="--c:19;--r:10"></i><i style="--c:20;--r:10"></i><i style="--c:21;--r:10"></i><i style="--c:22;--r:10"></i><i style="--c:23;--r:10"></i><i style="--c:24;--r:10"></i><i style="--c:25;--r:10"></i><i style="--c:26;--r:10"></i><i style="--c:27;--r:10"></i><i style="--c:28;--r:10"></i><i style="--c:29;--r:10"></i><i style="--c:30;--r:10"></i></div>
+    </section>
+    <section class="duel">
+      <div class="wrap duel-in">
+        <div><h2>Fifteen minutes against a friend</h2><p>Send a code. You both get the same water, weather and fish. The biggest one wins. No sign-up.</p></div>
+        <figure><ul><li class="won" style="--w:98"><img src="/assets/art/fish/giantTrevally.webp" width="1100" height="644" alt="" loading="lazy" /><span><b>You</b> Giant Trevally, 39 in</span></li><li class="" style="--w:61"><img src="/assets/art/fish/mangroveJack.webp" width="604" height="277" alt="" loading="lazy" /><span><b>Friend</b> Mangrove Jack, 24 in</span></li></ul><figcaption>Example</figcaption></figure>
       </div>
     </section>
-
-    <section id="play" class="band band-base play-band">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-eyebrow">On The Water</p>
-          <div class="sec-title-row"><h2>How it plays</h2><p class="sec-intro">Cast, read the retrieve, set the hook, and work the drag.</p></div>
-        </div>
-        <div class="play-layout">
-          <div class="play-main">
-            <ol class="play"><li><span class="step">01</span><h3>Cast</h3><p>Turn the phone or drag to put the yellow ring on your spot, then flick up.</p></li><li><span class="step">02</span><h3>Work the lure</h3><p>Turn the reel. Each lure has its own rhythm; the game shows you the first time.</p></li><li><span class="step">03</span><h3>Set the hook</h3><p>Tap when it bites. With the frog, wait until the fish has it.</p></li><li><span class="step">04</span><h3>Fight</h3><p>Keep the tension in the green. Give line when it runs, wind when it goes slack.</p></li></ol>
-            <div class="challenge-promo">
-              <h3>Challenge a friend</h3>
-              <p>Send a code. You both fish the same water, weather and fish for 15 minutes; biggest catch wins. No account, no server.</p>
-            </div>
-          </div>
-          <div class="play-media">
-            <img class="fight-video" src="/assets/media/fight-poster.jpg" width="720" height="900" loading="lazy" alt="" />
-          </div>
-        </div>
+    <section class="end">
+      <div class="wrap end-in">
+        <img src="/assets/img/icon.jpg" width="112" height="112" alt="" loading="lazy" />
+        <div><h2>Coming to the App Store</h2><p>For iPhone with iOS 18 or later. Plays offline, shows no ads, and keeps your progress in your own iCloud.</p>
+        <p class="acts"><a class="btn" href="/bite/">Today’s bite</a><a class="quiet" href="/help/">Read the help page</a></p></div>
       </div>
     </section>
   </main>
@@ -187,6 +376,6 @@
       <a href="https://sdkpod.com/en/" target="_blank" rel="noopener">Made by SDK Pods</a>
     </div>
   </footer>
-  <script src="/assets/game-data.js?v=29" defer></script><script src="/assets/forecast.js?v=29" defer></script><script src="/assets/app.js?v=29" defer></script>
+  <script src="/assets/hero.js?v=35" defer></script><script src="/assets/game-data.js?v=35" defer></script><script src="/assets/forecast.js?v=35" defer></script><script src="/assets/app.js?v=35" defer></script>
 </body>
 </html>

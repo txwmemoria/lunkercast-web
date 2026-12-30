@@ -18,3 +18,10 @@ They come from the game, never by hand: names, descriptions, medal weights, lure
 1. In the game's repo run the test `WebExportTool` with `TEST_RUNNER_WEB_EXPORT=<folder>`.
 2. `python3 build/import_game.py <folder> <game repo>` writes `build/game.json`, the pictures and the forecast checks.
 3. `python3 build/build.py`, then `TZ=UTC node build/check_forecast.mjs`: the live forecast must match the game's own numbers.
+
+## Pictures
+
+`public/assets/art/` holds the cut-out fish, lures, medal sheet, phone screens and waters, all rendered by the game
+(test `WebArtTool`, `TEST_RUNNER_WEB_ART=<folder>`), then cropped to WebP. `build/art.json` keeps their sizes and each
+fish's greatest length; `build/art.py` lays the fish out to one scale. The home page is written in `build/home.py`.
+The opening (`public/assets/hero.js`) is drawn live with WebGL; `art/hero-wide.webp` and `hero-tall.webp` stand in without it.
